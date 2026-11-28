@@ -1,7 +1,7 @@
 ---
 /**
  * Ticker: two tilted rows of chunky pills that scroll in opposite directions, with 3D objects
- * (keycap, pointer, layers, hashtag, pen tool, anchor…) in between. Grab a row to drag it; hover slows it down.
+ * (keycap, pixel hand, layers, pen tool, anchor…) in between. Grab a row to drag it; hover slows it down.
  * Row 1 links to the product types that have items, row 2 to popular searches.
  * The 3D objects live in /public/images/ticker/ (rendered with three.js, see the README).
  */
@@ -20,15 +20,14 @@ const searchPills = ['Halftone', 'Riso', 'Grain', 'Glitch', 'Duotone', 'Film bur
 }));
 
 const objects = [
-  { src: 'keycap', w: 112 },
-  { src: 'cursor', w: 80 },
-  { src: 'layers', w: 104 },
-  { src: 'hashtag', w: 104 },
-  { src: 'pen', w: 128 },
-  { src: 'sparkle', w: 92 },
-  { src: 'frame', w: 124 },
-  { src: 'anchor', w: 132 },
-  { src: 'type', w: 120 },
+  { src: 'keycap', w: 88 },
+  { src: 'hand', w: 74 },
+  { src: 'layers', w: 84 },
+  { src: 'pen', w: 100 },
+  { src: 'sparkle', w: 72 },
+  { src: 'frame', w: 98 },
+  { src: 'anchor', w: 104 },
+  { src: 'type', w: 92 },
 ];
 const colors = ['lime', 'paper', 'lilac', 'ink'];
 
@@ -38,7 +37,7 @@ function interleave(pills: Pill[], objStart: number, colorStart: number) {
     ...p,
     color: colors[(i + colorStart) % colors.length],
     obj: objects[(i + objStart) % objects.length],
-    tilt: [-6, 5, -3, 7, -8, 4, -2][(i + objStart) % 7],
+    tilt: [-6, 5, -3, 7, -8, 4, -2, 6][(i + objStart) % 8],
   }));
 }
 const rows = [
@@ -74,7 +73,7 @@ const rows = [
 
 <style>
   .ticker {
-    --row-gap: 26px;
+    --row-gap: 52px;
     overflow: hidden;
     padding: 36px 0 46px;
     display: grid;
@@ -101,8 +100,8 @@ const rows = [
   .tk-set {
     display: flex;
     align-items: center;
-    gap: 22px;
-    padding-right: 22px;
+    gap: 40px;
+    padding-right: 40px;
   }
 
   /* chunky pill with the same halftone shadow as the buttons, one size up */
@@ -226,11 +225,15 @@ const rows = [
   }
   @media (max-width: 640px) {
     .ticker {
-      --row-gap: 14px;
+      --row-gap: 30px;
       padding: 0 0 28px;
     }
     .tk-obj {
-      width: calc(var(--w) * 0.72);
+      width: calc(var(--w) * 0.75);
+    }
+    .tk-set {
+      gap: 28px;
+      padding-right: 28px;
     }
     .tk-pill {
       --depth: 5px;
