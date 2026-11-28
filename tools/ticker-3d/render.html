@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const C = { lime:'#c6f432', lilac:'#cdb8ff', white:'#fbfaf6', ink:'#151515', side:'#1c1c1f' };
+const S = 1024;
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setSize(S, S); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const pm = new THREE.PMREMGenerator(renderer);
+const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+await new FontFace('Inter', 'url(./inter.woff2)', { weight:'100 900' }).load().then(f=>document.fonts.add(f));
+const font = await new FontLoader().loadAsync('./node_modules/three/examples/fonts/helvetiker_bold.typeface.json');
+
+const face = (c, o={}) => new THREE.MeshPhysicalMaterial({ color:c, roughness:o.r ?? 0.32, metalness:0, clearcoat:o.cc ?? 0.5, clearcoatRoughness:0.25 });
+const side = () => new THREE.MeshPhysicalMaterial({ color:C.side, roughness:0.45, clearcoat:0.3, clearcoatRoughness:0.3 });
+const ext = (shape, depth, bevel, faceCol) => {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled:true, bevelThickness:bevel, bevelSize:bevel*0.8, bevelSegments:6, curveSegments:24 });
+  return new THREE.Mesh(g, [face(faceCol), side()]);
+};
+function roundRect(w,h,r){ const s=new THREE.Shape(); const x=-w/2,y=-h/2;
+  s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s; }
+function legend(text, size, col, font='700 560px Inter'){ const c=document.createElement('canvas'); c.width=c.height=1024; const g=c.getContext('2d');
+  g.fillStyle=col; g.font=font; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,512,560); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  return new THREE.Mesh(new THREE.PlaneGeometry(size,size), new THREE.MeshPhysicalMaterial({ map:t, transparent:true, roughness:0.4, clearcoat:0.5, polygonOffset:true, polygonOffsetFactor:-2 })); }
+
+const makers = {
+  keycap(){ const grp=new THREE.Group();
+    // skirt (dark) + top (lime), like a real key
+    const skirt = new THREE.Mesh(new RoundedBoxGeometry(20,20,7,6,2.6), side()); skirt.position.z=0; grp.add(skirt);
+    const top = new THREE.Mesh(new RoundedBoxGeometry(16.4,16.4,4,6,2.2), face(C.lime)); top.position.z=3.6; grp.add(top);
+    const l = legend('⌘', 15, C.ink); l.position.z=5.62; grp.add(l); return grp; },
+  cursor(){ const s=new THREE.Shape(); const p=[[0,0],[0,-18],[4.4,-13.8],[7.6,-21],[11,-19.6],[7.9,-12.6],[13.6,-12.6]];
+    s.moveTo(...p[0]); p.slice(1).forEach(q=>s.lineTo(...q)); s.closePath(); return ext(s, 3.2, 1.1, C.white); },
+  hashtag(){ const g=new TextGeometry('#',{ font, size:20, depth:4, curveSegments:16, bevelEnabled:true, bevelThickness:1.1, bevelSize:0.7, bevelSegments:6 });
+    return new THREE.Mesh(g,[face(C.lilac), side()]); },
+  sparkle(){ const s=new THREE.Shape(); const R=12, k=2.2; s.moveTo(0,R);
+    s.quadraticCurveTo(k,k,R,0); s.quadraticCurveTo(k,-k,0,-R); s.quadraticCurveTo(-k,-k,-R,0); s.quadraticCurveTo(-k,k,0,R); return ext(s, 3.4, 1.0, C.lime); },
+  frame(){ const grp=new THREE.Group(); const o=roundRect(22,16,1.2); o.holes.push(roundRect(19.6,13.6,0.6)); grp.add(ext(o,1.4,0.5,C.white));
+    for(const [x,y] of [[-11,-8],[11,-8],[-11,8],[11,8],[0,-8],[0,8]]){ const h=ext(roundRect(3.6,3.6,0.6),1.6,0.5,C.lilac); h.position.set(x,y,0.6); grp.add(h);} return grp; },
+  nib(){ const grp=new THREE.Group(); const s=new THREE.Shape(); const p=[[-5.2,6],[5.2,6],[8,-1.5],[0,-15],[-8,-1.5]];
+    s.moveTo(...p[0]); p.slice(1).forEach(q=>s.lineTo(...q)); s.closePath();
+    const h=new THREE.Path(); h.absarc(0,-3.2,1.9,0,Math.PI*2,true); s.holes.push(h);
+    grp.add(ext(s,3,0.9,C.lilac)); const cap=ext(roundRect(12,4.2,1.2),3,0.9,C.white); cap.position.y=9.6; grp.add(cap); return grp; },
+  type(){ const g=new TextGeometry('Aa',{ font, size:16, depth:3.6, curveSegments:16, bevelEnabled:true, bevelThickness:1, bevelSize:0.6, bevelSegments:6 });
+    return new THREE.Mesh(g,[face(C.white), side()]); },
+};
+
+window.render = (name, rx, ry, rz, pad=1.0) => {
+  const scene = new THREE.Scene(); scene.environment = env; scene.environmentIntensity = 0.75;
+  const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(-30, 40, 60); scene.add(key);
+  const rim = new THREE.DirectionalLight('#ffffff', 0.9); rim.position.set(40, -10, -20); scene.add(rim);
+  const obj = makers[name]();
+  const box = new THREE.Box3().setFromObject(obj); const ctr = box.getCenter(new THREE.Vector3());
+  const piv = new THREE.Group(); obj.position.sub(ctr); piv.add(obj); piv.rotation.set(rx, ry, rz); scene.add(piv);
+  const sph = new THREE.Box3().setFromObject(piv).getBoundingSphere(new THREE.Sphere());
+  const cam = new THREE.PerspectiveCamera(24, 1, 1, 2000); const d = sph.radius / Math.sin(THREE.MathUtils.degToRad(12)) * pad;
+  cam.position.set(0, 0, d); cam.lookAt(sph.center); 
+  renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

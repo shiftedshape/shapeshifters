@@ -64,6 +64,16 @@ Web products (WebGL effects, Framer components, code) have three extra fields in
 - **Cover video**: a short muted loop (MP4/WebM, a few MB) that plays on cards instead of the
   cover image. Keep the cover image too: it is the poster and the share image.
 
+## Buttons and ticker
+
+Buttons (`.btn`, `.btn-ink`, `.btn-lime`, `.btn-lilac`) are chunky 3D buttons: the face sits on an
+offset shadow filled with halftone dots. On a dark block add `on-dark` to the block and the shadow
+turns lime.
+
+The home page ticker (`src/components/Ticker.astro`) shows the product types that have items, the
+collections and popular searches, with 3D objects in between. How to render new objects:
+`tools/ticker-3d/README.md`.
+
 ## Demo style
 
 Every live demo and playground (WebGL, shaders, Framer components, tools) uses the same look:

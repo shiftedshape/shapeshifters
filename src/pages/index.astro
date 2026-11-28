@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import JoinBlock from '../components/JoinBlock.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import HeroCanvas from '../components/HeroCanvas.astro';
+import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
 import { sections, collectionsInfo, getProducts, priceLabel, sectionOf, type SectionKey } from '../lib/catalog';
@@ -74,6 +75,8 @@ const popular = ['halftone', 'riso', 'carousel', 'brand board'];
       <HeroCanvas />
     </div>
   </section>
+
+  <Ticker />
 
   <section aria-label="Choose your path" class="wrap doors">
     {

@@ -114,44 +114,110 @@ h3 {
   font-size: 15px;
 }
 
-/* Buttons */
+/*
+ * Buttons: chunky "3D" buttons. The face sits on a hard offset shadow that is filled with
+ * halftone dots instead of a flat colour. Hover lifts the face, press pushes it into the shadow.
+ * The face colour is --btn-bg; the shadow colour is --btn-shade (lime on dark panels).
+ */
 .btn {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --btn-edge: var(--ink);
+  --depth: 5px;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
   padding: 12px 22px;
+  margin: 0 var(--depth) var(--depth) 0;
   border-radius: 999px;
-  border: 1.5px solid var(--ink);
+  border: 0;
+  background: none;
   font: inherit;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
   cursor: pointer;
-  background: var(--paper);
-  color: var(--ink);
+  color: var(--btn-fg);
+  transition: transform 0.14s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+/* face */
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn::before {
+  z-index: -1;
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-edge);
+}
+/* textured shadow: an outlined slab filled with fine halftone dots */
+.btn::after {
+  z-index: -2;
+  border: 1.5px solid var(--btn-shade, var(--ink));
+  background: radial-gradient(circle, var(--btn-shade, var(--ink)) 1px, transparent 1.4px) 0 0 / 3px 3px;
+  transform: translate(var(--depth), var(--depth));
+  transition: transform 0.14s cubic-bezier(0.3, 0.7, 0.4, 1.4);
 }
 .btn:hover {
-  color: var(--ink);
-  filter: brightness(0.96);
+  color: var(--btn-fg);
+  transform: translate(-1px, -1px);
+}
+.btn:hover::after {
+  transform: translate(calc(var(--depth) + 1px), calc(var(--depth) + 1px));
+}
+.btn:active {
+  transform: translate(var(--depth), var(--depth));
+  transition-duration: 0.05s;
+}
+.btn:active::after {
+  transform: translate(0, 0);
+  transition-duration: 0.05s;
 }
 .btn-ink {
-  background: var(--ink);
-  color: #fff;
-}
-.btn-ink:hover {
-  color: #fff;
+  --btn-bg: var(--ink);
+  --btn-fg: #fff;
 }
 .btn-lime {
-  background: var(--lime);
+  --btn-bg: var(--lime);
+}
+.btn-lilac {
+  --btn-bg: var(--lilac);
 }
 .btn-block {
-  width: 100%;
+  width: calc(100% - var(--depth));
 }
 .btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+}
+.btn[aria-disabled='true']::after {
+  transform: translate(var(--depth), var(--depth));
+}
+/* On dark panels the shadow turns lime and ink buttons get a light edge */
+.panel-ink,
+.bg-ink,
+.on-dark {
+  --btn-shade: var(--lime);
+}
+.panel-ink .btn-ink,
+.bg-ink .btn-ink,
+.on-dark .btn-ink {
+  --btn-edge: var(--lime);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::after {
+    transition: none;
+  }
 }
 
 /* Pills and badges */

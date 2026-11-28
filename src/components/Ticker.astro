@@ -1,0 +1,350 @@
+---
+/**
+ * Ticker: two tilted rows of chunky pills that scroll in opposite directions, with 3D objects
+ * (keycap, pointer, hashtag…) in between. Grab a row to drag it; hover slows it down.
+ * Row 1 links to the product types that have items, row 2 to popular searches.
+ * The 3D objects live in /public/images/ticker/ (rendered with three.js, see the README).
+ */
+import { categories, collectionsInfo, typeCounts, type CategoryKey } from '../lib/catalog';
+
+const counts = await typeCounts();
+const typePills = (Object.keys(categories) as CategoryKey[])
+  .filter((k) => counts[k] > 0)
+  .sort((a, b) => counts[b] - counts[a])
+  .map((k) => ({ label: categories[k].nav, href: `/${categories[k].section}/${k}/`, count: counts[k] }));
+const collectionPills = Object.entries(collectionsInfo).map(([k, c]) => ({ label: c.name, href: `/collections/${k}/`, count: undefined }));
+const searchPills = ['Halftone', 'Riso', 'Grain', 'Glitch', 'Duotone', 'Film burn', 'Glass', 'Neon', 'Paper', 'Chrome'].map((t) => ({
+  label: t,
+  href: `/shop/?q=${encodeURIComponent(t.toLowerCase())}`,
+  count: undefined,
+}));
+
+const objects = [
+  { src: 'keycap', w: 112 },
+  { src: 'cursor', w: 80 },
+  { src: 'hashtag', w: 104 },
+  { src: 'sparkle', w: 92 },
+  { src: 'frame', w: 124 },
+  { src: 'type', w: 120 },
+  { src: 'nib', w: 70 },
+];
+const colors = ['lime', 'paper', 'lilac', 'ink'];
+
+type Pill = { label: string; href: string; count?: number };
+function interleave(pills: Pill[], objStart: number, colorStart: number) {
+  return pills.map((p, i) => ({
+    ...p,
+    color: colors[(i + colorStart) % colors.length],
+    obj: objects[(i + objStart) % objects.length],
+    tilt: [-6, 5, -3, 7, -8, 4][(i + objStart) % 6],
+  }));
+}
+const rows = [
+  { dir: -1, tilt: -2, items: interleave([...typePills, ...collectionPills], 0, 0) },
+  { dir: 1, tilt: 1.6, items: interleave(searchPills, 3, 2) },
+];
+---
+
+<section class="ticker" aria-label="Browse by type and popular searches">
+  {
+    rows.map((row) => (
+      <div class="tk-row" style={`--tilt:${row.tilt}deg`} data-dir={row.dir}>
+        <div class="tk-track">
+          <div class="tk-set">
+            {row.items.map((it, i) => (
+              <>
+                <a href={it.href} class={`tk-pill tk-${it.color}`} draggable="false">
+                  <span class="tk-label">{it.label}</span>
+                  {it.count !== undefined && <span class="tk-count">{it.count}</span>}
+                </a>
+                <span class="tk-obj" style={`--w:${it.obj.w}px;--r:${it.tilt}deg;--src:url(/images/ticker/${it.obj.src}.webp);--d:${(i % 5) * -0.7}s`} aria-hidden="true">
+                  <span class="tk-shade" />
+                  <img src={`/images/ticker/${it.obj.src}.webp`} alt="" width={it.obj.w} loading="lazy" draggable="false" />
+                </span>
+              </>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .ticker {
+    --row-gap: 26px;
+    overflow: hidden;
+    padding: 36px 0 46px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--row-gap);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tk-row {
+    min-width: 0;
+    rotate: var(--tilt);
+    margin-inline: -40px;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .tk-row.is-dragging {
+    cursor: grabbing;
+  }
+  .tk-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .tk-set {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-right: 22px;
+  }
+
+  /* chunky pill with the same halftone shadow as the buttons, one size up */
+  .tk-pill {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --depth: 6px;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 26px 14px 30px;
+    margin: 0 var(--depth) var(--depth) 0;
+    border-radius: 999px;
+    color: var(--fg);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 40px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+  }
+  .tk-pill::before,
+  .tk-pill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .tk-pill::before {
+    z-index: -1;
+    background: var(--bg);
+    border: 3px solid var(--ink);
+  }
+  .tk-pill::after {
+    z-index: -2;
+    border: 3px solid var(--ink);
+    background: radial-gradient(circle, var(--ink) 1.25px, transparent 1.7px) 0 0 / 4px 4px;
+    transform: translate(var(--depth), var(--depth));
+    transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+  }
+  .tk-pill:hover {
+    color: var(--fg);
+    transform: translate(-2px, -2px) rotate(-1.5deg);
+  }
+  .tk-pill:hover::after {
+    transform: translate(calc(var(--depth) + 2px), calc(var(--depth) + 2px));
+  }
+  .tk-pill:active {
+    transform: translate(var(--depth), var(--depth));
+  }
+  .tk-pill:active::after {
+    transform: none;
+  }
+  .tk-lime {
+    --bg: var(--lime);
+  }
+  .tk-lilac {
+    --bg: var(--lilac);
+  }
+  .tk-ink {
+    --bg: var(--ink);
+    --fg: #fff;
+  }
+  .tk-ink .tk-count {
+    border-color: #fff;
+  }
+  .tk-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7em;
+    height: 1.7em;
+    padding: 0 0.35em;
+    border: 2.5px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.42em;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* 3D objects with a halftone drop shadow cut to their own shape */
+  .tk-obj {
+    position: relative;
+    flex: none;
+    width: var(--w);
+    rotate: var(--r);
+    animation: tk-bob 3.6s ease-in-out var(--d) infinite;
+    transition: scale 0.25s cubic-bezier(0.3, 0.7, 0.4, 1.6);
+  }
+  .tk-obj img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .tk-shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--ink) 1.2px, transparent 1.65px) 0 0 / 4px 4px;
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+    translate: 7px 10px;
+    opacity: 0.55;
+  }
+  .tk-obj:hover {
+    scale: 1.12;
+  }
+  @keyframes tk-bob {
+    0%,
+    100% {
+      translate: 0 -5px;
+    }
+    50% {
+      translate: 0 5px;
+    }
+  }
+  @media (max-width: 640px) {
+    .ticker {
+      --row-gap: 14px;
+      padding: 0 0 28px;
+    }
+    .tk-obj {
+      width: calc(var(--w) * 0.72);
+    }
+    .tk-pill {
+      --depth: 5px;
+      padding: 11px 20px 11px 22px;
+      font-size: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tk-obj {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.ticker .tk-row').forEach((row) => {
+    const track = row.querySelector<HTMLElement>('.tk-track')!;
+    const set = track.querySelector<HTMLElement>('.tk-set')!;
+    const dir = Number(row.dataset.dir) || -1;
+    const base = 38 * dir; // px per second
+    let setW = 0;
+    let x = 0;
+    let speed = reduce ? 0 : base;
+    let target = speed;
+    let visible = true;
+    let dragging = false;
+    let moved = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let flick = 0;
+
+    // copies so the row is always filled; copies are hidden from assistive tech and the tab order
+    function fill() {
+      track.querySelectorAll('.tk-set[data-copy]').forEach((n) => n.remove());
+      setW = set.getBoundingClientRect().width;
+      const need = Math.ceil((row.clientWidth + 200) / Math.max(setW, 1)) + 1;
+      for (let i = 0; i < need; i++) {
+        const c = set.cloneNode(true) as HTMLElement;
+        c.dataset.copy = '';
+        c.setAttribute('aria-hidden', 'true');
+        c.inert = true;
+        track.appendChild(c);
+      }
+    }
+    fill();
+    let lastW = row.clientWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(row.clientWidth - lastW) > 40) {
+        lastW = row.clientWidth;
+        fill();
+      }
+    }).observe(row);
+
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(row);
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && !reduce) target = base * 0.3;
+    });
+    row.addEventListener('pointerleave', () => {
+      target = reduce ? 0 : base;
+    });
+
+    row.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      moved = 0;
+      lastX = e.clientX;
+      lastT = performance.now();
+      flick = 0;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('is-dragging');
+    });
+    row.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const now = performance.now();
+      x += dx;
+      moved += Math.abs(dx);
+      flick = (dx / Math.max(now - lastT, 1)) * 1000;
+      lastX = e.clientX;
+      lastT = now;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      row.classList.remove('is-dragging');
+      speed = Math.max(-1600, Math.min(1600, flick)); // carry the throw, then ease back to cruise
+    };
+    row.addEventListener('pointerup', end);
+    row.addEventListener('pointercancel', end);
+    // a drag is not a click
+    row.addEventListener(
+      'click',
+      (e) => {
+        if (moved > 6) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
+
+    let prev = performance.now();
+    function tick(now: number) {
+      const dt = Math.min((now - prev) / 1000, 0.05);
+      prev = now;
+      if (visible && !dragging) {
+        speed += (target - speed) * Math.min(dt * 2.2, 1);
+        x += speed * dt;
+      }
+      if (setW > 0) {
+        x = ((x % setW) + setW) % setW - setW; // keep x in [-setW, 0)
+        track.style.transform = `translate3d(${x}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+</script>
