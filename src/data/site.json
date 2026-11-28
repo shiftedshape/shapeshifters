@@ -2,6 +2,12 @@
   "name": "Shapeshifters",
   "tagline": "Assets for designers who switched.",
   "description": "Affinity templates, brushes, textures and social media packs. Pay once, keep the files, and learn how to use them.",
+  "headline": {
+    "before": "Affinity,",
+    "highlight": "but louder.",
+    "after": "",
+    "color": "lime"
+  },
   "announcement": {
     "show": true,
     "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",

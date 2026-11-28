@@ -327,6 +327,25 @@ content:
       - name: description
         label: Description
         type: text
+      - name: headline
+        label: Home headline
+        type: object
+        description: The big line at the top of the home page. The highlight sits in a tilted slab with a halftone shadow.
+        fields:
+          - name: before
+            label: Text before the slab
+            type: string
+          - name: highlight
+            label: Text in the slab
+            type: string
+          - name: after
+            label: Text after the slab
+            type: string
+          - name: color
+            label: Slab colour
+            type: select
+            options:
+              values: [lime, lilac, white, ink]
       - name: announcement
         label: Announcement bar
         type: object
