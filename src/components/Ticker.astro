@@ -1,7 +1,7 @@
 ---
 /**
  * Ticker: two tilted rows of chunky pills that scroll in opposite directions, with 3D objects
- * (keycap, pointer, hashtag…) in between. Grab a row to drag it; hover slows it down.
+ * (keycap, pointer, layers, hashtag, pen tool, anchor…) in between. Grab a row to drag it; hover slows it down.
  * Row 1 links to the product types that have items, row 2 to popular searches.
  * The 3D objects live in /public/images/ticker/ (rendered with three.js, see the README).
  */
@@ -22,11 +22,13 @@ const searchPills = ['Halftone', 'Riso', 'Grain', 'Glitch', 'Duotone', 'Film bur
 const objects = [
   { src: 'keycap', w: 112 },
   { src: 'cursor', w: 80 },
+  { src: 'layers', w: 104 },
   { src: 'hashtag', w: 104 },
+  { src: 'pen', w: 128 },
   { src: 'sparkle', w: 92 },
   { src: 'frame', w: 124 },
+  { src: 'anchor', w: 132 },
   { src: 'type', w: 120 },
-  { src: 'nib', w: 70 },
 ];
 const colors = ['lime', 'paper', 'lilac', 'ink'];
 
@@ -36,12 +38,12 @@ function interleave(pills: Pill[], objStart: number, colorStart: number) {
     ...p,
     color: colors[(i + colorStart) % colors.length],
     obj: objects[(i + objStart) % objects.length],
-    tilt: [-6, 5, -3, 7, -8, 4][(i + objStart) % 6],
+    tilt: [-6, 5, -3, 7, -8, 4, -2][(i + objStart) % 7],
   }));
 }
 const rows = [
   { dir: -1, tilt: -2, items: interleave([...typePills, ...collectionPills], 0, 0) },
-  { dir: 1, tilt: 1.6, items: interleave(searchPills, 3, 2) },
+  { dir: 1, tilt: 1.6, items: interleave(searchPills, 5, 2) },
 ];
 ---
 
