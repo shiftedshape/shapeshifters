@@ -12,7 +12,9 @@
   .back { position: fixed; left: 14px; bottom: 12px; z-index: 100; font: 500 12px/1 ui-monospace, Menlo, monospace; color: #8b8b8b; text-decoration: none; }
   .back:hover { color: #f4f2ee; }
   body.embed .back { display: none; }
+  .ssfx-tag, .ssfx-size, .ssfx-tag.is-badge b { color: #151515 !important; }
 </style>
+<link rel="stylesheet" href="/demos/shapeshifters-ui.css">
 </head>
 <body>
 <div id="fx"></div>
@@ -23,6 +25,9 @@
   new SelectionStageFX(document.getElementById('fx'), {
     subheading: 'Hover a layer, drag it, pull its handles.',
     button: { show: false },
+    // Shapeshifters demo colours: lime selection, lilac snap guides
+    selectionColor: '#C8F532',
+    guideColor: '#CDB8FF',
   });
 </script>
 </body>
