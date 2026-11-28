@@ -1,0 +1,571 @@
+---
+// The home hero: an Affinity-style canvas. A cursor walks between a text layer, an image layer
+// and a vector shape; the selection frame, tools, context bar and layers panel follow it.
+// Purely decorative (aria-hidden); still for reduced motion.
+---
+
+<div class="hc" aria-hidden="true" data-hero-canvas>
+  <div class="hc-top">
+    <span class="hc-dots"><i></i><i></i><i></i></span>
+    <span class="hc-doc">shapeshifters.af <em>· 100%</em></span>
+    <span class="hc-ctx" data-ctx>Space Grotesk · Bold · 96 pt</span>
+  </div>
+  <div class="hc-body">
+    <div class="hc-tools">
+      <i data-tool="move" title="Move"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-5.5 1.2L15 20l-2.6 1.1-2.6-6.6L6 18z" /></svg></i>
+      <i data-tool="node"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-5.5 1.2L15 20l-2.6 1.1-2.6-6.6L6 18z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></i>
+      <i data-tool="pen"><svg viewBox="0 0 24 24"><path d="M12 3l5 8-5 10-5-10z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="11" r="1.6" /></svg></i>
+      <i data-tool="shape"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></i>
+      <i data-tool="text"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="2" fill="none" /></svg></i>
+      <i data-tool="frame"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.4" fill="none" /></svg></i>
+      <i data-tool="fx"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="15" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></i>
+    </div>
+
+    <div class="hc-stage" data-stage>
+      <div class="hc-board" data-board>
+        <span class="hc-board-label">Artboard 1 · Shapeshifters</span>
+
+        <div class="hc-el hc-type" data-el="type"><span>Shift</span><span class="hc-type-2">shape.</span></div>
+
+        <div class="hc-el hc-photo" data-el="photo" style="--rot:3deg">
+          <img src="/images/hero/layer-glass.webp" alt="" width="640" height="800" loading="eager" decoding="async" />
+          <span class="hc-fxchip">Glass Burst FX</span>
+        </div>
+
+        <div class="hc-el hc-shape" data-el="shape">
+          <svg viewBox="0 0 200 160" class="hc-vec">
+            <path data-path d="M20 110 C 20 40, 95 20, 120 60 C 140 92, 190 70, 180 120 C 170 160, 30 160, 20 110 Z" />
+            <g class="hc-nodes" data-nodes></g>
+          </svg>
+        </div>
+
+        <div class="hc-el hc-neon" data-el="neon" style="--rot:-2deg">
+          <img src="/images/hero/layer-neon.webp" alt="" width="560" height="420" loading="lazy" decoding="async" />
+        </div>
+
+        <div class="hc-swatches"><i style="--c:var(--lime)"></i><i style="--c:var(--lilac)"></i><i style="--c:var(--ink)"></i><i style="--c:#ff3ea5"></i></div>
+      </div>
+
+      <div class="hc-guide hc-guide-v" data-guide></div>
+      <div class="hc-sel" data-sel>
+        <span class="hc-tag" data-tag>Text · Shift shape.</span>
+        <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i><i class="h6"></i><i class="h7"></i><i class="h8"></i>
+        <span class="hc-size" data-size>402 × 188</span>
+      </div>
+      <svg class="hc-cursor" data-cursor viewBox="0 0 24 24"><path d="M5 2l14 11-6.4 1.3L16 21l-3 1.3-3.4-6.8L5 19.5z" /></svg>
+    </div>
+
+    <div class="hc-layers">
+      <strong>Layers</strong>
+      <span data-row="type"><b>T</b>Shift shape.</span>
+      <span data-row="photo"><b class="img"></b>refracted-glass.jpg</span>
+      <span data-row="shape"><b class="vec"></b>Curve</span>
+      <span data-row="neon"><b class="img"></b>neon-sun.jpg</span>
+      <span><b class="art"></b>Artboard 1</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Step = { el: string; tool: string; ctx: string; tag: string };
+  const STEPS: Step[] = [
+    { el: 'type', tool: 'text', ctx: 'Space Grotesk · Bold · 96 pt · −4% tracking', tag: 'Text · Shift shape.' },
+    { el: 'photo', tool: 'move', ctx: 'W 432 px  H 540 px  ·  3°  ·  Glass Burst FX', tag: 'Pixel · refracted-glass.jpg' },
+    { el: 'shape', tool: 'node', ctx: 'Curve · 4 nodes · Smooth  ·  Fill #C6F432', tag: 'Curve' },
+    { el: 'neon', tool: 'fx', ctx: 'Scripts · Acid Smudge FX › Neon Sun', tag: 'Pixel · neon-sun.jpg' },
+  ];
+
+  document.querySelectorAll<HTMLElement>('[data-hero-canvas]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const board = root.querySelector<HTMLElement>('[data-board]')!;
+    const sel = root.querySelector<HTMLElement>('[data-sel]')!;
+    const tag = root.querySelector<HTMLElement>('[data-tag]')!;
+    const size = root.querySelector<HTMLElement>('[data-size]')!;
+    const ctx = root.querySelector<HTMLElement>('[data-ctx]')!;
+    const cursor = root.querySelector<SVGElement>('[data-cursor]')!;
+    const guide = root.querySelector<HTMLElement>('[data-guide]')!;
+    const path = root.querySelector<SVGPathElement>('[data-path]')!;
+    const nodes = root.querySelector<SVGGElement>('[data-nodes]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // the vector shape: four nodes with handles, one handle breathes while it's selected
+    let wob = 0;
+    const drawPath = () => {
+      const k = Math.sin(wob) * 14;
+      const c1 = [20, 40 - k], c2 = [95 + k, 20], c3 = [140, 92], c4 = [190 - k * 0.6, 70 + k * 0.4];
+      path.setAttribute('d', `M20 110 C ${c1} ${c2} 120 60 C ${c3} ${c4} 180 120 C 170 160, 30 160, 20 110 Z`);
+      const pts = [[20, 110], [120, 60], [180, 120]];
+      const hs = [[20, 110, c1[0], c1[1]], [120, 60, c2[0], c2[1]], [120, 60, c3[0], c3[1]], [180, 120, c4[0], c4[1]]];
+      nodes.innerHTML =
+        hs.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="hh" cx="${x2}" cy="${y2}" r="3.2"/>`).join('') +
+        pts.map(([x, y]) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8"/>`).join('');
+    };
+    drawPath();
+
+    let i = 0;
+    let timer = 0;
+    let raf = 0;
+    let visible = true;
+
+    const place = (step: Step, first = false) => {
+      const el = board.querySelector<HTMLElement>(`[data-el="${step.el}"]`)!;
+      const pad = 6;
+      const x = board.offsetLeft + el.offsetLeft - pad;
+      const y = board.offsetTop + el.offsetTop - pad;
+      const w = el.offsetWidth + pad * 2;
+      const h = el.offsetHeight + pad * 2;
+      const rot = getComputedStyle(el).getPropertyValue('--rot') || '0deg';
+      if (first) sel.style.transition = 'none';
+      Object.assign(sel.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, transform: `rotate(${rot})` });
+      if (first) requestAnimationFrame(() => (sel.style.transition = ''));
+      tag.textContent = step.tag;
+      size.textContent = `${Math.round(el.offsetWidth * 1.5)} × ${Math.round(el.offsetHeight * 1.5)}`;
+      ctx.textContent = step.ctx;
+      root.querySelectorAll('[data-tool]').forEach((t) => t.classList.toggle('on', (t as HTMLElement).dataset.tool === step.tool));
+      root.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('on', (r as HTMLElement).dataset.row === step.el));
+      root.querySelectorAll('[data-el]').forEach((e) => e.classList.toggle('is-sel', e === el));
+      return { x, y, w, h, el };
+    };
+
+    const go = () => {
+      const step = STEPS[i % STEPS.length];
+      const r = place(step);
+      // the cursor arrives a moment before the frame, then "clicks"
+      cursor.style.left = `${r.x + r.w * 0.62}px`;
+      cursor.style.top = `${r.y + r.h * 0.58}px`;
+      cursor.classList.remove('click');
+      setTimeout(() => cursor.classList.add('click'), 820);
+      // dragging the photo: a nudge with a snap guide
+      if (step.el === 'photo') {
+        setTimeout(() => {
+          r.el.classList.add('nudge');
+          guide.style.left = `${board.offsetLeft + r.el.offsetLeft + r.el.offsetWidth / 2}px`;
+          guide.classList.add('on');
+        }, 1200);
+        setTimeout(() => {
+          r.el.classList.remove('nudge');
+          guide.classList.remove('on');
+        }, 2400);
+      }
+      i++;
+      timer = window.setTimeout(() => visible && go(), 3400);
+    };
+
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      if (!root.querySelector('[data-el="shape"].is-sel')) return;
+      wob += 0.035;
+      drawPath();
+    };
+
+    const start = () => {
+      place(STEPS[0], true);
+      if (reduced) return;
+      cursor.style.opacity = '1';
+      clearTimeout(timer);
+      timer = window.setTimeout(go, 900);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+    };
+
+    const current = () => STEPS[(i + STEPS.length - 1) % STEPS.length];
+    const refit = () => place(i === 0 ? STEPS[0] : current(), true);
+    new ResizeObserver(refit).observe(stage);
+    // the display font changes the text's size once it has loaded
+    document.fonts?.ready.then(refit);
+    window.addEventListener('load', refit, { once: true });
+    new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was && !reduced) {
+        clearTimeout(timer);
+        timer = window.setTimeout(go, 400);
+      }
+    }).observe(root);
+    start();
+  });
+</script>
+
+<style>
+  .hc {
+    --ui: #1f1f23;
+    --ui-2: #2a2a30;
+    --ui-line: #34343b;
+    --ui-text: #c9c9d1;
+    --sel: #3d7bff;
+    position: relative;
+    width: 100%;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--ui);
+    color: var(--ui-text);
+    font: 500 12px/1.2 var(--font-body);
+    box-shadow: 0 30px 60px -30px rgba(21, 21, 21, 0.45);
+    container-type: inline-size;
+    user-select: none;
+  }
+  .hc-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 40px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--ui-line);
+    background: var(--ui-2);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .hc-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .hc-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #46464e;
+  }
+  .hc-doc em {
+    font-style: normal;
+    opacity: 0.55;
+  }
+  .hc-ctx {
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--ui);
+    border: 1px solid var(--ui-line);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 11px;
+    color: #e8e8ee;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 62%;
+  }
+  .hc-body {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 148px;
+    aspect-ratio: 16 / 11;
+  }
+  .hc-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 12px;
+    border-right: 1px solid var(--ui-line);
+    background: var(--ui-2);
+  }
+  .hc-tools i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    transition: background 0.25s, color 0.25s;
+  }
+  .hc-tools svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+  .hc-tools i.on {
+    background: var(--sel);
+    color: #fff;
+  }
+  .hc-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 1.5px) 0 0 / 18px 18px,
+      #26262b;
+  }
+  .hc-board {
+    position: absolute;
+    inset: 9% 7% 8%;
+    background: var(--ground);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .hc-board-label {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin-bottom: 6px;
+    font: 500 10px/1 ui-monospace, Menlo, monospace;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+  .hc-el {
+    position: absolute;
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .hc-type {
+    left: 7%;
+    top: 9%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: clamp(30px, 10cqi, 86px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+  }
+  .hc-type-2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+  .hc-photo {
+    right: 7%;
+    top: 7%;
+    width: 33%;
+    aspect-ratio: 4 / 5;
+  }
+  .hc-photo img,
+  .hc-neon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .hc-photo.nudge {
+    transform: rotate(var(--rot)) translate(-10px, -8px);
+  }
+  .hc-fxchip {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hc-shape {
+    left: 8%;
+    top: 55%;
+    width: 33%;
+  }
+  .hc-vec {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .hc-vec path {
+    fill: var(--lime);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .hc-nodes {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .hc-shape.is-sel .hc-nodes {
+    opacity: 1;
+  }
+  .hc-nodes :global(line) {
+    stroke: var(--sel);
+    stroke-width: 1.2;
+  }
+  .hc-nodes :global(circle) {
+    fill: #fff;
+    stroke: var(--sel);
+    stroke-width: 1.4;
+  }
+  .hc-nodes :global(rect) {
+    fill: var(--sel);
+    stroke: #fff;
+    stroke-width: 1.2;
+  }
+  .hc-neon {
+    left: 46%;
+    top: 61%;
+    width: 26%;
+    aspect-ratio: 4 / 3;
+  }
+  .hc-swatches {
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+    display: flex;
+    gap: 6px;
+  }
+  .hc-swatches i {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--c);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+  .hc-sel {
+    position: absolute;
+    border: 1.5px solid var(--sel);
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    transition:
+      left 0.6s cubic-bezier(0.3, 0.8, 0.2, 1),
+      top 0.6s cubic-bezier(0.3, 0.8, 0.2, 1),
+      width 0.6s cubic-bezier(0.3, 0.8, 0.2, 1),
+      height 0.6s cubic-bezier(0.3, 0.8, 0.2, 1),
+      transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+    transition-delay: 0.45s;
+  }
+  .hc-sel i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: #fff;
+    border: 1.5px solid var(--sel);
+    border-radius: 2px;
+  }
+  .h1 { left: 0; top: 0; }
+  .h2 { left: 50%; top: 0; }
+  .h3 { left: 100%; top: 0; }
+  .h4 { left: 100%; top: 50%; }
+  .h5 { left: 100%; top: 100%; }
+  .h6 { left: 50%; top: 100%; }
+  .h7 { left: 0; top: 100%; }
+  .h8 { left: 0; top: 50%; }
+  .hc-tag,
+  .hc-size {
+    position: absolute;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: var(--sel);
+    color: #fff;
+    font: 500 10px/1 ui-monospace, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .hc-tag {
+    left: -1.5px;
+    bottom: calc(100% + 7px);
+  }
+  .hc-size {
+    left: 50%;
+    top: calc(100% + 7px);
+    transform: translateX(-50%);
+  }
+  .hc-guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #ff3ea5;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .hc-guide.on {
+    opacity: 1;
+  }
+  .hc-cursor {
+    position: absolute;
+    left: 60%;
+    top: 60%;
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    stroke: #151515;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    opacity: 0;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    transition:
+      left 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+      top 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 0.4s;
+    z-index: 5;
+  }
+  .hc-cursor.click {
+    animation: hc-click 0.28s ease;
+  }
+  @keyframes hc-click {
+    50% {
+      transform: scale(0.82);
+    }
+  }
+  .hc-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 8px;
+    border-left: 1px solid var(--ui-line);
+    background: var(--ui-2);
+    font-size: 11px;
+  }
+  .hc-layers strong {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8d8d96;
+    padding: 0 6px 6px;
+  }
+  .hc-layers span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.25s, color 0.25s;
+  }
+  .hc-layers span.on {
+    background: var(--sel);
+    color: #fff;
+  }
+  .hc-layers b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: #3a3a42;
+    color: #fff;
+    font: 700 10px/1 var(--font-display);
+  }
+  .hc-layers b.img {
+    background: linear-gradient(135deg, #3dffc8, #3d7bff 55%, #ff3ea5);
+  }
+  .hc-layers b.vec {
+    background: var(--lime);
+    border-radius: 50%;
+  }
+  .hc-layers b.art {
+    background: var(--ground);
+  }
+  @container (max-width: 640px) {
+    .hc-body {
+      grid-template-columns: 40px minmax(0, 1fr);
+      aspect-ratio: 4 / 3.4;
+    }
+    .hc-layers {
+      display: none;
+    }
+    .hc-doc {
+      display: none;
+    }
+    .hc-ctx {
+      max-width: none;
+    }
+  }
+  @container (max-width: 420px) {
+    .hc-tools {
+      display: none;
+    }
+    .hc-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hc-board {
+      inset: 10% 5% 6%;
+    }
+  }
+</style>
