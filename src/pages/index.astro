@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import JoinBlock from '../components/JoinBlock.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
+import HeroCanvas from '../components/HeroCanvas.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
 import { sections, collectionsInfo, getProducts, priceLabel, sectionOf, type SectionKey } from '../lib/catalog';
@@ -69,13 +70,8 @@ const popular = ['halftone', 'riso', 'carousel', 'brand board'];
         {popular.map((term) => <a href={`/shop/?q=${encodeURIComponent(term)}`}>{term}</a>)}
       </div>
     </div>
-    <div class="collage" aria-hidden="true">
-      <div class="c c1"><img src="/images/hero-offset.webp" alt="" /><span>Offset textures</span></div>
-      <div class="c c2"><i class="dot"></i><i class="sq"></i><span>Detach starter kit</span></div>
-      <div class="c c3">
-        <div class="chips"><i></i><i></i><i></i></div>
-        <strong>Social pack · 30 slides</strong>
-      </div>
+    <div class="hero-canvas">
+      <HeroCanvas />
     </div>
   </section>
 
@@ -269,7 +265,11 @@ const popular = ['halftone', 'riso', 'carousel', 'brand board'];
     padding-bottom: 72px;
   }
   .hero-copy {
-    flex: 1 1 520px;
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .hero-canvas {
+    flex: 1.25 1 560px;
     min-width: 0;
   }
   .eyebrow {
@@ -334,126 +334,6 @@ const popular = ['halftone', 'riso', 'carousel', 'brand board'];
     border-radius: 999px;
     padding: 6px 12px;
     text-decoration: none;
-  }
-
-  .collage {
-    flex: 1 1 440px;
-    min-width: 0;
-    position: relative;
-    height: 460px;
-  }
-  .c {
-    position: absolute;
-    border: 1.5px solid var(--ink);
-    border-radius: 24px;
-    overflow: hidden;
-  }
-  .c span {
-    position: absolute;
-    left: 24px;
-    bottom: 24px;
-  }
-  .c1 span {
-    bottom: auto;
-    top: 24px;
-  }
-  .c1 img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .c span {
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-weight: 600;
-    font-size: 14px;
-    background: var(--paper);
-  }
-  .c1 {
-    left: 4%;
-    top: 30px;
-    width: 58%;
-    height: 340px;
-    background: var(--lilac) radial-gradient(rgba(21, 21, 21, 0.35) 1.4px, transparent 1.8px) 0 0 / 11px 11px;
-    transform: rotate(-6deg);
-  }
-  .c2 {
-    right: 2%;
-    top: 0;
-    width: 50%;
-    height: 300px;
-    background: var(--ink);
-    transform: rotate(5deg);
-  }
-  .c2 .dot {
-    position: absolute;
-    left: 28px;
-    top: 28px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: var(--lime);
-  }
-  .c2 .sq {
-    position: absolute;
-    left: 96px;
-    top: 96px;
-    width: 120px;
-    height: 120px;
-    border-radius: 18px;
-    border: 2px solid var(--lilac);
-  }
-  .c2 span {
-    background: var(--lime);
-  }
-  .c3 {
-    left: 30%;
-    bottom: 0;
-    width: 46%;
-    height: 200px;
-    background: var(--lime);
-    transform: rotate(-1.5deg);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .chips {
-    display: flex;
-    gap: 8px;
-  }
-  .chips i {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--ink);
-  }
-  .chips i:nth-child(2) {
-    background: var(--lilac);
-  }
-  .chips i:nth-child(3) {
-    background: var(--paper);
-  }
-  .c3 strong {
-    font-family: var(--font-display);
-    font-size: 26px;
-    line-height: 1.05;
-  }
-  @media (max-width: 640px) {
-    .collage {
-      height: 360px;
-    }
-    .c1 {
-      height: 260px;
-    }
-    .c2 {
-      height: 230px;
-    }
-    .c3 {
-      height: 160px;
-      width: 60%;
-      left: 20%;
-    }
   }
 
   .bundle-strip {
