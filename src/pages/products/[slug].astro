@@ -29,6 +29,13 @@ const specs = [{ label: 'Works with', value: d.tools.map((t) => tools[t]).join('
 const coll = d.collection !== 'none' ? collectionsInfo[d.collection] : null;
 const tutorial = d.tutorial ? await getEntry('tutorials', d.tutorial) : undefined;
 
+// All-access nudge under the buy button, on every product (free ones too)
+const allAccessLine = !site.allAccess?.live
+  ? 'Every pack, current and new. Coming soon: join the waitlist'
+  : d.free || d.comingSoon
+    ? 'Want every pack? Get them all, current and new'
+    : 'Also included, with every other pack';
+
 // Gallery: uploaded images, or brand placeholders until real previews exist
 type View = { image?: string; before?: string; video?: string; demo?: string; alt: string; color: typeof d.color; motif: typeof d.motif };
 const placeholderColors = [d.color, d.color === 'lilac' ? 'lime' : 'lilac', 'white', 'ink'] as const;
@@ -99,6 +106,9 @@ const related = (
                 <div class="demo" style={`aspect-ratio:${d.demoAspect.replace('/', ' / ')}`}>
                   <iframe src={v.demo} title={v.alt} loading={i === 0 ? 'eager' : 'lazy'} allow="fullscreen; autoplay" />
                   <span class="live pill pill-lime">Live demo · try it</span>
+                  <a class="btn btn-lime open-demo" href={d.previewUrl || d.demoUrl} target="_blank" rel="noopener">
+                    Open playground <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               ) : v.before && v.image ? (
                 <BeforeAfter after={v.image} before={v.before} alt={v.alt} label={v.alt.includes(' · ') ? v.alt.split(' · ')[0] : 'After'} eager={i === 0} />
@@ -190,14 +200,19 @@ const related = (
       }
 
       {
-        d.demoUrl && (
-          <a href={d.previewUrl || d.demoUrl} class="btn btn-block" target="_blank" rel="noopener">
-            Open live preview <span aria-hidden="true">↗</span>
+        /* no demo slide in the gallery: keep the preview as a quiet link here */
+        d.demoUrl && !demoView && (
+          <a href={d.previewUrl || d.demoUrl} class="side-link" target="_blank" rel="noopener">
+            Open the live preview <span aria-hidden="true">↗</span>
           </a>
         )
       }
 
-      {!d.free && !d.comingSoon && <a href="/#pricing" class="btn btn-lime btn-block">Included in All-access</a>}
+      <a href="/#pricing" class="all-access">
+        <span class="aa-tag">All-access</span>
+        <span class="aa-text">{allAccessLine}</span>
+        <span class="aa-go" aria-hidden="true">→</span>
+      </a>
 
       {!d.comingSoon && (
       <ul class="trust">
@@ -376,6 +391,14 @@ const related = (
     top: 14px;
     pointer-events: none;
   }
+  .demo .open-demo {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
   .demo-thumb {
     display: grid;
     place-items: center;
@@ -486,6 +509,46 @@ const related = (
   .buy-btn {
     min-height: 52px;
     font-size: 16px;
+  }
+  .side-link {
+    align-self: flex-start;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .all-access {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px dashed var(--ink);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .all-access:hover {
+    color: var(--ink);
+    background: var(--lilac-tint);
+  }
+  .aa-tag {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--lime);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .aa-text {
+    flex: 1;
+  }
+  .aa-go {
+    font-weight: 700;
+    transition: translate 0.15s;
+  }
+  .all-access:hover .aa-go {
+    translate: 3px 0;
   }
   .trust {
     margin: 0;
