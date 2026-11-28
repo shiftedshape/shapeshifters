@@ -304,6 +304,8 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     margin: 0.06em 0.2em 0.26em -0.02em;
     color: var(--slab-fg);
     white-space: nowrap;
+    rotate: -2.2deg; /* word and slab tilt together, like a sticker */
+    transform-origin: 30% 60%;
   }
   .slab::before,
   .slab::after {
@@ -312,7 +314,6 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     inset: 0.2em 0 -0.2em 0;
     border: 5px solid var(--ink);
     border-radius: 16px;
-    rotate: -2.2deg;
     pointer-events: none;
   }
   .slab::before {

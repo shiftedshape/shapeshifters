@@ -46,7 +46,7 @@ const makers = {
   sparkle(){ const s=new THREE.Shape(); const R=12, k=2.2; s.moveTo(0,R);
     s.quadraticCurveTo(k,k,R,0); s.quadraticCurveTo(k,-k,0,-R); s.quadraticCurveTo(-k,-k,-R,0); s.quadraticCurveTo(-k,k,0,R); return ext(s, 3.4, 1.0, C.lime); },
   frame(){ const grp=new THREE.Group(); const o=roundRect(22,16,1.2); o.holes.push(roundRect(19.6,13.6,0.6)); grp.add(ext(o,1.4,0.5,C.white));
-    for(const [x,y] of [[-11,-8],[11,-8],[-11,8],[11,8],[0,-8],[0,8]]){ const h=ext(roundRect(3.6,3.6,0.6),1.6,0.5,C.lilac); h.position.set(x,y,0.6); grp.add(h);} return grp; },
+    for(const [x,y] of [[-11,-8],[11,-8],[-11,8],[11,8]]){ const h=ext(roundRect(3.6,3.6,0.6),1.6,0.5,C.lilac); h.position.set(x,y,0.6); grp.add(h);} return grp; },
   nib(){ const grp=new THREE.Group(); const s=new THREE.Shape(); const p=[[-5.2,6],[5.2,6],[8,-1.5],[0,-15],[-8,-1.5]];
     s.moveTo(...p[0]); p.slice(1).forEach(q=>s.lineTo(...q)); s.closePath();
     const h=new THREE.Path(); h.absarc(0,-3.2,1.9,0,Math.PI*2,true); s.holes.push(h);
@@ -107,6 +107,7 @@ const makers = {
     const h=new THREE.Path(); h.absarc(0,-2.2,1.9,0,Math.PI*2,true); s.holes.push(h);
     const sl=new THREE.Path(); sl.moveTo(-0.38,-4.5); sl.lineTo(-0.38,-12.2); sl.lineTo(0.38,-12.2); sl.lineTo(0.38,-4.5); sl.closePath(); s.holes.push(sl);
     nib.add(ext(s,3,0.9,C.lime));
+    const dot=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,3.6,48), side()); dot.rotation.x=Math.PI/2; dot.position.set(0,-2.2,1.5); nib.add(dot);
     const grip=ext(roundRect(9.2,5,1.2),3,0.9,C.ink); grip.position.y=9; nib.add(grip);
     const back=ext(roundRect(6.4,3,1),3,0.9,C.ink); back.position.y=13.2; nib.add(back);
     // tip sits on the anchor at the origin, nib leans like the tool icon
