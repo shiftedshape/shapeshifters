@@ -13,6 +13,8 @@ excerpt: Prism splits the colour, pixel smears a grid behind the pointer,
   custom options for each style to create unique visuals.
 free: false
 cover: /images/products/shader-media/01.webp
+demoUrl: /demos/shader-media/embed/
+previewUrl: /demos/shader-media/
 demoEmbed: true
 demoAspect: 16/9
 color: lilac
