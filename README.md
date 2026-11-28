@@ -64,6 +64,17 @@ Web products (WebGL effects, Framer components, code) have three extra fields in
 - **Cover video**: a short muted loop (MP4/WebM, a few MB) that plays on cards instead of the
   cover image. Keep the cover image too: it is the poster and the share image.
 
+## Demo style
+
+Every live demo and playground (WebGL, shaders, Framer components, tools) uses the same look:
+black UI, lime accent, lilac as second colour. Add one line to a new demo page:
+
+    <link rel="stylesheet" href="/demos/shapeshifters-ui.css">
+
+and build it on the `--ss-*` tokens in that file (`--ss-bg`, `--ss-panel`, `--ss-line`, `--ss-fg`,
+`--ss-muted`, `--ss-lime`, `--ss-lilac`, `--ss-on-accent`, `--ss-font`, `--ss-display`, `--ss-mono`).
+Change a colour there and every demo follows.
+
 ## Before/after sliders
 
 A gallery image can have a **Before image (optional)**: the same photo without the effect. The
