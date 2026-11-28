@@ -1,6 +1,6 @@
 # Ticker 3D objects
 
-The keycap, pointer, hashtag, sparkle, selection frame, "Aa" and pen nib in the home ticker are
+The keycap, pencil, pointer, layer stack, hashtag, pen tool, sparkle, dropper, selection frame, bezier anchor and "Aa" in the home ticker are
 rendered with three.js: brand-colour face, near-black extruded sides.
 
 To add or change one:

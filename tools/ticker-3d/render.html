@@ -51,6 +51,56 @@ const makers = {
     s.moveTo(...p[0]); p.slice(1).forEach(q=>s.lineTo(...q)); s.closePath();
     const h=new THREE.Path(); h.absarc(0,-3.2,1.9,0,Math.PI*2,true); s.holes.push(h);
     grp.add(ext(s,3,0.9,C.lilac)); const cap=ext(roundRect(12,4.2,1.2),3,0.9,C.white); cap.position.y=9.6; grp.add(cap); return grp; },
+
+  pen(){ const grp=new THREE.Group(); const s=new THREE.Shape();
+    s.moveTo(-5,6); s.lineTo(5,6); s.bezierCurveTo(8.6,2.5,7.4,-4.5,0,-16); s.bezierCurveTo(-7.4,-4.5,-8.6,2.5,-5,6);
+    const h=new THREE.Path(); h.absarc(0,-2.4,1.8,0,Math.PI*2,true); s.holes.push(h);
+    const sl=new THREE.Path(); sl.moveTo(-0.32,-4.6); sl.lineTo(-0.32,-12.6); sl.lineTo(0.32,-12.6); sl.lineTo(0.32,-4.6); sl.closePath(); s.holes.push(sl);
+    grp.add(ext(s,3,0.9,C.lilac));
+    const col=ext(roundRect(12.4,3,1),3,0.9,C.ink); col.position.y=7.9; grp.add(col);
+    const cap=ext(roundRect(10,7,2),3,0.9,C.white); cap.position.y=12.6; grp.add(cap);
+    return grp; },
+  anchor(){ const grp=new THREE.Group(); const L=30, r=0.55;
+    const bar=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,20), side()); bar.rotation.z=Math.PI/2; grp.add(bar);
+    const a=ext(roundRect(6.4,6.4,1),2.4,0.7,C.white); a.position.z=-1.2; a.rotation.z=Math.PI/4; grp.add(a);
+    for(const x of [-L/2, L/2]){ const k=new THREE.Mesh(new THREE.SphereGeometry(2.6,48,32), face(C.lime)); k.position.x=x; grp.add(k);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.42,16,48), side()); ring.position.x=x; grp.add(ring); }
+    const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(-19,-12,0),new THREE.Vector3(-9,-2.6,0),new THREE.Vector3(0,0,0),new THREE.Vector3(9,-2.6,0),new THREE.Vector3(19,-12,0)]);
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(cv,80,1.05,20), face(C.lilac)));
+    return grp; },
+  pencil(){ const grp=new THREE.Group(); const R=3.3, Lb=40;
+    const wc=document.createElement('canvas'); wc.width=256; wc.height=256; const g=wc.getContext('2d'); g.fillStyle='#e7c194'; g.fillRect(0,0,256,256);
+    for(let i=0;i<70;i++){ g.strokeStyle=`rgba(150,95,45,${0.08+Math.random()*0.18})`; g.lineWidth=1+Math.random()*2; g.beginPath(); const x=Math.random()*256; g.moveTo(x,0); g.bezierCurveTo(x+Math.random()*20-10,90,x+Math.random()*20-10,170,x+Math.random()*16-8,256); g.stroke(); }
+    const wt=new THREE.CanvasTexture(wc); wt.colorSpace=THREE.SRGBColorSpace;
+    const paint=new THREE.MeshPhysicalMaterial({ color:C.lime, roughness:0.3, clearcoat:0.8, clearcoatRoughness:0.15, flatShading:true });
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(R,R,Lb,6,1), paint); grp.add(body);
+    // printed stripe + ink lettering band
+    
+    const woodL=8.5; const wood=new THREE.Mesh(new THREE.CylinderGeometry(R*0.98,1.15,woodL,48,1,true), new THREE.MeshStandardMaterial({map:wt, roughness:0.85, side:THREE.DoubleSide}));
+    wood.position.y=-Lb/2-woodL/2; grp.add(wood);
+    // scalloped edge where paint meets wood: small paint cone
+    const scal=new THREE.Mesh(new THREE.CylinderGeometry(R,R*0.86,1.3,6,1,true), paint); scal.position.y=-Lb/2-0.65; grp.add(scal);
+    const lead=new THREE.Mesh(new THREE.CylinderGeometry(1.15,0.12,3.4,32), new THREE.MeshPhysicalMaterial({color:'#2a2a2e', roughness:0.35, metalness:0.6})); lead.position.y=-Lb/2-woodL-1.7; grp.add(lead);
+    const metal=new THREE.MeshPhysicalMaterial({color:'#d9d9de', roughness:0.22, metalness:1});
+    const fer=new THREE.Mesh(new THREE.CylinderGeometry(R*1.07,R*1.07,5.5,48), metal); fer.position.y=Lb/2+2.75; grp.add(fer);
+    for(const y of [0.9,2.0,3.5,4.6]){ const t=new THREE.Mesh(new THREE.TorusGeometry(R*1.07,0.22,10,48), metal); t.rotation.x=Math.PI/2; t.position.y=Lb/2+y; grp.add(t); }
+    const er=new THREE.Mesh(new THREE.CapsuleGeometry(R*0.98,3.2,8,32), new THREE.MeshPhysicalMaterial({color:C.lilac, roughness:0.75, sheen:0.4})); er.position.y=Lb/2+5.5+1.4; grp.add(er);
+    return grp; },
+  dropper(){ const grp=new THREE.Group();
+    const lathe=(pts,mat)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),64),mat);
+    const bulbPts=[[0,22],[2.6,21.6],[3.9,20],[4.3,17],[4.1,13.5],[3.3,11.2],[3.0,10]];
+    const bc=new THREE.SplineCurve(bulbPts.map(([x,y])=>new THREE.Vector2(x,y))).getPoints(60).map(v=>[v.x,v.y]); bc[0]=[0,22];
+    grp.add(lathe(bc, new THREE.MeshPhysicalMaterial({color:C.lilac, roughness:0.55, clearcoat:0.3})));
+    grp.add(lathe([[0,10.4],[3.9,10.4],[3.9,7.6],[0,7.6]], face(C.ink,{r:0.3})));
+    const glassPts=[[2.25,7.8],[2.25,-8],[1.9,-11],[0.75,-17],[0.55,-18.2],[0,-18.3]];
+    const glass=lathe(glassPts, new THREE.MeshPhysicalMaterial({color:'#ffffff', roughness:0.05, metalness:0, transparent:true, opacity:0.5, clearcoat:1, clearcoatRoughness:0.02, side:THREE.DoubleSide, depthWrite:false}));
+    const liq=lathe([[0,-2],[1.85,-2],[1.85,-8],[1.55,-11],[0.5,-17.2],[0,-17.4]], new THREE.MeshPhysicalMaterial({color:C.lime, roughness:0.15, clearcoat:0.8, transparent:true, opacity:0.92}));
+    grp.add(liq); grp.add(glass);
+    const lip=new THREE.Mesh(new THREE.TorusGeometry(2.3,0.35,12,48), side()); lip.rotation.x=Math.PI/2; lip.position.y=7.4; grp.add(lip);
+    const drop=lathe([[0,-21],[0.5,-21.6],[1.15,-23],[1.35,-24.2],[1.0,-25.3],[0,-25.6]], new THREE.MeshPhysicalMaterial({color:C.lime, roughness:0.1, clearcoat:1}));
+    grp.add(drop); return grp; },
+  layers(){ const grp=new THREE.Group(); const cols=[C.white,C.lilac,C.lime];
+    cols.forEach((c,i)=>{ const m=ext(roundRect(22,22,4),1.8,0.8,c); m.position.z=i*6.8; m.position.x=i*0.0; grp.add(m); }); return grp; },
   type(){ const g=new TextGeometry('Aa',{ font, size:16, depth:3.6, curveSegments:16, bevelEnabled:true, bevelThickness:1, bevelSize:0.6, bevelSegments:6 });
     return new THREE.Mesh(g,[face(C.white), side()]); },
 };
