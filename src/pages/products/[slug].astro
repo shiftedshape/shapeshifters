@@ -7,6 +7,8 @@ import ProductCard from '../../components/ProductCard.astro';
 import JoinBlock from '../../components/JoinBlock.astro';
 import PolarEmbed from '../../components/PolarEmbed.astro';
 import site from '../../data/site.json';
+import sharp from 'sharp';
+import path from 'node:path';
 import { categories, collectionsInfo, sections, tools, euro, getProducts, type Product, type SectionKey } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -57,6 +59,28 @@ const views: View[] = demoView
   : d.coverVideo
     ? [{ video: d.coverVideo, image: d.cover, alt: d.title, color: d.color, motif: d.motif }, ...(d.gallery.length ? imageViews : [])]
     : imageViews;
+// One frame size for the whole gallery, so switching thumbnails never makes the page jump:
+// the live demo's shape when there is one, otherwise the first image's own proportions.
+// Images with a different shape are shown whole inside that frame.
+async function ratioOf(src?: string) {
+  if (!src || !src.startsWith('/') || /\.(mp4|webm|mov)$/i.test(src)) return null;
+  try {
+    const m = await sharp(path.join(process.cwd(), 'public', decodeURI(src))).metadata();
+    return m.width && m.height ? m.width / m.height : null;
+  } catch {
+    return null;
+  }
+}
+const [aw, ah] = d.demoAspect.split('/').map(Number);
+const stageRatio = demoView ? aw / ah : ((await ratioOf(views[0]?.image)) ?? 3 / 2);
+const viewFit = await Promise.all(
+  views.map(async (v) => {
+    const r = await ratioOf(v.image);
+    return r && Math.abs(r - stageRatio) / stageRatio < 0.04 ? 'cover' : 'contain';
+  }),
+);
+const stageAspect = `${stageRatio.toFixed(4)} / 1`;
+
 const toolNames = d.tools.map((t) => tools[t]);
 const isWeb = cat.section === 'web';
 
@@ -103,9 +127,8 @@ const related = (
           views.map((v, i) => (
             <div class="view" data-view={i} hidden={i !== 0}>
               {v.demo ? (
-                <div class="demo" style={`aspect-ratio:${d.demoAspect.replace('/', ' / ')}`}>
+                <div class="demo" style={`aspect-ratio:${stageAspect}`}>
                   <iframe src={v.demo} title={v.alt} loading={i === 0 ? 'eager' : 'lazy'} allow="fullscreen; autoplay" />
-                  <span class="live pill pill-lime">Live demo · try it</span>
                   <a class="btn btn-lime open-demo" href={d.previewUrl || d.demoUrl} target="_blank" rel="noopener">
                     Open playground <span aria-hidden="true">↗</span>
                   </a>
@@ -113,7 +136,7 @@ const related = (
               ) : v.before && v.image ? (
                 <BeforeAfter after={v.image} before={v.before} alt={v.alt} label={v.alt.includes(' · ') ? v.alt.split(' · ')[0] : 'After'} eager={i === 0} />
               ) : (
-                <Thumb color={v.color} motif={v.motif} image={v.image} video={v.video} alt={v.alt} ratio={v.image && !v.video ? 'auto' : undefined} radius="var(--radius-lg)" />
+                <Thumb color={v.color} motif={v.motif} image={v.image} video={v.video} alt={v.alt} ratio={stageAspect} fit={v.image ? viewFit[i] : 'cover'} radius="var(--radius-lg)" />
               )}
             </div>
           ))
@@ -150,7 +173,7 @@ const related = (
             <p class="single">
               <span class="pill pill-lilac">Coming soon</span>
             </p>
-            <a href="#join" class="btn btn-ink btn-block buy-btn">Get notified when it drops</a>
+            <a href="#join" class="btn btn-lime btn-block buy-btn">Get notified when it drops</a>
           </>
         ) : (
           <>
@@ -184,7 +207,7 @@ const related = (
         }
 
         <a
-          class="btn btn-ink btn-block buy-btn"
+          class="btn btn-lime btn-block buy-btn"
           data-buy
           href={first.checkoutUrl || undefined}
           aria-disabled={first.checkoutUrl ? undefined : 'true'}
@@ -393,12 +416,6 @@ const related = (
     width: 100%;
     height: 100%;
     border: 0;
-  }
-  .demo .live {
-    position: absolute;
-    left: 14px;
-    top: 14px;
-    pointer-events: none;
   }
   .demo .open-demo {
     position: absolute;
