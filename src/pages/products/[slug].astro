@@ -216,8 +216,17 @@ const related = (
 
       {!d.comingSoon && (
       <ul class="trust">
-        <li><span aria-hidden="true">↓</span>Instant download after checkout</li>
-        <li><span aria-hidden="true">€</span>VAT and invoice handled at checkout</li>
+        {d.free ? (
+          <>
+            <li><span aria-hidden="true">↓</span>Instant download, just your email</li>
+            <li><span aria-hidden="true">✓</span>No card needed, nothing to cancel</li>
+          </>
+        ) : (
+          <>
+            <li><span aria-hidden="true">↓</span>Instant download after checkout</li>
+            <li><span aria-hidden="true">€</span>VAT and invoice handled at checkout</li>
+          </>
+        )}
         <li><span aria-hidden="true">↻</span>Free updates to this {isWeb ? 'component' : 'pack'}</li>
         {site.discordUrl && <li><span aria-hidden="true">#</span>Shapeshifters Discord role included</li>}
       </ul>
