@@ -118,6 +118,40 @@ const makers = {
     const end=new THREE.Mesh(new THREE.SphereGeometry(2.3,48,32), face(C.lilac)); end.position.set(-24,-12,1.4); grp.add(end);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(2.3,0.4,16,48), side()); ring.position.set(-24,-12,1.4); grp.add(ring);
     return grp; },
+
+  hand(){ const grp=new THREE.Group();
+    const M=[
+'.....XX..........',
+'....X..X.........',
+'....X..X.........',
+'....X..X.........',
+'....X..X.........',
+'....X..XXX.......',
+'....X..X..XXX....',
+'....X..X..X..XX..',
+'.XX.X..X..X..X.X.',
+'X..XX..X..X..X..X',
+'X...X...........X',
+'.X..............X',
+'..X.............X',
+'..X............X.',
+'...X...........X.',
+'...X..........X..',
+'....X.........X..',
+'....X........X...',
+'.....X.......X...',
+'.....XXXXXXXXX...'];
+    const H=M.length, W=M[0].length; const ext=new Set(); const st=[[0,0]];
+    const at=(r,c)=> (r<0||c<0||r>=H||c>=W)?null:M[r][c];
+    // flood the outside (4-connected) so everything else that isn't outline is fill
+    const key=(r,c)=>r+','+c; const q=[]; for(let c=0;c<W;c++){q.push([0,c],[H-1,c]);} for(let r=0;r<H;r++){q.push([r,0],[r,W-1]);}
+    while(q.length){ const [r,c]=q.pop(); if(at(r,c)!=='.'||ext.has(key(r,c))) continue; ext.add(key(r,c)); q.push([r+1,c],[r-1,c],[r,c+1],[r,c-1]); }
+    const gInk=new RoundedBoxGeometry(1.02,1.02,2.6,2,0.14), gFill=new RoundedBoxGeometry(1.02,1.02,2.2,2,0.14);
+    const mInk=side(), mFill=face(C.white,{r:0.35,cc:0.35});
+    for(let r=0;r<H;r++) for(let c=0;c<W;c++){ const ch=M[r][c];
+      if(ch==='X'){ const m=new THREE.Mesh(gInk,mInk); m.position.set(c-W/2, H/2-r, 0); grp.add(m); }
+      else if(!ext.has(key(r,c))){ const m=new THREE.Mesh(gFill,mFill); m.position.set(c-W/2, H/2-r, 0.25); grp.add(m); } }
+    return grp; },
   type(){ const g=new TextGeometry('Aa',{ font, size:16, depth:3.6, curveSegments:16, bevelEnabled:true, bevelThickness:1, bevelSize:0.6, bevelSegments:6 });
     return new THREE.Mesh(g,[face(C.white), side()]); },
 };
