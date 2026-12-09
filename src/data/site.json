@@ -92,5 +92,23 @@
     "alt": "Neon Sun from Acid Smudge FX on a neon street at night",
     "link": "/products/acid-smudge-fx/",
     "linkText": "See Acid Smudge FX"
+  },
+  "heroReel": {
+    "speed": 24,
+    "hoverSpeed": 0.35,
+    "idleEffect": 0.1,
+    "lens": 0.5,
+    "blur": 1,
+    "dim": 0.25,
+    "ripple": 1,
+    "bend": 1,
+    "twist": 0.8,
+    "motionBlur": 1,
+    "lanes": 2,
+    "alternate": true,
+    "cardWidth": 280,
+    "gap": 18,
+    "radius": 14,
+    "draggable": true
   }
 }
