@@ -25,13 +25,13 @@
     "linkText": "See Acid Smudge FX"
   },
   "heroReel": {
-    "speed": 24,
+    "speed": 18,
     "hoverSpeed": 0.35,
     "idleEffect": 0.1,
-    "lens": 0.5,
+    "lens": 0,
     "blur": 1,
     "dim": 0.25,
-    "ripple": 1,
+    "ripple": 0,
     "bend": 1,
     "twist": 0.8,
     "motionBlur": 1,
