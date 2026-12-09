@@ -29,9 +29,10 @@ npm run build    # outputs to dist/
 
 - `/` homepage, with two ways in: "I design in Affinity" and "I build for the web"
 - `/shop/` everything, with live search and a "Works with" filter (`/shop/?q=halftone`, `?tool=framer`)
-- Three sections, each with a page per type:
-  - `/graphics/`: `effects`, `textures`, `brushes`, `icons`, `mockups`
+- Four sections, each with a page per type:
+  - `/graphics/`: `effects`, `textures`, `brushes`, `icons`
   - `/templates/`: `social`, `brand`, `print`, `presentations`
+  - `/mockups/`: `devices`, `posters`, `stationery`, `signage`, `social-ads`
   - `/web/`: `webgl`, `framer`, `code`, `sites`
 - `/collections/offset/`, `/collections/detach/`, `/collections/glass/` collections
 - `/products/<file-name>/` product pages

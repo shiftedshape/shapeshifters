@@ -21,6 +21,13 @@ export const sections = {
     title: 'Start from a strong layout',
     intro: 'Social posts, brand kits, print layouts and slides. Swap in your content and ship.',
   },
+  mockups: {
+    label: 'Mockups',
+    all: 'All mockups',
+    search: 'Search devices, posters, packaging, stickers…',
+    title: 'Show the work in context',
+    intro: 'Native Affinity mockups: drop your design onto a smart layer and it lands on the screen, the poster wall, the bag or the feed.',
+  },
   web: {
     label: 'Web',
     all: 'All web assets',
@@ -38,12 +45,17 @@ export const categories = {
   textures: { section: 'graphics', nav: 'Textures & overlays', label: 'Textures & overlays', title: 'Grit, grain and ink' },
   brushes: { section: 'graphics', nav: 'Brushes', label: 'Brushes', title: 'Mark-making that feels real' },
   icons: { section: 'graphics', nav: 'Icons & vectors', label: 'Icons & vectors', title: 'Shapes you can build with' },
-  mockups: { section: 'graphics', nav: 'Mockups', label: 'Mockups', title: 'Show the work in context' },
   // Templates
   social: { section: 'templates', nav: 'Social media', label: 'Social media templates', title: 'Post-ready in minutes' },
   brand: { section: 'templates', nav: 'Brand kits', label: 'Brand kits', title: 'A system, not just a logo' },
   print: { section: 'templates', nav: 'Print & posters', label: 'Print & posters', title: 'Made to be printed' },
   presentations: { section: 'templates', nav: 'Presentations', label: 'Presentations & pitch decks', title: 'Slides that hold together' },
+  // Mockups
+  devices: { section: 'mockups', nav: 'Devices & screens', label: 'Device & screen mockups', title: 'Phones, laptops and screens' },
+  posters: { section: 'mockups', nav: 'Posters & street', label: 'Poster & street mockups', title: 'Pasted up, out in the city' },
+  stationery: { section: 'mockups', nav: 'Stationery & packaging', label: 'Stationery & packaging mockups', title: 'Bags, boxes and paper goods' },
+  signage: { section: 'mockups', nav: 'Signs & stickers', label: 'Sign & sticker mockups', title: 'Stuck on, screwed on, glued on' },
+  'social-ads': { section: 'mockups', nav: 'Social & ads', label: 'Social & ad mockups', title: 'In the feed, before it goes live' },
   // Web
   webgl: { section: 'web', nav: 'WebGL effects', label: 'WebGL effects', title: 'Motion that reacts to the cursor' },
   framer: { section: 'web', nav: 'Framer components', label: 'Framer components', title: 'Drop in, publish' },
