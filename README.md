@@ -56,13 +56,22 @@ Web products (WebGL effects, Framer components, code) have three extra fields in
 - **Live demo URL**: a page that runs the effect. Adds an "Open live preview" button, and with
   **Show the demo in the gallery** on, the demo runs as the first gallery slide. Use a full URL
   (e.g. `https://fx.shiftedshape.com/embed/retro-screen/`) or a page in this site under
-  `public/demos/<name>/index.html` (then the URL is `/demos/<name>/`). Retro Screen, Glass Trail
-  and Selection Stage FX live there now: each has the effect's JavaScript next to its page, and
+  `public/demos/<name>/index.html` (then the URL is `/demos/<name>/`). Retro Screen, Glass Trail,
+  Selection Stage FX and Shift Reel live there now: each has the effect's JavaScript next to its page, and
   `embed/` is the bare effect for the gallery slide. An embed on another domain
   must allow `https://shapeshifters.supply` in its `frame-ancestors` header.
 - **Demo shape**: the aspect ratio of the demo slide.
 - **Cover video**: a short muted loop (MP4/WebM, a few MB) that plays on cards instead of the
   cover image. Keep the cover image too: it is the poster and the share image.
+
+## Home hero
+
+The home hero is **Shift Reel** (`src/components/HeroReel.astro`): every product's cover image
+drifts in two lanes that run in opposite directions, the full height of the screen. Hover wakes the
+lens, drag to throw it. It picks up new product covers by itself. The engine is the same file the
+product demo uses (`public/demos/shift-reel/shift-reel.js`). The previous hero, the Affinity-style
+canvas, is still in `src/components/HeroCanvas.astro`: swap the import in `src/pages/index.astro`
+to bring it back.
 
 ## Buttons and ticker
 

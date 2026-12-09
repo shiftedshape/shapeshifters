@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shift Reel · live demo</title>
+<link rel="stylesheet" href="/demos/shapeshifters-ui.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--ss-bg, #0b0b0d); overflow: hidden; }
+  #fx { position: fixed; inset: 0; }
+  .hint { position: fixed; right: 14px; bottom: 12px; margin: 0; font: 500 12px/1 var(--ss-mono, ui-monospace, Menlo, monospace); color: var(--ss-muted, #8d8d95); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="fx" aria-label="Shift Reel demo: hover to wake the lens, drag to throw the strip"></div>
+<p class="hint">hover · drag to throw</p>
+<script type="module">
+  import ShiftReel from '../shift-reel.js';
+  const covers = ['retro-screen', 'glitch-halftone', 'light-leak-fx', 'selection-stage', 'grain-orbs', 'vintage-film-fx',
+    'glass-trail', 'halftone-spray', 'glow-flow-fx', 'fluid-logo', 'acid-smudge-fx', 'noise-gradients'];
+  const el = document.getElementById('fx');
+  const size = () => {
+    const h = el.clientHeight || 400;
+    const ch = Math.round(Math.min(170, Math.max(100, h * 0.21)));
+    return { cardHeight: ch, cardWidth: Math.round(ch * 1.3) };
+  };
+  const reel = new ShiftReel(el, {
+    images: covers.map((c) => `/images/products/${c}/01.webp`),
+    ...size(),
+    gap: 18,
+    radius: 14,
+    speed: 30,
+    placeholder: '#16161a',
+  });
+  new ResizeObserver(() => reel.setOptions(size())).observe(el);
+</script>
+</body>
+</html>

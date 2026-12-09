@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Reel · Shapeshifters FX</title>
+<meta name="description" content="Shift Reel playground: a WebGL carousel whose thumbnails rotate slowly, then magnify, bend and blur at the edges on hover. Drag to throw it. Horizontal or full-height vertical.">
+<link rel="canonical" href="https://shapeshifters.supply/demos/shift-reel/">
+<link rel="stylesheet" href="/demos/shapeshifters-ui.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tool playground — black instrument panel, one lime accent, the reel is the show.
+   IDEA: a film reel / contact strip seen through a loupe.
+   PICTURE: the live WebGL reel itself, edge to edge.
+   COLOUR and TYPE: Shapeshifters ink #0b0b0b + lime #c6f432, lilac support; Space Grotesk + Inter.
+   LAYOUT: thin top bar, full-bleed stage, floating control panel at right (bottom sheet on phones). */
+:root{color-scheme:dark;--ink:#0b0b0b;--panel:#121212;--line:#242424;--txt:#f2f2ee;--mute:#8d8d86;--lime:#c6f432;--lilac:#cdb8ff;--ground:#f7f6f1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:relative;z-index:5;height:56px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1 "Space Grotesk",system-ui,sans-serif;white-space:nowrap}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:5px 3px 0 -1px var(--lilac)}
+.brand .back{font:500 13px Inter,system-ui,sans-serif;color:var(--mute);text-decoration:none;margin-left:6px}.brand .back:hover{color:var(--txt)}
+.seg{display:flex;background:#1a1a1a;border:1px solid var(--line);border-radius:999px;padding:3px;margin-inline:auto}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer;color:var(--mute);font-weight:600;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--lime);color:#111}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#171717;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#3a3a3a}
+.btn.lime{background:var(--lime);color:#111;border-color:var(--lime)}
+@media(max-width:820px){.brand .back{display:none}}
+@media(max-width:600px){.bar{gap:8px;padding:0 10px}.brand span{display:none}.btn .t{display:none}.seg button{padding:7px 10px}}
+</style>
+<header class="bar">
+  <div class="brand"><i></i><span>Shift Reel</span><a class="back" href="/products/shift-reel/">← Back to the product</a></div>
+  <div class="seg" role="group" aria-label="Layout">
+    <button id="mH" aria-pressed="true">Horizontal</button>
+    <button id="mV" aria-pressed="false">Vertical hero</button>
+  </div>
+  <div class="acts">
+    <label class="btn" for="files" title="Use your own images"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span class="t">Your images</span></label>
+    <input id="files" type="file" accept="image/*" multiple hidden>
+    <button class="btn lime" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="t">Copy config</span></button>
+  </div>
+</header>
+
+<style>
+.stage{position:relative;height:calc(100% - 56px);overflow:hidden;transition:background .4s}
+.stage[data-bg=ink]{background:var(--ink);--fg:#f2f2ee;--fg2:#8d8d86}
+.stage[data-bg=ground]{background:var(--ground);--fg:#151515;--fg2:#555}
+.stage[data-bg=lime]{background:var(--lime);--fg:#151515;--fg2:#3d4a12}
+.stage[data-bg=lilac]{background:var(--lilac);--fg:#151515;--fg2:#4b3d75}
+.view{position:absolute;inset:0;display:none}
+.stage[data-mode=h] #hView,.stage[data-mode=v] #vView{display:block}
+#hReel{position:absolute;inset:0}
+.cap{position:absolute;left:0;right:0;bottom:clamp(20px,7vh,64px);text-align:center;color:var(--fg);pointer-events:none}
+.cap b{font:700 clamp(20px,2.4vw,28px)/1.1 "Space Grotesk",system-ui,sans-serif;display:block}
+.cap span{color:var(--fg2);font-size:13px}
+.sample{position:absolute;left:16px;top:14px;font-size:13px;color:var(--fg2);pointer-events:none}
+#vView{display:none;grid-template-columns:minmax(0,1fr) minmax(0,46%);}
+.stage[data-mode=v] #vView{display:grid}
+.copy{align-self:center;padding:0 clamp(20px,5vw,72px);color:var(--fg)}
+.pill{display:inline-block;background:var(--lilac);color:#151515;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;margin:0 0 18px}
+.copy h1{font:700 clamp(36px,5.2vw,68px)/1.02 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.slab{display:inline-block;background:var(--lime);color:#151515;border:3px solid #151515;border-radius:16px;padding:0 .16em .06em;box-shadow:6px 6px 0 #151515;transform:rotate(-2deg)}
+.copy p{font-size:17px;max-width:30em;color:var(--fg2);margin:0 0 26px}
+.copy .row{display:flex;gap:10px;flex-wrap:wrap}
+.copy .row a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #151515}
+.copy .a1{background:#151515;color:#fff}.copy .a2{background:transparent;color:var(--fg);border-color:currentColor!important}
+#vReel{position:relative;height:100%}
+@media(max-width:760px){#vView{grid-template-columns:minmax(0,1fr) minmax(0,48%)}.copy p,.copy .row{display:none}.copy{padding:0 16px}}
+</style>
+<main class="stage" id="stage" data-mode="h" data-bg="ink">
+  <section class="view" id="hView" aria-label="Horizontal reel">
+    <p class="sample">Sample posters drawn in code. Load your own with Your images, or drop files here.</p>
+    <div id="hReel"></div>
+    <div class="cap" aria-live="polite"><b id="capT">Halftone Pack</b><span id="capN">1 of 12 · hover to wake the lens, drag to throw</span></div>
+  </section>
+  <section class="view" id="vView" aria-label="Vertical hero reel">
+    <div class="copy">
+      <p class="pill">For Affinity designers and web builders</p>
+      <h1>Affinity, <span class="slab">but louder.</span></h1>
+      <p>Affinity templates, brushes, textures and social media packs. Pay once, keep the files, and learn how to use them.</p>
+      <div class="row"><a class="a1" href="#">Browse the supply</a><a class="a2" href="#">Get all-access</a></div>
+    </div>
+    <div id="vReel"></div>
+  </section>
+</main>
+
+<style>
+.panel{position:fixed;z-index:6;top:68px;right:12px;width:288px;max-height:calc(100% - 80px);display:flex;flex-direction:column;background:rgba(18,18,18,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.ph b{font:700 15px "Space Grotesk",system-ui,sans-serif}
+.ph button{border:0;background:#1d1d1d;border-radius:10px;min-width:36px;min-height:36px;cursor:pointer}
+.pb{overflow:auto;padding:4px 16px 16px}
+.panel.closed .pb{display:none}
+.stage[data-mode=v]~.panel{right:auto;left:12px}
+.grp{margin-top:12px;color:var(--lime);font-weight:600;font-size:13px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:8px;font-size:13px;color:#cfcfc8}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mute)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--lime);height:22px;margin:0}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#cfcfc8;min-height:32px}
+.chk input{accent-color:var(--lime);width:18px;height:18px}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw button{flex:1;height:32px;border-radius:9px;border:2px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:var(--lime)}
+.reset{margin-top:14px;width:100%;justify-content:center}
+@media(max-width:600px){.panel{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:55%}}
+.toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--lime);color:#111;font-weight:600;padding:10px 16px;border-radius:999px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<aside class="panel" id="panel" aria-label="Controls">
+  <div class="ph"><b>Controls</b><button id="pt" aria-expanded="true" aria-controls="pb" title="Collapse">–</button></div>
+  <div class="pb" id="pb"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import ShiftReel from './shift-reel.js';
+{
+/* ---------- sample posters (drawn in code, no network) ---------- */
+const C = {lime:'#c6f432', lilac:'#cdb8ff', ink:'#151515', ground:'#f7f6f1', orange:'#ff6b2c', blue:'#3047ff', pink:'#ff8fc7'};
+const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+const W = 600, H = 800;
+const noise = (x, a, alpha) => { const id = x.getImageData(0,0,W,H), d = id.data; for (let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*a; d[i]+=n; d[i+1]+=n; d[i+2]+=n;} x.putImageData(id,0,0); };
+const circle = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
+const POSTERS = [
+  ['Halftone Pack', C.ink, (x,r)=>{x.fillStyle=C.lime;x.fillRect(0,0,W,H);for(let y=10;y<H;y+=22)for(let i=10;i<W;i+=22){const d=Math.hypot(i-420,y-260)/520;circle(x,i+(y/22%2)*11,y,Math.max(0,10*(1-d)),C.ink)}}],
+  ['Glitch Overlays', C.lime, (x,r)=>{x.fillStyle=C.ink;x.fillRect(0,0,W,H);x.font='700 190px "Space Grotesk"';for(let i=0;i<26;i++){const y=r()*H,h=8+r()*40;x.save();x.beginPath();x.rect(0,y,W,h);x.clip();x.fillStyle=[C.lime,C.lilac,C.pink,'#fff'][i%4];x.fillText('GL1',20+(r()-.5)*90,330);x.restore()}for(let i=0;i<14;i++){x.fillStyle=r()>.5?C.lime:C.lilac;x.globalAlpha=.8;x.fillRect(r()*W,r()*H,r()*240,2+r()*6)}x.globalAlpha=1}],
+  ['Grain Textures', C.ink, (x)=>{const g=x.createRadialGradient(380,250,20,300,400,620);g.addColorStop(0,C.orange);g.addColorStop(.5,C.pink);g.addColorStop(1,C.lilac);x.fillStyle=g;x.fillRect(0,0,W,H);noise(x,90)}],
+  ['Riso Print FX', C.ink, (x)=>{x.fillStyle=C.ground;x.fillRect(0,0,W,H);x.globalCompositeOperation='multiply';circle(x,250,300,190,C.blue);circle(x,360,380,190,C.pink);x.fillStyle=C.lime;x.fillRect(120,520,360,40);x.globalCompositeOperation='source-over';noise(x,40)}],
+  ['Light Leak FX', '#fff', (x)=>{x.fillStyle='#120d0b';x.fillRect(0,0,W,H);x.globalCompositeOperation='screen';[[80,120,320,C.orange],[520,300,280,C.pink],[300,620,260,'#ffd23f']].forEach(([a,b,rad,c])=>{const g=x.createRadialGradient(a,b,0,a,b,rad);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H)});x.globalCompositeOperation='source-over';noise(x,50)}],
+  ['Vintage Film FX', '#f3e6cc', (x)=>{x.fillStyle='#2a211a';x.fillRect(0,0,W,H);x.fillStyle='#b98a52';x.fillRect(70,40,460,560);const g=x.createLinearGradient(0,40,0,600);g.addColorStop(0,'#e8c590');g.addColorStop(1,'#6e4a2a');x.fillStyle=g;x.fillRect(80,50,440,540);x.fillStyle='#2a211a';for(let y=40;y<620;y+=48){x.fillRect(22,y,26,30);x.fillRect(552,y,26,30)}noise(x,70)}],
+  ['Glow Flow FX', C.lime, (x)=>{x.fillStyle='#07090a';x.fillRect(0,0,W,H);x.lineWidth=3;for(let k=0;k<18;k++){x.strokeStyle=k%3?'rgba(198,244,50,.55)':'rgba(205,184,255,.7)';x.shadowColor=C.lime;x.shadowBlur=14;x.beginPath();for(let i=0;i<=W;i+=8){const y=120+k*26+Math.sin(i/70+k*.5)*60*Math.sin(k*.3+1);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}x.shadowBlur=0}],
+  ['Acid Smudge FX', C.ink, (x,r)=>{x.fillStyle=C.lilac;x.fillRect(0,0,W,H);for(let i=0;i<260;i++){const t=i/260;x.globalAlpha=.08;circle(x,120+t*380+Math.sin(t*9)*60,140+t*420+Math.cos(t*7)*50,40+r()*50,i%2?C.lime:C.orange)}x.globalAlpha=1}],
+  ['Posted Paper FX', C.ink, (x,r)=>{x.fillStyle='#d9d4c7';x.fillRect(0,0,W,H);[[C.ground,-6],[C.orange,4],['#fff',-2]].forEach(([c,a],j)=>{x.save();x.translate(300,320);x.rotate(a*Math.PI/180);x.fillStyle=c;x.beginPath();x.moveTo(-200+j*20,-240);for(let i=0;i<=20;i++)x.lineTo(-200+i*20+j*20,-240+(r()-.5)*14);x.lineTo(200,220);for(let i=20;i>=0;i--)x.lineTo(-200+i*20,220+(r()-.5)*14);x.fill();x.restore()});noise(x,30)}],
+  ['Street Poster Mockups', '#fff', (x,r)=>{x.fillStyle=C.blue;x.fillRect(0,0,W,H);const cs=[C.lime,C.pink,C.lilac,C.ground,C.orange];for(let i=0;i<9;i++){x.save();x.translate(110+(i%3)*190,120+Math.floor(i/3)*190);x.rotate((r()-.5)*.25);x.fillStyle=cs[i%5];x.fillRect(-75,-85,150,170);x.fillStyle=C.ink;x.fillRect(-55,40,90,10);x.restore()}}],
+  ['Sticker Pack', C.ink, (x,r)=>{x.fillStyle=C.pink;x.fillRect(0,0,W,H);const cs=[C.lime,C.lilac,'#fff',C.orange];for(let i=0;i<8;i++){const cx=80+r()*440,cy=80+r()*440,rad=45+r()*55;circle(x,cx,cy,rad+8,'#fff');circle(x,cx,cy,rad,cs[i%4]);x.fillStyle=C.ink;x.font='700 28px "Space Grotesk"';x.fillText(['FX','!!','AF','*'][i%4],cx-16,cy+10)}}],
+  ['Retro CRT', C.lime, (x)=>{x.fillStyle='#0a0d07';x.fillRect(0,0,W,H);const g=x.createRadialGradient(300,320,10,300,320,380);g.addColorStop(0,'rgba(198,244,50,.35)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=C.lime;x.font='700 120px "Space Grotesk"';x.fillText('>_',150,380);x.fillStyle='rgba(0,0,0,.45)';for(let y=0;y<H;y+=4)x.fillRect(0,y,W,2)}],
+];
+function poster([title, fg, draw], i){
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); draw(x, rng(i * 97 + 13));
+  x.fillStyle = fg; x.globalAlpha = .75; x.font = '500 22px Inter, sans-serif'; x.fillText('shapeshifters.supply', 36, 56); x.globalAlpha = 1;
+  x.font = '700 60px "Space Grotesk", sans-serif';
+  const words = title.split(' '), lines = []; let ln = '';
+  for (const w of words) { const t = ln ? ln + ' ' + w : w; if (x.measureText(t).width > 520 && ln) { lines.push(ln); ln = w; } else ln = t; }
+  lines.push(ln);
+  lines.forEach((l, k) => x.fillText(l, 36, H - 44 - (lines.length - 1 - k) * 62));
+  return { el: c, title };
+}
+
+/* ---------- reels ---------- */
+const BASE = {h:{direction:'horizontal',cardWidth:180,cardHeight:240,gap:22,radius:14,lanes:1,alternate:true,laneOffset:.5,speed:26,hoverSpeed:.35,friction:2.4,idleEffect:.12,lens:.85,bend:1,twist:1,blur:1,motionBlur:1,ripple:1,dim:.35,fade:.14},
+              v:{direction:'vertical',cardWidth:200,cardHeight:260,gap:20,radius:16,lanes:2,alternate:true,laneOffset:.5,speed:22,hoverSpeed:.35,friction:2.4,idleEffect:.12,lens:.5,bend:1,twist:.8,blur:1,motionBlur:1,ripple:1,dim:.25,fade:.3}};
+const state = {h:{...BASE.h}, v:{...BASE.v}};
+const bg = {h:'ink', v:'ground'};
+const stage = document.getElementById('stage');
+let mode = 'h', items = [], reels = {};
+const capT = document.getElementById('capT'), capN = document.getElementById('capN');
+const onActive = (i, it) => { capT.textContent = (it && it.title) || 'Image ' + (i + 1); capN.textContent = (i + 1) + ' of ' + items.length + ' · hover to wake the lens, drag to throw'; };
+
+function start(){
+  items = POSTERS.map(poster);
+  reels.h = new ShiftReel(document.getElementById('hReel'), {...state.h, images: items, onActiveChange: onActive});
+  reels.v = new ShiftReel(document.getElementById('vReel'), {...state.v, images: items});
+  buildPanel();
+}
+(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => {
+  Promise.all(['700 60px "Space Grotesk"','500 22px Inter'].map(f => document.fonts.load(f).catch(()=>{}))).finally(start);
+});
+
+/* ---------- mode + background ---------- */
+function setMode(m){
+  mode = m; stage.dataset.mode = m; stage.dataset.bg = bg[m];
+  document.getElementById('mH').setAttribute('aria-pressed', m === 'h');
+  document.getElementById('mV').setAttribute('aria-pressed', m === 'v');
+  buildPanel();
+}
+document.getElementById('mH').onclick = () => setMode('h');
+document.getElementById('mV').onclick = () => setMode('v');
+
+/* ---------- control panel ---------- */
+const SCHEMA = [
+  ['Motion'], ['speed','Speed (px/s)',-120,120,1], ['hoverSpeed','Speed on hover',0,1.5,.05], ['friction','Throw settle',.5,6,.1],
+  ['Lens on hover'], ['idleEffect','Effect at rest',0,1,.01], ['lens','Edge magnify',0,2,.05], ['blur','Edge blur',0,2,.05], ['dim','Blur fade',0,1,.05], ['ripple','Cursor ripple',0,2,.05], ['fade','Edge fade',0,.6,.01],
+  ['Throw'], ['bend','Wave',0,2,.05], ['twist','Twist',0,2,.05], ['motionBlur','Motion blur',0,2,.05],
+  ['Layout'], ['cardWidth','Card width',80,360,1], ['cardHeight','Card height',100,460,1], ['gap','Gap',0,80,1], ['radius','Corner radius',0,60,1], ['lanes','Lanes',1,3,1], ['laneOffset','Lane stagger',0,1,.05],
+];
+const fmt = (v, st) => st < 1 ? (+v).toFixed(2) : String(Math.round(v));
+const pb = document.getElementById('pb');
+function buildPanel(){
+  const s = state[mode];
+  pb.innerHTML = SCHEMA.map(r => r.length === 1 ? `<div class="grp">${r[0]}</div>` :
+    `<label class="ctl" for="c_${r[0]}"><span>${r[1]}</span><output id="o_${r[0]}">${fmt(s[r[0]], r[4])}</output><input id="c_${r[0]}" data-k="${r[0]}" data-st="${r[4]}" type="range" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${s[r[0]]}"></label>`).join('')
+    + `<label class="chk"><input type="checkbox" id="c_alt" ${s.alternate ? 'checked' : ''}> Odd lanes run the other way</label>`
+    + `<div class="grp">Background</div><div class="sw">${['ink','ground','lime','lilac'].map(b => `<button data-bg="${b}" aria-label="${b} background" aria-pressed="${bg[mode] === b}" style="background:var(--${b === 'ink' ? 'ink' : b});${b === 'ink' ? 'box-shadow:inset 0 0 0 1px #333' : ''}"></button>`).join('')}</div>`
+    + `<button class="btn reset" id="rst">Reset this layout</button>`;
+}
+pb.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'c_alt') { state[mode].alternate = t.checked; reels[mode].setOptions({alternate: t.checked}); return; }
+  const k = t.dataset.k; if (!k) return;
+  state[mode][k] = +t.value;
+  document.getElementById('o_' + k).textContent = fmt(t.value, +t.dataset.st);
+  reels[mode].setOptions({[k]: +t.value});
+});
+pb.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bg) { bg[mode] = b.dataset.bg; stage.dataset.bg = b.dataset.bg; pb.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  if (b.id === 'rst') { state[mode] = {...BASE[mode]}; reels[mode].setOptions(state[mode]); buildPanel(); }
+});
+const pt = document.getElementById('pt'), panel = document.getElementById('panel');
+pt.onclick = () => { const c = panel.classList.toggle('closed'); pt.textContent = c ? '+' : '–'; pt.setAttribute('aria-expanded', !c); };
+if (innerWidth < 1100) pt.onclick();
+
+/* ---------- your images ---------- */
+function useFiles(list){
+  const files = [...list].filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  items = files.map(f => ({ src: URL.createObjectURL(f), title: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') }));
+  reels.h.setImages(items); reels.v.setImages(items);
+  document.querySelector('.sample').textContent = files.length + ' of your images loaded.';
+  toast(files.length + ' images loaded');
+}
+document.getElementById('files').onchange = (e) => useFiles(e.target.files);
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => { e.preventDefault(); useFiles(e.dataTransfer.files); });
+
+/* ---------- copy config ---------- */
+const tEl = document.getElementById('toast'); let tT;
+function toast(m){ tEl.textContent = m; tEl.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => tEl.classList.remove('on'), 1800); }
+document.getElementById('copy').onclick = async () => {
+  const s = state[mode], keep = {};
+  for (const k in s) keep[k] = s[k];
+  const code = `import ShiftReel from './shift-reel.js';\n\nnew ShiftReel(document.querySelector('#reel'), ${JSON.stringify({images: ['/img/1.jpg', '/img/2.jpg', '…'], ...keep}, null, 2)});`;
+  try { await navigator.clipboard.writeText(code); toast('Config copied'); }
+  catch { const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Config copied'); } catch { toast('Copy blocked here'); } ta.remove(); }
+};
+}
+</script>
+</body>
+</html>

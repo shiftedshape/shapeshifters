@@ -1,0 +1,76 @@
+---
+// The home hero: Shift Reel (WebGL). Product covers drift in two lanes that run in opposite
+// directions, the full height of the hero, fading out at the top and bottom. Hover wakes the
+// lens (edges magnify, bend and blur, a ripple follows the cursor); drag to throw it.
+// Below 960px the hero stacks and the reel turns into a horizontal strip.
+// Purely decorative (aria-hidden). Stops rotating for reduced motion; a static column without WebGL2.
+// The engine is the same file the product demo uses: public/demos/shift-reel/shift-reel.js.
+// The previous hero, the Affinity-style canvas, is still in HeroCanvas.astro.
+import { getCollection } from 'astro:content';
+
+const images = (await getCollection('products'))
+  .filter((p) => p.data.cover)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => ({ src: p.data.cover, title: p.data.title }));
+---
+
+<div class="hero-reel" aria-hidden="true" data-hero-reel data-images={JSON.stringify(images)}></div>
+
+<script is:inline type="module">
+  import ShiftReel from '/demos/shift-reel/shift-reel.js';
+
+  for (const el of document.querySelectorAll('[data-hero-reel]')) {
+    const images = JSON.parse(el.dataset.images || '[]');
+    if (!images.length) continue;
+    const stacked = matchMedia('(max-width: 960px)');
+
+    // Card size follows the column: two lanes side by side, or one horizontal strip
+    const layout = () => {
+      const w = el.clientWidth || 600;
+      if (stacked.matches) {
+        const cw = Math.round(Math.min(260, Math.max(170, w * 0.42)));
+        return { direction: 'horizontal', lanes: 1, cardWidth: cw, cardHeight: Math.round(cw * 0.7), gap: 16, lens: 0.7, fade: 0.14 };
+      }
+      const cw = Math.round(Math.min(280, Math.max(170, (w - 3 * 18) / 2 * 0.92)));
+      return { direction: 'vertical', lanes: 2, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap: 18, lens: 0.5, fade: 0.28 };
+    };
+
+    const reel = new ShiftReel(el, {
+      images,
+      ...layout(),
+      radius: 14,
+      alternate: true,
+      laneOffset: 0.5,
+      speed: 24,
+      hoverSpeed: 0.35,
+      idleEffect: 0.1,
+      blur: 1,
+      dim: 0.25,
+      twist: 0.8,
+      placeholder: '#e8e5db',
+    });
+
+    let last = '';
+    const relayout = () => {
+      const next = layout();
+      const key = JSON.stringify(next);
+      if (key !== last) { last = key; reel.setOptions(next); }
+    };
+    stacked.addEventListener('change', relayout);
+    new ResizeObserver(relayout).observe(el);
+  }
+</script>
+
+<style>
+  .hero-reel {
+    position: relative;
+    height: 100%;
+    min-height: 560px;
+  }
+  @media (max-width: 960px) {
+    .hero-reel {
+      height: clamp(240px, 52vw, 340px);
+      min-height: 0;
+    }
+  }
+</style>
