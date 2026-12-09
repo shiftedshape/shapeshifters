@@ -3,15 +3,44 @@
   "tagline": "Assets for designers who switched.",
   "description": "Affinity templates, brushes, textures and social media packs. Pay once, keep the files, and learn how to use them.",
   "headline": {
-    "before": "Affinity,",
-    "highlight": "but louder.",
-    "after": "",
+    "before": "Creative design assets & resources,",
+    "highlight": "for Affinity.",
     "color": "lime"
   },
   "announcement": {
     "show": true,
     "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",
     "link": "/products/free-starter-pack/"
+  },
+  "showcase": {
+    "show": true,
+    "kicker": "Before / after",
+    "title": "One click in Affinity.",
+    "text": "Neon Sun from Acid Smudge FX: a two-colour neon grade with a glowing outline, prism streaks and glitch bars. Drag to compare.",
+    "after": "/images/showcase/after.webp",
+    "before": "/images/fx-photos/cyberpunk.webp",
+    "label": "Neon Sun",
+    "alt": "Neon Sun from Acid Smudge FX on a neon street at night",
+    "link": "/products/acid-smudge-fx/",
+    "linkText": "See Acid Smudge FX"
+  },
+  "heroReel": {
+    "speed": 24,
+    "hoverSpeed": 0.35,
+    "idleEffect": 0.1,
+    "lens": 0.5,
+    "blur": 1,
+    "dim": 0.25,
+    "ripple": 1,
+    "bend": 1,
+    "twist": 0.8,
+    "motionBlur": 1,
+    "lanes": 2,
+    "alternate": true,
+    "cardWidth": 280,
+    "gap": 18,
+    "radius": 14,
+    "draggable": true
   },
   "checkoutOverlay": true,
   "forms": {
@@ -80,35 +109,5 @@
       "q": "Who handles VAT and invoices?",
       "a": "Checkout runs through our payment partner, which acts as the seller of record and handles VAT and invoices for your country."
     }
-  ],
-  "showcase": {
-    "show": true,
-    "kicker": "Before / after",
-    "title": "One click in Affinity.",
-    "text": "Neon Sun from Acid Smudge FX: a two-colour neon grade with a glowing outline, prism streaks and glitch bars. Drag to compare.",
-    "label": "Neon Sun",
-    "after": "/images/showcase/after.webp",
-    "before": "/images/fx-photos/cyberpunk.webp",
-    "alt": "Neon Sun from Acid Smudge FX on a neon street at night",
-    "link": "/products/acid-smudge-fx/",
-    "linkText": "See Acid Smudge FX"
-  },
-  "heroReel": {
-    "speed": 24,
-    "hoverSpeed": 0.35,
-    "idleEffect": 0.1,
-    "lens": 0.5,
-    "blur": 1,
-    "dim": 0.25,
-    "ripple": 1,
-    "bend": 1,
-    "twist": 0.8,
-    "motionBlur": 1,
-    "lanes": 2,
-    "alternate": true,
-    "cardWidth": 280,
-    "gap": 18,
-    "radius": 14,
-    "draggable": true
-  }
+  ]
 }
