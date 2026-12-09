@@ -17,7 +17,10 @@ content:
     view:
       primary: title
       fields: [title, category, collection, free, featured]
-      sort: order
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: title
         label: Title
@@ -232,7 +235,10 @@ content:
     view:
       primary: title
       fields: [title, tag, date]
-      sort: date
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
       order: desc
     fields:
       - name: title
@@ -283,7 +289,10 @@ content:
     view:
       primary: name
       fields: [name, category, affiliate]
-      sort: order
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: name
         label: Name
