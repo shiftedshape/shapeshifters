@@ -393,6 +393,87 @@ content:
           - name: linkText
             label: Button text
             type: string
+      - name: heroReel
+        label: Hero reel (home page)
+        type: object
+        description: The moving image reel in the home hero. Try values in the playground at /demos/shift-reel/ (Vertical hero) first; the names match.
+        fields:
+          - name: speed
+            label: Speed
+            type: number
+            description: Drift speed in pixels per second. Negative runs the other way. Default 24.
+            options: { min: -150, max: 150 }
+          - name: hoverSpeed
+            label: Speed on hover
+            type: number
+            description: Speed multiplier while hovered. 1 = no change, 0 = stops. Default 0.35.
+            options: { min: 0, max: 2 }
+          - name: idleEffect
+            label: Lens at rest
+            type: number
+            description: How much lens shows without hover. 0 = flat, 1 = full. Default 0.1.
+            options: { min: 0, max: 1 }
+          - name: lens
+            label: Edge magnify on hover
+            type: number
+            description: How much the cards near the edges grow. Default 0.5.
+            options: { min: 0, max: 2 }
+          - name: blur
+            label: Edge blur on hover
+            type: number
+            description: Default 1. 0 = sharp.
+            options: { min: 0, max: 2 }
+          - name: dim
+            label: Blur fade
+            type: number
+            description: How far blurred cards fade into the background. Default 0.25.
+            options: { min: 0, max: 1 }
+          - name: ripple
+            label: Cursor ripple
+            type: number
+            description: The liquid ripple under the pointer. Default 1, 0 = off.
+            options: { min: 0, max: 2 }
+          - name: bend
+            label: Wave when thrown
+            type: number
+            description: Default 1.
+            options: { min: 0, max: 2 }
+          - name: twist
+            label: Twist when thrown
+            type: number
+            description: Default 0.8.
+            options: { min: 0, max: 2 }
+          - name: motionBlur
+            label: Motion blur when thrown
+            type: number
+            description: Default 1.
+            options: { min: 0, max: 2 }
+          - name: lanes
+            label: Lanes
+            type: number
+            description: Columns side by side on desktop, 1 to 3. Phones always show one strip. Default 2.
+            options: { min: 1, max: 3 }
+          - name: alternate
+            label: Lanes run in opposite directions
+            type: boolean
+          - name: cardWidth
+            label: Largest card width (px)
+            type: number
+            description: Cards shrink to fit the column; this caps them. Default 280.
+            options: { min: 120, max: 420 }
+          - name: gap
+            label: Gap between cards (px)
+            type: number
+            description: Default 18.
+            options: { min: 0, max: 60 }
+          - name: radius
+            label: Corner radius (px)
+            type: number
+            description: Default 14.
+            options: { min: 0, max: 40 }
+          - name: draggable
+            label: Visitors can drag it
+            type: boolean
       - name: discordUrl
         label: Discord invite link
         type: string

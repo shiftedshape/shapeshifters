@@ -6,7 +6,21 @@
 // Purely decorative (aria-hidden). Stops rotating for reduced motion; a static column without WebGL2.
 // The engine is the same file the product demo uses: public/demos/shift-reel/shift-reel.js.
 // The previous hero, the Affinity-style canvas, is still in HeroCanvas.astro.
+// Settings: Pages CMS → Site settings → Hero reel (src/data/site.json, "heroReel"). Empty fields use the defaults below.
 import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+
+const defaults = {
+  speed: 24, hoverSpeed: 0.35, idleEffect: 0.1, lens: 0.5, blur: 1, dim: 0.25, ripple: 1, bend: 1,
+  twist: 0.8, motionBlur: 1, lanes: 2, alternate: true, cardWidth: 280, gap: 18, radius: 14, draggable: true,
+};
+const saved: Record<string, unknown> = (site as { heroReel?: Record<string, unknown> }).heroReel ?? {};
+const settings = { ...defaults };
+for (const k of Object.keys(defaults) as (keyof typeof defaults)[]) {
+  const v = saved[k];
+  if (typeof v === typeof defaults[k] && !(typeof v === 'number' && Number.isNaN(v))) (settings as Record<string, unknown>)[k] = v;
+}
+settings.lanes = Math.min(3, Math.max(1, Math.round(settings.lanes)));
 
 const images = (await getCollection('products'))
   .filter((p) => p.data.cover)
@@ -14,7 +28,7 @@ const images = (await getCollection('products'))
   .map((p) => ({ src: p.data.cover, title: p.data.title }));
 ---
 
-<div class="hero-reel" aria-hidden="true" data-hero-reel data-images={JSON.stringify(images)}></div>
+<div class="hero-reel" aria-hidden="true" data-hero-reel data-images={JSON.stringify(images)} data-settings={JSON.stringify(settings)}></div>
 
 <script is:inline type="module">
   import ShiftReel from '/demos/shift-reel/shift-reel.js';
@@ -22,31 +36,25 @@ const images = (await getCollection('products'))
   for (const el of document.querySelectorAll('[data-hero-reel]')) {
     const images = JSON.parse(el.dataset.images || '[]');
     if (!images.length) continue;
+    const { lens, lanes, cardWidth, gap, ...rest } = JSON.parse(el.dataset.settings || '{}');
     const stacked = matchMedia('(max-width: 960px)');
 
-    // Card size follows the column: two lanes side by side, or one horizontal strip
+    // Card size follows the column: lanes side by side, or one horizontal strip on small screens
     const layout = () => {
       const w = el.clientWidth || 600;
       if (stacked.matches) {
-        const cw = Math.round(Math.min(260, Math.max(170, w * 0.42)));
-        return { direction: 'horizontal', lanes: 1, cardWidth: cw, cardHeight: Math.round(cw * 0.7), gap: 16, lens: 0.7, fade: 0.14 };
+        const cw = Math.round(Math.min(cardWidth, 260, Math.max(150, w * 0.42)));
+        return { direction: 'horizontal', lanes: 1, cardWidth: cw, cardHeight: Math.round(cw * 0.7), gap: Math.min(gap, 16), lens: Math.min(2, lens * 1.4), fade: 0.14 };
       }
-      const cw = Math.round(Math.min(280, Math.max(170, (w - 3 * 18) / 2 * 0.92)));
-      return { direction: 'vertical', lanes: 2, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap: 18, lens: 0.5, fade: 0.28 };
+      const cw = Math.round(Math.min(cardWidth, Math.max(120, ((w - (lanes + 1) * gap) / lanes) * 0.92)));
+      return { direction: 'vertical', lanes, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap, lens, fade: 0.28 };
     };
 
     const reel = new ShiftReel(el, {
       images,
+      ...rest,
       ...layout(),
-      radius: 14,
-      alternate: true,
       laneOffset: 0.5,
-      speed: 24,
-      hoverSpeed: 0.35,
-      idleEffect: 0.1,
-      blur: 1,
-      dim: 0.25,
-      twist: 0.8,
       placeholder: '#e8e5db',
     });
 
