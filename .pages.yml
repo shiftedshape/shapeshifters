@@ -30,7 +30,7 @@ content:
         label: Type
         type: select
         required: true
-        description: The type also decides the section (Graphics, Templates or Web) and where it shows in the menu.
+        description: The type also decides the section (Graphics, Templates, Mockups or Web) and where it shows in the menu.
         options:
           values:
             - name: effects
@@ -41,8 +41,6 @@ content:
               label: Graphics → Brushes
             - name: icons
               label: Graphics → Icons & vectors
-            - name: mockups
-              label: Graphics → Mockups
             - name: social
               label: Templates → Social media
             - name: brand
@@ -51,6 +49,16 @@ content:
               label: Templates → Print & posters
             - name: presentations
               label: Templates → Presentations
+            - name: devices
+              label: Mockups → Devices & screens
+            - name: posters
+              label: Mockups → Posters & street
+            - name: stationery
+              label: Mockups → Stationery & packaging
+            - name: signage
+              label: Mockups → Signs & stickers
+            - name: social-ads
+              label: Mockups → Social & ads
             - name: webgl
               label: Web → WebGL effects
             - name: framer

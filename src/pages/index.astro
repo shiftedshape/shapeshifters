@@ -11,7 +11,7 @@ import site from '../data/site.json';
 import { sections, collectionsInfo, getProducts, priceLabel, sectionOf, type SectionKey } from '../lib/catalog';
 
 // One row per section (Graphics first: that's where the real packs are); a section shows once it has featured items
-const rowOrder: SectionKey[] = ['graphics', 'templates', 'web'];
+const rowOrder: SectionKey[] = ['graphics', 'templates', 'mockups', 'web'];
 const rows = (
   await Promise.all(
     rowOrder.map(async (key) => ({
