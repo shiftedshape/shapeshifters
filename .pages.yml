@@ -117,6 +117,10 @@ content:
         label: Cover image
         type: image
         description: Used on cards. Leave empty to show a brand placeholder.
+      - name: heroLabel
+        label: Hero reel label
+        type: string
+        description: Tag on the selection frame when this cover is hovered in the home hero, e.g. Textures. Empty = the Hero reel labels list (Site settings), else the category.
       - name: coverVideo
         label: Cover video
         type: file
@@ -413,8 +417,14 @@ content:
       - name: heroReel
         label: Hero reel (home page)
         type: object
-        description: The moving image reel in the home hero. Try values in the playground at /demos/shift-reel/ (Vertical hero) first; the names match.
+        description: The moving image reel in the home hero. Try values in the playground at /demos/shift-reel/ first; the names match.
         fields:
+          - name: direction
+            label: Direction
+            type: select
+            description: horizontal = one full-width strip under the hero text. vertical = lanes beside the text. Phones always show one horizontal strip.
+            options:
+              values: [horizontal, vertical]
           - name: speed
             label: Speed
             type: number
@@ -450,6 +460,16 @@ content:
             type: number
             description: The liquid ripple under the pointer. Default 1, 0 = off.
             options: { min: 0, max: 2 }
+          - name: flow
+            label: Wave at rest
+            type: number
+            description: Keeps a slow wave flowing through the reel, like just after a throw. 0 = flat, 1 = about 30 px. Default 0.6.
+            options: { min: 0, max: 2 }
+          - name: flowSpeed
+            label: Wave speed
+            type: number
+            description: How fast the resting wave travels. Default 1.
+            options: { min: 0, max: 4 }
           - name: bend
             label: Wave when thrown
             type: number
@@ -468,7 +488,7 @@ content:
           - name: lanes
             label: Lanes
             type: number
-            description: Columns side by side on desktop, 1 to 3. Phones always show one strip. Default 2.
+            description: Rows (horizontal) or columns (vertical) on desktop, 1 to 3. Phones always show one strip. Default 1.
             options: { min: 1, max: 3 }
           - name: alternate
             label: Lanes run in opposite directions
@@ -476,7 +496,7 @@ content:
           - name: cardWidth
             label: Largest card width (px)
             type: number
-            description: Cards shrink to fit the column; this caps them. Default 280.
+            description: Cards shrink to fit the reel; this caps them. Default 320.
             options: { min: 120, max: 420 }
           - name: gap
             label: Gap between cards (px)
@@ -490,6 +510,35 @@ content:
             options: { min: 0, max: 40 }
           - name: draggable
             label: Visitors can drag it
+            type: boolean
+          - name: selection
+            label: Selection frame on hover
+            type: boolean
+            description: Hovering a card draws a design-tool selection frame on it (as in Selection Stage FX), with anchors and bezier handles that bend with the wave.
+          - name: labels
+            label: Selection labels
+            type: string
+            list: true
+            description: Tag text on the selection frame, e.g. Textures, Overlays, Effects. Repeats in order over the covers. A product's own Hero reel label wins. Empty list = each product's category.
+          - name: showTitle
+            label: Product name in the tag
+            type: boolean
+          - name: showSize
+            label: Size tag under the frame
+            type: boolean
+            description: The W × H readout, as in a design tool.
+          - name: handles
+            label: Handles
+            type: select
+            description: bezier = corner anchors plus smooth side nodes with tangent handles. box = eight square handles.
+            options:
+              values: [bezier, box]
+          - name: selectionColor
+            label: Selection colour
+            type: string
+            description: Hex colour of the frame and tags. Default #C6F432 (lime).
+          - name: linkOnClick
+            label: Click opens the product
             type: boolean
       - name: discordUrl
         label: Discord invite link

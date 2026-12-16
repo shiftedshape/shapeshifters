@@ -1,11 +1,16 @@
 /*!
- * Shift Reel v1.0 — WebGL lens carousel
+ * Shift Reel v1.1 — WebGL lens carousel
  * Shapeshifters · shapeshifters.supply
  *
  * A slowly rotating strip of thumbnails, rendered in one fragment shader.
  * Hover wakes the lens: edges magnify, bend and blur, a liquid ripple follows
  * the cursor. Drag to throw it; the strip waves and motion-blurs with speed.
  * Horizontal or vertical, 1–3 lanes, zero dependencies, WebGL2.
+ *
+ * v1.1: `flow` keeps a slow travelling wave going at rest (as if it was just thrown), and
+ * `selection` puts a design-tool selection frame on the hovered card (Selection Stage style):
+ * the outline, anchors and bezier handles follow the card through the wave, lens and ripple,
+ * with a label tag (`labels`, or an item's own `label`) and a W × H size tag.
  */
 
 const VERT = `#version 300 es
@@ -19,7 +24,7 @@ uniform vec2  uRes;
 uniform float uDpr, uTime, uScroll, uVel, uAct, uMouseOn, uVertical;
 uniform vec2  uMouse, uCard, uGrid, uPad;
 uniform float uGap, uRadius, uCount, uLanes, uAlternate, uTexPerPx, uMaxLod;
-uniform float uLens, uBend, uTwist, uBlur, uMotionBlur, uRipple, uDim, uFade, uLaneOffset;
+uniform float uLens, uBend, uTwist, uBlur, uMotionBlur, uRipple, uDim, uFade, uLaneOffset, uFlow, uFlowPhase;
 out vec4 outColor;
 
 float sdRoundBox(vec2 p, vec2 b, float r){
@@ -62,9 +67,10 @@ void main(){
   float mag = 1.0 + uLens * uAct * an * an * (0.55 + 0.45 * an);
   vec2 s = p / mag;
 
-  // velocity wave + twist
-  s.y += uVel * uBend * (L * 0.16 * nx * an + 26.0 * sin(nx * 4.2 + uTime * 0.8));
-  s.x += uVel * uTwist * s.y * nx * 0.32;
+  // velocity wave + twist, plus the idle flow: a slow wave that travels along the strip
+  float ph = nx * 3.4 - uFlowPhase;
+  s.y += uVel * uBend * (L * 0.16 * nx * an + 26.0 * sin(nx * 4.2 + uTime * 0.8)) + uFlow * 30.0 * sin(ph);
+  s.x += (uVel * uTwist * nx * 0.32 + uFlow * uTwist * 0.07 * cos(ph)) * s.y;
 
   // lanes
   float cm = vert ? uCard.y : uCard.x;
@@ -119,16 +125,53 @@ export const SHIFT_REEL_DEFAULTS = {
   motionBlur: 1,         // blur on velocity
   ripple: 1,             // liquid ripple under the cursor
   dim: 0.35,             // fade blurred cards toward the background
+  flow: 0,               // idle wave at rest, 0 = flat, 1 = about 30px of wave (like a gentle throw)
+  flowSpeed: 1,          // how fast the idle wave travels
   fade: null,            // edge fade (0–1 of half length); null = auto
   draggable: true,
   wheel: false,          // horizontal trackpad / shift+wheel scrolls the reel
   maxDpr: 2,
   placeholder: '#1d1d1d',
   onActiveChange: null,  // (index, item) => void
+  // selection frame on the hovered card (Selection Stage style)
+  selection: false,
+  selectionColor: '#C6F432',
+  selectionText: '#151515', // text on the tags
+  selectionHalo: 'rgba(0,0,0,0.16)', // soft under-stroke so the frame reads on light backgrounds; '' = off
+  handles: 'bezier',     // 'bezier' = corner anchors + smooth side nodes with tangent handles; 'box' = 8 square handles
+  handleLength: 34,      // css px, bezier handles (shortened on small cards)
+  labels: [],            // tag text per card, repeats in order; an item's own `label` wins
+  showTitle: true,       // item title after the label in the tag
+  showSize: true,        // W × H tag under the frame
+  linkOnClick: false,    // a click (not a drag) on a card opens its `href`
+  onCardClick: null,     // (index, item) => void
 };
 
-const UNIFORMS = ['uAtlas','uRes','uDpr','uTime','uScroll','uVel','uAct','uMouseOn','uVertical','uMouse','uCard','uGrid','uPad','uGap','uRadius','uCount','uLanes','uAlternate','uTexPerPx','uMaxLod','uLens','uBend','uTwist','uBlur','uMotionBlur','uRipple','uDim','uFade','uLaneOffset'];
+const SR_TAG_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.6" cy="4.6" r="1.1" fill="currentColor"/><path d="M2 9.5 5.5 6.5 10 10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+const SR_CSS = `
+.sr-sel{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s ease;z-index:2}
+.sr-sel.on{opacity:1;transition-duration:.16s}
+.sr-sel svg.sr-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.sr-halo{fill:none;stroke:var(--sr-halo);stroke-width:4;stroke-linejoin:round}
+.sr-path{fill:none;stroke:var(--sr-sel);stroke-width:1.5;stroke-linejoin:round}
+.sr-tan{stroke:var(--sr-sel);stroke-width:1.1}
+.sr-ctl{fill:var(--sr-sel);stroke:var(--sr-halo-solid,#151515);stroke-width:.75}
+.sr-anc,.sr-ctl{filter:drop-shadow(0 0 1.5px var(--sr-halo))}
+.sr-anc{fill:#fff;stroke:var(--sr-sel);stroke-width:1.5}
+.sr-tag,.sr-size{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--sr-sel);color:var(--sr-text);font:500 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;border-radius:4px;white-space:nowrap;letter-spacing:0;will-change:transform}
+.sr-tag{padding:5px 7px;display:flex;gap:6px;align-items:center}
+.sr-tag svg{width:11px;height:11px;flex:none}
+.sr-tag i{font-style:normal;opacity:.7;padding-left:6px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent)}
+.sr-tag i:empty,.sr-tag b:empty{display:none}
+.sr-tag b{font-weight:600}
+.sr-size{padding:4px 6px;font-size:10px}
+.sr-size.off{display:none}`;
+
+const UNIFORMS = ['uFlow','uFlowPhase','uAtlas','uRes','uDpr','uTime','uScroll','uVel','uAct','uMouseOn','uVertical','uMouse','uCard','uGrid','uPad','uGap','uRadius','uCount','uLanes','uAlternate','uTexPerPx','uMaxLod','uLens','uBend','uTwist','uBlur','uMotionBlur','uRipple','uDim','uFade','uLaneOffset'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const outCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const outBack = (t) => { t = clamp(t, 0, 1); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
 export default class ShiftReel {
   constructor(container, options = {}) {
@@ -137,7 +180,8 @@ export default class ShiftReel {
     this.scroll = 0; this.vel = this.o.speed; this.wave = 0;
     this.hover = 0; this.hoverTarget = 0; this.dragging = false;
     this.mouse = [0, 0]; this.mouseTarget = [0, 0];
-    this.time = 0; this.active = -1; this.running = true; this.visible = true;
+    this.time = 0; this.flowPhase = 0; this.active = -1; this.running = true; this.visible = true;
+    this.sel = null; this.selOn = false; this.pointerIn = false;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
@@ -149,6 +193,7 @@ export default class ShiftReel {
     const gl = this.gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) { this._fallback(); return; }
     this._initGL();
+    this._initSelection();
     this._bind();
     this.setImages(this.o.images);
     this._resize();
@@ -165,6 +210,7 @@ export default class ShiftReel {
       || Math.max(this.o.cardWidth, this.o.cardHeight) > this._texBase / Math.min(devicePixelRatio || 1, this.o.maxDpr) * 1.15;
     if (next.images) this.setImages(next.images);
     else if (aspectChanged) this._buildAtlas();
+    this._styleSelection();
     this._updateCursor();
   }
   setImages(list) {
@@ -191,6 +237,8 @@ export default class ShiftReel {
   play() { this.running = true; }
   pause() { this.running = false; }
   get activeIndex() { return this.active; }
+  /** index of the card under the selection frame, or -1 */
+  get selectedIndex() { return this.sel && this.selOn ? this.sel.img : -1; }
   destroy() {
     cancelAnimationFrame(this._raf);
     this._ro && this._ro.disconnect();
@@ -200,6 +248,7 @@ export default class ShiftReel {
     for (const [t, f] of this._handlers || []) cv.removeEventListener(t, f);
     if (this.gl) { this.gl.deleteTexture(this.tex); this.gl.deleteProgram(this.prog); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
     cv.remove();
+    this.selEl && this.selEl.remove();
   }
 
   /* ---------- GL ---------- */
@@ -297,11 +346,11 @@ export default class ShiftReel {
       const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
       return this.o.direction === 'vertical' ? [y, x] : [x, -y];   // (main, cross)
     };
-    on('pointerenter', (e) => { if (e.pointerType === 'mouse') this.hoverTarget = 1; });
-    on('pointerleave', (e) => { if (!this.dragging) this.hoverTarget = 0; });
+    on('pointerenter', (e) => { if (e.pointerType === 'mouse') { this.hoverTarget = 1; this.pointerIn = true; } });
+    on('pointerleave', (e) => { this.pointerIn = false; if (!this.dragging) this.hoverTarget = 0; });
     on('pointermove', (e) => {
       this.mouseTarget = local(e);
-      if (e.pointerType === 'mouse') this.hoverTarget = 1;
+      if (e.pointerType === 'mouse') { this.hoverTarget = 1; this.pointerIn = true; }
       if (!this.dragging) return;
       const now = performance.now(), dt = Math.max(1, now - this._lastMove) / 1000;
       const m = local(e)[0], dm = m - this._lastMain;
@@ -313,6 +362,7 @@ export default class ShiftReel {
       if (!this.o.draggable || e.button > 0) return;
       this.dragging = true; this.hoverTarget = 1;
       this.mouseTarget = local(e); this.mouse = [...this.mouseTarget];
+      this._down = { x: e.clientX, y: e.clientY, t: performance.now(), hit: this._pick(this.mouseTarget) };
       this._lastMain = this.mouseTarget[0]; this._lastMove = performance.now();
       cv.setPointerCapture(e.pointerId);
       cv.style.cursor = 'grabbing';
@@ -322,8 +372,16 @@ export default class ShiftReel {
       this.dragging = false;
       if (performance.now() - this._lastMove > 80) this.vel *= 0.2;   // held still before release
       this.vel = clamp(this.vel, -6000, 6000);
-      if (e.pointerType !== 'mouse' || e.type === 'pointercancel') this.hoverTarget = 0;
+      if (e.pointerType !== 'mouse' || e.type === 'pointercancel') { this.hoverTarget = 0; this.pointerIn = false; this._selHold = performance.now() + 900; }
       this._updateCursor();
+      // a click, not a drag: open the card
+      const d = this._down; this._down = null;
+      if (d && e.type === 'pointerup' && d.hit && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6 && performance.now() - d.t < 450) {
+        this.vel = this.o.speed;
+        const it = this.items[d.hit.img];
+        if (this.o.onCardClick) this.o.onCardClick(d.hit.img, it);
+        else if (this.o.linkOnClick && it && it.href) location.href = it.href;
+      }
     };
     on('pointerup', end); on('pointercancel', end);
     on('wheel', (e) => {
@@ -341,7 +399,7 @@ export default class ShiftReel {
     document.addEventListener('visibilitychange', this._vis);
     this._updateCursor();
   }
-  _updateCursor() { this.canvas.style.cursor = this.o.draggable ? 'grab' : 'default'; }
+  _updateCursor() { this.canvas.style.cursor = this.o.draggable ? 'grab' : (this.o.linkOnClick || this.o.onCardClick) && this.sel && this.selOn ? 'pointer' : 'default'; }
 
   /* ---------- loop ---------- */
   _frame = (now) => {
@@ -362,10 +420,12 @@ export default class ShiftReel {
     } else if (now - this._lastMove > 60) this.vel *= Math.exp(-dt * 10);
     const nv = clamp(this.vel / 1600, -1, 1) * (this.reduced ? 0.3 : 1);
     this.wave += (nv - this.wave) * e(6);
+    this.flowPhase += dt * 0.9 * o.flowSpeed;
     const act = clamp(o.idleEffect + (1 - o.idleEffect) * Math.max(this.hover, this.dragging ? 1 : 0), 0, 1);
 
     this._emitActive();
     this._draw(act);
+    if (o.selection) this._updateSelection(now);
   };
 
   _emitActive() {
@@ -413,7 +473,276 @@ export default class ShiftReel {
     gl.uniform1f(u.uRipple, o.ripple);
     gl.uniform1f(u.uDim, o.dim);
     gl.uniform1f(u.uFade, o.fade ?? (vert ? 0.3 : 0.14));
+    const flow = this.reduced ? 0 : o.flow;
+    gl.uniform1f(u.uFlow, flow);
+    gl.uniform1f(u.uFlowPhase, this.flowPhase);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // the same numbers for the CPU copy of the warp (hit-testing and the selection frame)
+    this._st = {
+      vert, L: 0.5 * (vert ? this.h : this.w), act, mouseOn: this.hover * act, mx: this.mouse[0], my: this.mouse[1],
+      time: this.time, vel: this.wave, flow, flowPhase: this.flowPhase, lens: o.lens, bend: o.bend, twist: o.twist,
+      ripple: o.ripple, fade: o.fade ?? (vert ? 0.3 : 0.14),
+    };
+  }
+
+
+  /* ---------- selection frame ---------- */
+  _initSelection() {
+    const doc = this.el.ownerDocument || document;
+    if (!doc.getElementById('shift-reel-css')) {
+      const st = doc.createElement('style'); st.id = 'shift-reel-css'; st.textContent = SR_CSS; doc.head.appendChild(st);
+    }
+    const f = this.selEl = doc.createElement('div');
+    f.className = 'sr-sel'; f.setAttribute('aria-hidden', 'true');
+    const ns = 'http://www.w3.org/2000/svg';
+    f.innerHTML = `<svg class="sr-svg" xmlns="${ns}"><path class="sr-halo"/><path class="sr-path" pathLength="1"/>`
+      + '<line class="sr-tan"/>'.repeat(8) + '<circle class="sr-ctl" r="3"/>'.repeat(8) + '<rect class="sr-anc"/>'.repeat(8)
+      + `</svg><div class="sr-tag">${SR_TAG_ICON}<b></b><i></i></div><div class="sr-size"></div>`;
+    this.selPath = f.querySelector('.sr-path'); this.selHalo = f.querySelector('.sr-halo');
+    this.selTan = [...f.querySelectorAll('.sr-tan')]; this.selCtl = [...f.querySelectorAll('.sr-ctl')];
+    this.selAnc = [...f.querySelectorAll('.sr-anc')];
+    this.selTag = f.querySelector('.sr-tag'); this.selSize = f.querySelector('.sr-size');
+    this.el.appendChild(f);
+    this._styleSelection();
+  }
+  _styleSelection() {
+    const f = this.selEl, o = this.o;
+    if (!f) return;
+    f.style.display = o.selection ? '' : 'none';
+    f.style.setProperty('--sr-sel', o.selectionColor);
+    f.style.setProperty('--sr-text', o.selectionText);
+    f.style.setProperty('--sr-halo', o.selectionHalo || 'transparent');
+    f.style.setProperty('--sr-halo-solid', o.selectionText);
+    // clip to the reel along its length (magnified edge cards run past it); room for the tags across
+    const vert = o.direction === 'vertical';
+    f.style.clipPath = vert ? 'inset(0px -120px)' : 'inset(-80px 0px)';
+    // the outline fades out where the strip's edge fade hides the cards
+    const fp = (clamp(o.fade ?? (vert ? 0.3 : 0.14), 0, 1) * 50).toFixed(2);
+    const m = `linear-gradient(${vert ? 'to bottom' : 'to right'}, transparent, #000 ${fp}%, #000 ${100 - fp}%, transparent)`;
+    const svg = f.querySelector('svg');
+    svg.style.maskImage = svg.style.webkitMaskImage = m;
+    this._tagKey = null;
+  }
+
+  // CPU copy of the shader's warp: screen (main, cross) -> strip space
+  _warp(px, py) {
+    const U = this._st, L = U.L;
+    const nx = px / L, an = Math.min(Math.abs(nx), 1);
+    let x = px, y = py;
+    if (U.ripple && U.mouseOn > 0.001) {
+      const dx = x - U.mx, dy = y - U.my, r = Math.hypot(dx, dy);
+      if (r > 0.001) {
+        const k = Math.sin(r * 0.05 - U.time * 3.2) * 11 * U.ripple * Math.exp(-r * r / 45000) * U.mouseOn;
+        x += dx / r * k; y += dy / r * k;
+      }
+    }
+    const mag = 1 + U.lens * U.act * an * an * (0.55 + 0.45 * an);
+    let sx = x / mag, sy = y / mag;
+    const ph = nx * 3.4 - U.flowPhase;
+    sy += U.vel * U.bend * (L * 0.16 * nx * an + 26 * Math.sin(nx * 4.2 + U.time * 0.8)) + U.flow * 30 * Math.sin(ph);
+    sx += (U.vel * U.twist * nx * 0.32 + U.flow * U.twist * 0.07 * Math.cos(ph)) * sy;
+    return [sx, sy];
+  }
+  _geo() {
+    const o = this.o, vert = o.direction === 'vertical';
+    const cm = vert ? o.cardHeight : o.cardWidth, cc = vert ? o.cardWidth : o.cardHeight;
+    const lanes = clamp(Math.round(o.lanes), 1, 3);
+    return { vert, cm, cc, lanes, P: cm + o.gap, crossPitch: cc + o.gap, r: Math.min(o.radius, cm / 2, cc / 2) };
+  }
+  _laneInfo(laneGeo, G) {
+    const laneId = G.vert ? G.lanes - 1 - laneGeo : laneGeo;
+    const dir = this.o.alternate && laneId % 2 ? -1 : 1;
+    return { laneId, dir, laneY: (laneGeo - 0.5 * (G.lanes - 1)) * G.crossPitch };
+  }
+  // which card is under a (main, cross) point, or null
+  _pick(p) {
+    if (!this._st) return null;
+    const G = this._geo(), [sx, sy] = this._warp(p[0], p[1]);
+    const laneGeo = clamp(Math.floor(sy / G.crossPitch + 0.5 * G.lanes), 0, G.lanes - 1);
+    const { laneId, dir, laneY } = this._laneInfo(laneGeo, G);
+    const X = sx + this.scroll * dir + laneId * G.P * this.o.laneOffset;
+    const idx = Math.floor(X / G.P + 0.5);
+    const lx = X - idx * G.P, ly = sy - laneY;
+    const hw = G.cm / 2, hh = G.cc / 2, r = G.r;
+    const qx = Math.abs(lx) - hw + r, qy = Math.abs(ly) - hh + r;
+    const d = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+    if (d > 0) return null;
+    const n = this.items.length;
+    return { laneGeo, idx, img: (((idx + laneId * 5) % n) + n) % n };
+  }
+  // strip space of a card-local point (main, cross) of card {laneGeo, idx}
+  _cardToStrip(c, lx, ly, G) {
+    const { laneId, dir, laneY } = this._laneInfo(c.laneGeo, G);
+    return [c.idx * G.P + lx - this.scroll * dir - laneId * G.P * this.o.laneOffset, laneY + ly];
+  }
+  // invert the warp (Newton, warm-started): strip space -> screen (main, cross)
+  _unwarp(t, guess) {
+    let x = guess ? guess[0] : t[0], y = guess ? guess[1] : t[1];
+    for (let k = 0; k < 8; k++) {
+      const f = this._warp(x, y), ex = f[0] - t[0], ey = f[1] - t[1];
+      if (ex * ex + ey * ey < 0.0025) break;
+      const h = 0.5, fx = this._warp(x + h, y), fy = this._warp(x, y + h);
+      const a = (fx[0] - f[0]) / h, b = (fy[0] - f[0]) / h, c = (fx[1] - f[1]) / h, d = (fy[1] - f[1]) / h;
+      const det = a * d - b * c;
+      if (Math.abs(det) < 1e-6) break;
+      let dx = (d * ex - b * ey) / det, dy = (a * ey - c * ex) / det;
+      const m = Math.hypot(dx, dy); if (m > 80) { dx *= 80 / m; dy *= 80 / m; }
+      x -= dx; y -= dy;
+    }
+    return [x, y];
+  }
+  _toScreen(p) {
+    return this._st.vert ? [this.w / 2 + p[1], this.h / 2 + p[0]] : [this.w / 2 + p[0], this.h / 2 - p[1]];
+  }
+  // card-local points (main, cross) of the outline, anchors and tag corners
+  _cardShape(G) {
+    const hw = G.cm / 2, hh = G.cc / 2, r = G.r, pts = [];
+    const corners = [[hw - r, hh - r, 0], [hw - r, -hh + r, -Math.PI / 2], [-hw + r, -hh + r, -Math.PI], [-hw + r, hh - r, Math.PI / 2]];
+    const ends = [[[-hw + r, hh], [hw - r, hh]], [[hw, hh - r], [hw, -hh + r]], [[hw - r, -hh], [-hw + r, -hh]], [[-hw, -hh + r], [-hw, hh - r]]];
+    const N = 14, A = r > 0.5 ? 6 : 0;
+    for (let sIdx = 0; sIdx < 4; sIdx++) {
+      const [a, b] = ends[sIdx];
+      for (let k = 0; k < N; k++) pts.push([a[0] + (b[0] - a[0]) * k / N, a[1] + (b[1] - a[1]) * k / N]);
+      const [cx, cy, a0] = corners[(sIdx) % 4];
+      if (A) for (let k = 0; k <= A; k++) { const ang = Math.PI / 2 + a0 - (Math.PI / 2) * k / A; pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]); }
+      else pts.push([...b]);
+    }
+    // corner anchors sit on the arcs, side anchors in the middle of each side
+    const q = r * (1 - Math.SQRT1_2);
+    const anchors = [[-hw + q, hh - q], [0, hh], [hw - q, hh - q], [hw, 0], [hw - q, -hh + q], [0, -hh], [-hw + q, -hh + q], [-hw, 0]];
+    const tangents = [null, [1, 0], null, [0, 1], null, [1, 0], null, [0, 1]];
+    return { pts, anchors, tangents };
+  }
+
+  _updateSelection(now) {
+    const o = this.o;
+    const want = this.dragging && this._down && this._down.hit ? this._down.hit
+      : (this.pointerIn && !this.dragging) ? this._pick(this.mouseTarget)
+      : (this._selHold && now < this._selHold && this.sel) ? this.sel : null;
+    const same = (a, b) => a && b && a.laneGeo === b.laneGeo && a.idx === b.idx;
+    if (want && !same(want, this.sel)) {
+      // glide from the old frame, or draw a new one in
+      this.selFrom = this.selOn && this._selLast ? { ...this._selLast, t0: now } : null;
+      this.selForm = this.selFrom ? null : now;
+      this.sel = want; this._shapeKey = null; this._guess = null; this._tagKey = null;
+    }
+    const on = !!want;
+    if (on !== this.selOn) { this.selOn = on; this.selEl.classList.toggle('on', on); this._updateCursor(); }
+    if (!this.sel) return;
+    if (!on && now - (this._offAt || (this._offAt = now)) > 400) return; // faded out: stop tracking
+    if (on) this._offAt = 0;
+
+    const G = this._geo();
+    const key = G.cm + ',' + G.cc + ',' + G.r;
+    if (key !== this._shapeKey) { this._shapeKey = key; this._shape = this._cardShape(G); this._guess = null; }
+    const S = this._shape, c = this.sel;
+    const g = this._guess || [];
+    const solve = (lp, i) => {
+      const t = this._cardToStrip(c, lp[0], lp[1], G);
+      const p = this._unwarp(t, g[i] || t);
+      g[i] = p;
+      return this._toScreen(p);
+    };
+    let P = S.pts.map((lp, i) => solve(lp, i));
+    const n0 = S.pts.length;
+    let A = S.anchors.map((lp, i) => solve(lp, n0 + i));
+    // tangent directions on screen, from a point a little further along each side
+    const T = S.tangents.map((tv, i) => {
+      if (!tv) return null;
+      const lp = S.anchors[i];
+      const q = solve([lp[0] + tv[0] * 4, lp[1] + tv[1] * 4], n0 + 8 + i);
+      const dx = q[0] - A[i][0], dy = q[1] - A[i][1], m = Math.hypot(dx, dy) || 1;
+      return [dx / m, dy / m];
+    });
+    const vert = G.vert;
+    const il = (ix, iy) => (vert ? [-iy, ix] : [ix, iy]);
+    const cw = o.cardWidth / 2, ch = o.cardHeight / 2;
+    let corners = [il(-cw, ch), il(cw, ch), il(cw, -ch), il(-cw, -ch)].map((lp, i) => solve(lp, n0 + 16 + i));
+    this._guess = g;
+
+    // fade with the strip's edge fade
+    const mid = solve([0, 0], n0 + 20);
+    const an = Math.min(1, Math.abs((vert ? mid[1] - this.h / 2 : mid[0] - this.w / 2) / this._st.L));
+    this.selEl.style.opacity = on ? String(smooth(0, Math.max(this._st.fade, 0.001), 1 - an)) : '';
+
+    // glide between cards
+    if (this.selFrom) {
+      const F = this.selFrom, e = outCubic((now - F.t0) / 380);
+      const mix = (a, b) => a.map((p, i) => [b[i][0] + (p[0] - b[i][0]) * e, b[i][1] + (p[1] - b[i][1]) * e]);
+      P = mix(P, F.P); A = mix(A, F.A); corners = mix(corners, F.corners);
+      if (e >= 1) this.selFrom = null;
+    }
+    this._selLast = { P, A, corners };
+
+    // draw-in: outline, then anchors pop, then the bezier handles grow out
+    const ft = this.selForm ? (now - this.selForm) / 1000 : 9;
+    let d = '';
+    for (let i = 0; i < P.length; i++) d += (i ? 'L' : 'M') + P[i][0].toFixed(1) + ' ' + P[i][1].toFixed(1);
+    d += 'Z';
+    this.selPath.setAttribute('d', d); this.selHalo.setAttribute('d', d);
+    const draw = outCubic(ft / 0.42);
+    this.selPath.style.strokeDasharray = draw < 1 ? '1' : '';
+    this.selPath.style.strokeDashoffset = draw < 1 ? String(1 - draw) : '';
+    this.selHalo.style.opacity = String(draw);
+
+    const bez = o.handles !== 'box';
+    const rnd = (v) => v.toFixed(1);
+    for (let i = 0; i < 8; i++) {
+      const a = A[i], side = !!S.tangents[i];
+      const pop = outBack((ft - 0.08 - i * 0.03) / 0.24);
+      const size = 8 * pop, round = bez && side;
+      const el = this.selAnc[i];
+      el.setAttribute('x', rnd(a[0] - size / 2)); el.setAttribute('y', rnd(a[1] - size / 2));
+      el.setAttribute('width', rnd(Math.max(0, size))); el.setAttribute('height', rnd(Math.max(0, size)));
+      el.setAttribute('rx', round ? rnd(size / 2) : rnd(1.6 * pop));
+    }
+    // bezier handles on the side nodes: one line through the node, a dot at each end
+    const sideLen = (i) => {
+      const a = corners[i === 1 ? 0 : i === 3 ? 1 : i === 5 ? 2 : 3], b = corners[i === 1 ? 1 : i === 3 ? 2 : i === 5 ? 3 : 0];
+      return Math.hypot(b[0] - a[0], b[1] - a[1]);
+    };
+    let ti = 0;
+    for (let i = 0; i < 8; i++) {
+      if (!S.tangents[i]) continue;
+      const grow = bez ? outBack((ft - 0.26 - ti * 0.04) / 0.32) : 0;
+      const len = Math.min(o.handleLength, sideLen(i) * 0.22) * grow;
+      const a = A[i], t = T[i];
+      for (let s = 0; s < 2; s++) {
+        const k = ti * 2 + s, sg = s ? -1 : 1;
+        const x = a[0] + t[0] * len * sg, y = a[1] + t[1] * len * sg;
+        const ln = this.selTan[k], ct = this.selCtl[k];
+        ln.setAttribute('x1', rnd(a[0])); ln.setAttribute('y1', rnd(a[1])); ln.setAttribute('x2', rnd(x)); ln.setAttribute('y2', rnd(y));
+        ct.setAttribute('cx', rnd(x)); ct.setAttribute('cy', rnd(y)); ct.setAttribute('r', rnd(3 * clamp(grow, 0, 1.2)));
+        ln.style.display = ct.style.display = len > 0.5 ? '' : 'none';
+      }
+      ti++;
+    }
+
+    // tags follow the card's top and bottom edges
+    const it = this.items[c.img] || {};
+    const labels = o.labels || [];
+    const label = it.label ?? (labels.length ? labels[c.img % labels.length] : '');
+    const title = o.showTitle ? (it.title || '') : '';
+    const tk = label + '|' + title;
+    if (tk !== this._tagKey) {
+      this._tagKey = tk;
+      this.selTag.querySelector('b').textContent = label || '';
+      this.selTag.querySelector('i').textContent = label ? title : '';
+      if (!label) this.selTag.querySelector('b').textContent = title;
+      this.selTag.style.display = label || title ? '' : 'none';
+    }
+    const [tl, tr, br, bl] = corners;
+    const tagIn = outCubic((ft - 0.16) / 0.3);
+    const ta = Math.atan2(tr[1] - tl[1], tr[0] - tl[0]) * 180 / Math.PI;
+    this.selTag.style.transform = `translate(${rnd(tl[0])}px, ${rnd(tl[1])}px) rotate(${ta.toFixed(2)}deg) translate(-1px, calc(-100% - ${rnd(9 + (1 - tagIn) * 8)}px))`;
+    this.selTag.style.opacity = String(tagIn);
+    const bm = [(bl[0] + br[0]) / 2, (bl[1] + br[1]) / 2];
+    const ba = Math.atan2(br[1] - bl[1], br[0] - bl[0]) * 180 / Math.PI;
+    this.selSize.classList.toggle('off', !o.showSize);
+    this.selSize.style.transform = `translate(${rnd(bm[0])}px, ${rnd(bm[1])}px) rotate(${ba.toFixed(2)}deg) translate(-50%, ${rnd(9 + (1 - tagIn) * 6)}px)`;
+    this.selSize.style.opacity = String(tagIn);
+    const sz = `${Math.round(Math.hypot(tr[0] - tl[0], tr[1] - tl[1]))} × ${Math.round(Math.hypot(bl[0] - tl[0], bl[1] - tl[1]))}`;
+    if (this.selSize.textContent !== sz) this.selSize.textContent = sz;
   }
 
   _fallback() {

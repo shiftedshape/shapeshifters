@@ -25,6 +25,7 @@
     "linkText": "See Acid Smudge FX"
   },
   "heroReel": {
+    "direction": "horizontal",
     "speed": 18,
     "hoverSpeed": 0.35,
     "idleEffect": 0.1,
@@ -35,12 +36,27 @@
     "bend": 1,
     "twist": 0.8,
     "motionBlur": 1,
-    "lanes": 2,
+    "flow": 0.6,
+    "flowSpeed": 1,
+    "lanes": 1,
     "alternate": true,
-    "cardWidth": 280,
+    "cardWidth": 320,
     "gap": 18,
     "radius": 14,
-    "draggable": true
+    "draggable": true,
+    "selection": true,
+    "labels": [
+      "Textures",
+      "Overlays",
+      "Effects",
+      "Brushes",
+      "Mockups"
+    ],
+    "showTitle": true,
+    "showSize": true,
+    "handles": "bezier",
+    "selectionColor": "#C6F432",
+    "linkOnClick": true
   },
   "checkoutOverlay": true,
   "forms": {
