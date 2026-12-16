@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
 
@@ -34,10 +34,34 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <meta name="theme-color" content="#c6f432" />
   </head>
   <body>
-    <Header />
-    <main>
+    <Sidebar />
+    {
+      site.announcement.show && site.announcement.text && (
+        <div class="announce">
+          <a href={site.announcement.link || '#'}>{site.announcement.text}</a>
+        </div>
+      )
+    }
+    <main id="main">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style>
+  .announce {
+    background: var(--lime);
+    padding: 10px var(--gutter);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .announce a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .announce a:hover {
+    text-decoration: underline;
+  }
+</style>
