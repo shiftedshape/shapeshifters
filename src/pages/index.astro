@@ -53,12 +53,14 @@ const perks = [
   { n: '04', bg: 'lilac', title: 'Tutorials included', text: 'Every pack comes with a how-to.' },
 ];
 const popular = ['halftone', 'riso', 'carousel', 'brand board'];
+// Hero reel: one full-width strip under the copy (horizontal, default) or lanes beside it (vertical)
+const reelHorizontal = (site as { heroReel?: { direction?: string } }).heroReel?.direction !== 'vertical';
 const headline = site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
 ---
 
 <Base>
-  <section class="wrap hero">
-    <div class="hero-copy">
+  <section class:list={['hero', reelHorizontal ? 'hero-h' : 'wrap']}>
+    <div class:list={['hero-copy', reelHorizontal && 'wrap']}>
       <p class="pill pill-lilac eyebrow">For Affinity designers and web builders</p>
       <h1>
         {headline.before && <span class="hl-line">{headline.before} </span>}
@@ -293,6 +295,65 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     .hero-canvas {
       margin-block: 0;
       margin-inline: calc(-1 * var(--gutter));
+    }
+  }
+  /* Horizontal reel: the copy on top (headline left, intro and search right), then the reel as one
+     full-width strip, edge to edge of the content area (fades at both ends) */
+  .hero.hero-h {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 48px;
+    padding-bottom: 8px;
+    min-height: 0;
+  }
+  .hero-h .hero-copy {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 56px;
+  }
+  .hero-h .lede,
+  .hero-h .search,
+  .hero-h .popular {
+    grid-column: 2;
+  }
+  .hero-h .eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .hero-h h1 {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    align-self: end;
+    font-size: clamp(48px, 5.8vw, 88px);
+  }
+  .hero-h .lede {
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+  .hero-h .search {
+    grid-row: 3;
+  }
+  .hero-h .popular {
+    grid-row: 4;
+  }
+  .hero-h .hero-canvas {
+    align-self: auto;
+    margin-block: 0;
+  }
+  @media (max-width: 960px) {
+    .hero.hero-h {
+      gap: 24px;
+      padding-top: 40px;
+    }
+    .hero-h .hero-copy {
+      display: block;
+    }
+    .hero-h .hero-canvas {
+      margin-inline: 0;
     }
   }
   .eyebrow {

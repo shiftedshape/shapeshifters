@@ -1,34 +1,56 @@
 ---
-// The home hero: Shift Reel (WebGL). Product covers drift in two lanes that run in opposite
-// directions, the full height of the hero, fading out at the top and bottom. Hover wakes the
-// lens (edges magnify, bend and blur, a ripple follows the cursor); drag to throw it.
-// Below 960px the hero stacks and the reel turns into a horizontal strip.
-// Purely decorative (aria-hidden). Stops rotating for reduced motion; a static column without WebGL2.
+// The home hero: Shift Reel (WebGL). Product covers drift past; hover wakes the lens (edges magnify,
+// bend and blur, a ripple follows the cursor); drag to throw it.
+// direction "horizontal" (default): one full-width strip under the hero copy that keeps a slow wave
+// flowing at rest ("flow"), as if it was just thrown. direction "vertical": lanes beside the copy,
+// the full height of the hero. Below 960px the reel is always one horizontal strip.
+// Selection frame: hovering a card puts a Selection Stage style frame on it (outline, anchors and
+// bezier handles that bend with the wave) with a label tag. Tag text: the product's "Hero reel
+// label", else the "labels" list (repeats in order), else the product's category.
+// Purely decorative (aria-hidden); a click on a card opens the product. Stops rotating for reduced
+// motion; a static row without WebGL2.
 // The engine is the same file the product demo uses: public/demos/shift-reel/shift-reel.js.
 // The previous hero, the Affinity-style canvas, is still in HeroCanvas.astro.
 // Settings: Pages CMS → Site settings → Hero reel (src/data/site.json, "heroReel"). Empty fields use the defaults below.
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
+import { categories } from '../lib/structure';
 
 const defaults = {
-  speed: 24, hoverSpeed: 0.35, idleEffect: 0.1, lens: 0.5, blur: 1, dim: 0.25, ripple: 1, bend: 1,
-  twist: 0.8, motionBlur: 1, lanes: 2, alternate: true, cardWidth: 280, gap: 18, radius: 14, draggable: true,
+  direction: 'horizontal', speed: 24, hoverSpeed: 0.35, idleEffect: 0.1, lens: 0.5, blur: 1, dim: 0.25, ripple: 1,
+  bend: 1, twist: 0.8, motionBlur: 1, flow: 0.6, flowSpeed: 1, lanes: 1, alternate: true, cardWidth: 320, gap: 18,
+  radius: 14, draggable: true,
+  selection: true, selectionColor: '#C6F432', labels: [] as string[], showTitle: true, showSize: true,
+  handles: 'bezier', linkOnClick: true,
 };
 const saved: Record<string, unknown> = (site as { heroReel?: Record<string, unknown> }).heroReel ?? {};
 const settings = { ...defaults };
 for (const k of Object.keys(defaults) as (keyof typeof defaults)[]) {
   const v = saved[k];
-  if (typeof v === typeof defaults[k] && !(typeof v === 'number' && Number.isNaN(v))) (settings as Record<string, unknown>)[k] = v;
+  if (Array.isArray(defaults[k])) {
+    if (Array.isArray(v)) (settings as Record<string, unknown>)[k] = v.map((x) => String(x ?? '').trim()).filter(Boolean);
+  } else if (typeof v === typeof defaults[k] && v !== '' && !(typeof v === 'number' && Number.isNaN(v))) {
+    (settings as Record<string, unknown>)[k] = v;
+  }
 }
 settings.lanes = Math.min(3, Math.max(1, Math.round(settings.lanes)));
+if (settings.direction !== 'vertical') settings.direction = 'horizontal';
+if (settings.handles !== 'box') settings.handles = 'bezier';
 
+const useList = settings.labels.length > 0;
 const images = (await getCollection('products'))
   .filter((p) => p.data.cover)
   .sort((a, b) => a.data.order - b.data.order)
-  .map((p) => ({ src: p.data.cover, title: p.data.title }));
+  .map((p, i) => ({
+    src: p.data.cover,
+    title: p.data.title,
+    href: `/products/${p.id}/`,
+    label: p.data.heroLabel || (useList ? settings.labels[i % settings.labels.length] : categories[p.data.category].nav),
+  }));
+
 ---
 
-<div class="hero-reel" aria-hidden="true" data-hero-reel data-images={JSON.stringify(images)} data-settings={JSON.stringify(settings)}></div>
+<div class:list={['hero-reel', `is-${settings.direction}`]} aria-hidden="true" data-hero-reel data-images={JSON.stringify(images)} data-settings={JSON.stringify(settings)}></div>
 
 <script is:inline type="module">
   import ShiftReel from '/demos/shift-reel/shift-reel.js';
@@ -36,18 +58,28 @@ const images = (await getCollection('products'))
   for (const el of document.querySelectorAll('[data-hero-reel]')) {
     const images = JSON.parse(el.dataset.images || '[]');
     if (!images.length) continue;
-    const { lens, lanes, cardWidth, gap, ...rest } = JSON.parse(el.dataset.settings || '{}');
+    const { direction, lens, lanes, cardWidth, gap, flow, labels, ...rest } = JSON.parse(el.dataset.settings || '{}');
     const stacked = matchMedia('(max-width: 960px)');
 
-    // Card size follows the column: lanes side by side, or one horizontal strip on small screens
+    // Room above and below each row: the flow wave plus the selection tags
+    const rowRoom = (f) => Math.round(f * 30 * 2 + 72);
+
+    // Card size follows the reel: one horizontal strip (or rows), or lanes side by side
     const layout = () => {
       const w = el.clientWidth || 600;
+      const h = el.clientHeight || 360;
       if (stacked.matches) {
-        const cw = Math.round(Math.min(cardWidth, 260, Math.max(150, w * 0.42)));
-        return { direction: 'horizontal', lanes: 1, cardWidth: cw, cardHeight: Math.round(cw * 0.7), gap: Math.min(gap, 16), lens: Math.min(2, lens * 1.4), fade: 0.14 };
+        const f = Math.min(flow, 0.45);
+        const cw = Math.round(Math.min(cardWidth, 260, Math.max(150, w * 0.42), (h - rowRoom(f)) / 0.7));
+        return { direction: 'horizontal', lanes: 1, cardWidth: cw, cardHeight: Math.round(cw * 0.7), gap: Math.min(gap, 16), lens: Math.min(2, lens * 1.4), fade: 0.14, flow: f };
+      }
+      if (direction === 'horizontal') {
+        const ch = (h - rowRoom(flow) - (lanes - 1) * gap) / lanes;
+        const cw = Math.round(Math.max(140, Math.min(cardWidth, ch / 0.72)));
+        return { direction: 'horizontal', lanes, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap, lens, fade: 0.12, flow };
       }
       const cw = Math.round(Math.min(cardWidth, Math.max(120, ((w - (lanes + 1) * gap) / lanes) * 0.92)));
-      return { direction: 'vertical', lanes, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap, lens, fade: 0.28 };
+      return { direction: 'vertical', lanes, cardWidth: cw, cardHeight: Math.round(cw * 0.72), gap, lens, fade: 0.28, flow };
     };
 
     const reel = new ShiftReel(el, {
@@ -56,6 +88,7 @@ const images = (await getCollection('products'))
       ...layout(),
       laneOffset: 0.5,
       placeholder: '#e8e5db',
+      selectionText: '#151515',
     });
 
     let last = '';
@@ -73,11 +106,17 @@ const images = (await getCollection('products'))
   .hero-reel {
     position: relative;
     height: 100%;
+  }
+  .hero-reel.is-vertical {
     min-height: 560px;
   }
+  .hero-reel.is-horizontal {
+    height: clamp(300px, 24vw, 360px);
+  }
   @media (max-width: 960px) {
-    .hero-reel {
-      height: clamp(240px, 52vw, 340px);
+    .hero-reel,
+    .hero-reel.is-horizontal {
+      height: clamp(260px, 60vw, 360px);
       min-height: 0;
     }
   }
