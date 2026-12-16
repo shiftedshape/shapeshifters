@@ -64,11 +64,18 @@
     "rotate": 7,
     "density": 1,
     "radius": 10,
-    "draggable": true
+    "draggable": true,
+    "hoverScale": 1.14,
+    "tilt": 12,
+    "glare": 0.35,
+    "mouseParallax": 28,
+    "magnet": 0.6,
+    "scrollParallax": 0.3,
+    "scrollPush": 1
   },
   "studio": {
     "toolCursors": true,
-    "smartGuides": true
+    "smartGuides": false
   },
   "hiddenSections": [
     "web"

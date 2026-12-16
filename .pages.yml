@@ -545,8 +545,42 @@ content:
             type: number
             description: Default 10.
           - name: draggable
-            label: Visitors can drag it
+            label: Visitors can drag thumbs
             type: boolean
+            description: Drag and throw a single thumb (the canvas itself stays put).
+          - name: hoverScale
+            label: Hover blow-up
+            type: number
+            description: Scale of a hovered thumb. 1 = off. Default 1.14.
+            options: { min: 1, max: 1.6 }
+          - name: tilt
+            label: Hover tilt (degrees)
+            type: number
+            description: How far a hovered thumb tilts towards the cursor, in perspective. 0 = flat. Default 12.
+          - name: glare
+            label: Hover sheen
+            type: number
+            description: Soft light that follows the cursor on a hovered thumb. 0 = off. Default 0.35.
+            options: { min: 0, max: 1 }
+          - name: mouseParallax
+            label: Cursor parallax (px)
+            type: number
+            description: The layers lean away from the cursor, deeper ones less. 0 = off. Default 28.
+          - name: magnet
+            label: Magnetic pull
+            type: number
+            description: Thumbs near the cursor lean towards it. 0 = off. Default 0.6.
+            options: { min: 0, max: 2 }
+          - name: scrollParallax
+            label: Scroll parallax
+            type: number
+            description: Layers move at different speeds while the page scrolls. 0 = off. Default 0.3.
+            options: { min: 0, max: 1 }
+          - name: scrollPush
+            label: Scroll push
+            type: number
+            description: Scrolling gives the drift a push in the scroll direction. 0 = off. Default 1.
+            options: { min: 0, max: 3 }
       - name: hiddenSections
         label: Hidden sections
         type: select
@@ -562,7 +596,7 @@ content:
           - name: toolCursors
             label: Tool cursors
             type: boolean
-            description: A move arrow everywhere, a pen nib on links and buttons, the hand on draggable things.
+            description: A node tool arrow everywhere, a pen nib on links and buttons, the hand on draggable things.
           - name: smartGuides
             label: Smart guides on product cards
             type: boolean

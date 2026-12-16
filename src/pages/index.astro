@@ -367,8 +367,9 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
       margin-inline: 0;
     }
   }
-  /* Canvas hero: the canvas fills the hero, the copy sits on it at the left. Thumbs fade under the
-     copy (mask on the thumbs only, the grid runs through). Phones: copy first, canvas below. */
+  /* Canvas hero: the canvas fills the hero, the copy sits on it at the left. Every thumb sits fully on
+     top of the grid; a soft wash of the ground colour behind the copy keeps the text readable.
+     Phones: copy first, canvas below. */
   .hero.hero-d {
     position: relative;
     display: flex;
@@ -384,12 +385,6 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     z-index: 0;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 110px), transparent);
     mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 110px), transparent);
-    --cd-mask: linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.1) 0,
-      rgba(0, 0, 0, 0.1) calc(max(0px, (100% - var(--wrap)) / 2) + 640px),
-      #000 calc(max(0px, (100% - var(--wrap)) / 2) + 940px)
-    );
   }
   .hero-d .hero-copy {
     position: relative;
@@ -399,6 +394,22 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
   }
   .hero-d .hero-copy > :global(*) {
     pointer-events: auto;
+    position: relative;
+  }
+  .hero-d .hero-copy::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--gutter) - 220px);
+    top: -140px;
+    bottom: -140px;
+    width: 1080px;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--ground) 86%, transparent) 30%,
+      color-mix(in srgb, var(--ground) 55%, transparent) 62%,
+      transparent
+    );
   }
   .hero-d h1 {
     max-width: 760px;
@@ -421,13 +432,15 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
       min-height: 0;
       padding: 40px 0 0;
     }
+    .hero-d .hero-copy::before {
+      display: none;
+    }
     .hero-d .hero-stage {
       position: relative;
       inset: auto;
       order: 2;
       height: clamp(360px, 100vw, 460px);
       margin-top: 32px;
-      --cd-mask: none;
       -webkit-mask-image: linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent);
       mask-image: linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent);
     }

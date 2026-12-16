@@ -10,13 +10,18 @@ import site from '../data/site.json';
 import { heroItems, heroSelection, heroSettings, settingsFrom } from '../lib/heroItems';
 
 const motion = settingsFrom(
-  { speed: 14, wander: 1, hoverSpeed: 0.15, parallax: 0.22, float: 1, cardMin: 170, cardMax: 280, rotate: 7, density: 1, radius: 10, draggable: true },
+  {
+    speed: 14, wander: 1, hoverSpeed: 0.15, parallax: 0.22, float: 1, cardMin: 170, cardMax: 280, rotate: 7, density: 1, radius: 10,
+    draggable: true, hoverScale: 1.14, tilt: 12, glare: 0.35, mouseParallax: 28, magnet: 0.6, scrollParallax: 0.3, scrollPush: 1,
+  },
   (site as Record<string, any>).heroCanvas,
 );
 const sel = heroSelection;
 const items = await heroItems();
+const { draggable, ...rest } = motion;
 const options = {
-  ...motion,
+  ...rest,
+  drag: draggable ? 'cards' : 'none', // drag single thumbs, not the whole canvas
   grid: heroSettings.grid,
   gridSize: heroSettings.gridSize,
   gridOpacity: heroSettings.gridOpacity,
