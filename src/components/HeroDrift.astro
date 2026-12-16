@@ -1,0 +1,61 @@
+---
+// The home hero as an infinite design-studio canvas (Canvas Drift): product covers scattered over
+// a moving design-tool grid, drifting slowly in a wandering direction, at slightly different depths.
+// Drag to pan and throw it. Hovering a cover selects it like in Affinity: outline, anchors, pivot,
+// and a badge + file name tag ([TEXTURES] grain-orbs.jpg) in lime or purple.
+// Decorative (aria-hidden); stands still for reduced motion.
+// Engine: public/demos/canvas-drift/canvas-drift.js. Settings: Pages CMS → Site settings → Hero,
+// Hero selection and Hero canvas (src/data/site.json: hero, heroSelection, heroCanvas).
+import site from '../data/site.json';
+import { heroItems, heroSelection, heroSettings, settingsFrom } from '../lib/heroItems';
+
+const motion = settingsFrom(
+  { speed: 14, wander: 1, hoverSpeed: 0.15, parallax: 0.22, float: 1, cardMin: 170, cardMax: 280, rotate: 7, density: 1, radius: 10, draggable: true },
+  (site as Record<string, any>).heroCanvas,
+);
+const sel = heroSelection;
+const items = await heroItems();
+const options = {
+  ...motion,
+  grid: heroSettings.grid,
+  gridSize: heroSettings.gridSize,
+  gridOpacity: heroSettings.gridOpacity,
+  selection: sel.enabled,
+  labelSize: sel.labelSize,
+  uppercase: sel.uppercase,
+  showFile: sel.showFile,
+  showSize: sel.showSize,
+  handles: sel.handles,
+  tangents: sel.tangents,
+  pivot: sel.pivot,
+  linkOnClick: sel.linkOnClick,
+};
+---
+
+<div class="hero-drift" aria-hidden="true" data-hero-drift data-items={JSON.stringify(items)} data-options={JSON.stringify(options)}></div>
+
+<script is:inline type="module">
+  import CanvasDrift from '/demos/canvas-drift/canvas-drift.js';
+
+  for (const el of document.querySelectorAll('[data-hero-drift]')) {
+    const items = JSON.parse(el.dataset.items || '[]');
+    if (!items.length) continue;
+    const o = JSON.parse(el.dataset.options || '{}');
+    const small = matchMedia('(max-width: 960px)');
+    const sized = () => (small.matches ? { cardMin: Math.round(o.cardMin * 0.72), cardMax: Math.round(o.cardMax * 0.72), density: o.density * 1.2 } : { cardMin: o.cardMin, cardMax: o.cardMax, density: o.density });
+    const board = new CanvasDrift(el, { ...o, ...sized(), items });
+    small.addEventListener('change', () => board.setOptions(sized()));
+  }
+</script>
+
+<style>
+  .hero-drift {
+    position: absolute;
+    inset: 0;
+    --cd-placeholder: var(--paper-2, #e8e5db);
+  }
+  :global(:root[data-theme='dark']) .hero-drift {
+    --cd-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+    --cd-shadow-hot: 0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 70px -14px rgba(0, 0, 0, 0.85);
+  }
+</style>

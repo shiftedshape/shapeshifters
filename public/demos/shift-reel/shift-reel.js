@@ -7,6 +7,8 @@
  * the cursor. Drag to throw it; the strip waves and motion-blurs with speed.
  * Horizontal or vertical, 1–3 lanes, zero dependencies, WebGL2.
  *
+ * v1.2: tags restyled as a badge + file name ([TEXTURES] grain-orbs.jpg), `labelSize`, colours per
+ * item, round or box anchors, bezier `tangents` and a `pivot` are optional.
  * v1.1: `flow` keeps a slow travelling wave going at rest (as if it was just thrown), and
  * `selection` puts a design-tool selection frame on the hovered card (Selection Stage style):
  * the outline, anchors and bezier handles follow the card through the wave, lens and ripple,
@@ -135,37 +137,48 @@ export const SHIFT_REEL_DEFAULTS = {
   onActiveChange: null,  // (index, item) => void
   // selection frame on the hovered card (Selection Stage style)
   selection: false,
-  selectionColor: '#C6F432',
-  selectionText: '#151515', // text on the tags
+  selectionColor: '#9B6BFF', // frame, anchors and badge; an item's own `color` wins
+  selectionText: '',     // badge text colour, '' = white or black to suit the colour
   selectionHalo: 'rgba(0,0,0,0.16)', // soft under-stroke so the frame reads on light backgrounds; '' = off
-  handles: 'bezier',     // 'bezier' = corner anchors + smooth side nodes with tangent handles; 'box' = 8 square handles
-  handleLength: 34,      // css px, bezier handles (shortened on small cards)
-  labels: [],            // tag text per card, repeats in order; an item's own `label` wins
-  showTitle: true,       // item title after the label in the tag
-  showSize: true,        // W × H tag under the frame
+  handles: 'round',      // 'round' = white round anchors where the corners curve; 'box' = 8 square handles
+  tangents: false,       // bezier tangent handles with solid dots on the anchors
+  pivot: true,           // white centre point
+  handleLength: 26,      // css px, bezier handles (shortened on small cards)
+  labels: [],            // badge text per card, repeats in order; an item's own `label` wins
+  labelSize: 13,         // css px of the badge text
+  uppercase: true,
+  showTitle: true,       // file name (item.file) or title next to the badge
+  showSize: false,       // W × H tag under the frame
   linkOnClick: false,    // a click (not a drag) on a card opens its `href`
   onCardClick: null,     // (index, item) => void
 };
 
-const SR_TAG_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.6" cy="4.6" r="1.1" fill="currentColor"/><path d="M2 9.5 5.5 6.5 10 10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
 const SR_CSS = `
 .sr-sel{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s ease;z-index:2}
 .sr-sel.on{opacity:1;transition-duration:.16s}
 .sr-sel svg.sr-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .sr-halo{fill:none;stroke:var(--sr-halo);stroke-width:4;stroke-linejoin:round}
-.sr-path{fill:none;stroke:var(--sr-sel);stroke-width:1.5;stroke-linejoin:round}
-.sr-tan{stroke:var(--sr-sel);stroke-width:1.1}
-.sr-ctl{fill:var(--sr-sel);stroke:var(--sr-halo-solid,#151515);stroke-width:.75}
-.sr-anc,.sr-ctl{filter:drop-shadow(0 0 1.5px var(--sr-halo))}
-.sr-anc{fill:#fff;stroke:var(--sr-sel);stroke-width:1.5}
-.sr-tag,.sr-size{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--sr-sel);color:var(--sr-text);font:500 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;border-radius:4px;white-space:nowrap;letter-spacing:0;will-change:transform}
-.sr-tag{padding:5px 7px;display:flex;gap:6px;align-items:center}
-.sr-tag svg{width:11px;height:11px;flex:none}
-.sr-tag i{font-style:normal;opacity:.7;padding-left:6px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent)}
-.sr-tag i:empty,.sr-tag b:empty{display:none}
-.sr-tag b{font-weight:600}
-.sr-size{padding:4px 6px;font-size:10px}
+.sr-path{fill:none;stroke:var(--sr-sel);stroke-width:1.75;stroke-linejoin:round}
+.sr-tan{stroke:var(--sr-sel);stroke-width:1.2}
+.sr-ctl{fill:var(--sr-sel)}
+.sr-anc{fill:#fff;stroke:var(--sr-sel);stroke-width:2}
+.sr-sel.box .sr-anc{stroke-width:1.5}
+.sr-pv{fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.sr-tag,.sr-size{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;will-change:transform}
+.sr-tag{display:flex;gap:.85em;align-items:center;color:var(--sr-file,var(--sr-sel));font:500 calc(var(--sr-ls,13px)*1.08)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.01em}
+.sr-tag b{background:var(--sr-sel);color:var(--sr-text);font:700 var(--sr-ls,13px)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.07em;padding:.6em .7em .52em;border-radius:.42em}
+.sr-sel.upper .sr-tag b{text-transform:uppercase}
+.sr-tag b:empty,.sr-tag i:empty{display:none}
+.sr-tag i{font-style:normal}
+.sr-size{background:var(--sr-sel);color:var(--sr-text);font:500 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:4px 6px;border-radius:4px}
 .sr-size.off{display:none}`;
+const srLuma = (hex) => {
+  const m = String(hex).trim().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);
+  if (!m) return 0.3;
+  let h = m[1]; if (h.length === 3) h = h.replace(/./g, (x) => x + x);
+  const c = [0, 2, 4].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
 
 const UNIFORMS = ['uFlow','uFlowPhase','uAtlas','uRes','uDpr','uTime','uScroll','uVel','uAct','uMouseOn','uVertical','uMouse','uCard','uGrid','uPad','uGap','uRadius','uCount','uLanes','uAlternate','uTexPerPx','uMaxLod','uLens','uBend','uTwist','uBlur','uMotionBlur','uRipple','uDim','uFade','uLaneOffset'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -497,10 +510,10 @@ export default class ShiftReel {
     const ns = 'http://www.w3.org/2000/svg';
     f.innerHTML = `<svg class="sr-svg" xmlns="${ns}"><path class="sr-halo"/><path class="sr-path" pathLength="1"/>`
       + '<line class="sr-tan"/>'.repeat(8) + '<circle class="sr-ctl" r="3"/>'.repeat(8) + '<rect class="sr-anc"/>'.repeat(8)
-      + `</svg><div class="sr-tag">${SR_TAG_ICON}<b></b><i></i></div><div class="sr-size"></div>`;
+      + '<circle class="sr-pv" r="8"/></svg><div class="sr-tag"><b></b><i></i></div><div class="sr-size"></div>';
     this.selPath = f.querySelector('.sr-path'); this.selHalo = f.querySelector('.sr-halo');
     this.selTan = [...f.querySelectorAll('.sr-tan')]; this.selCtl = [...f.querySelectorAll('.sr-ctl')];
-    this.selAnc = [...f.querySelectorAll('.sr-anc')];
+    this.selAnc = [...f.querySelectorAll('.sr-anc')]; this.selPv = f.querySelector('.sr-pv');
     this.selTag = f.querySelector('.sr-tag'); this.selSize = f.querySelector('.sr-size');
     this.el.appendChild(f);
     this._styleSelection();
@@ -509,10 +522,11 @@ export default class ShiftReel {
     const f = this.selEl, o = this.o;
     if (!f) return;
     f.style.display = o.selection ? '' : 'none';
-    f.style.setProperty('--sr-sel', o.selectionColor);
-    f.style.setProperty('--sr-text', o.selectionText);
     f.style.setProperty('--sr-halo', o.selectionHalo || 'transparent');
-    f.style.setProperty('--sr-halo-solid', o.selectionText);
+    f.style.setProperty('--sr-ls', clamp(+o.labelSize || 13, 8, 28) + 'px');
+    f.classList.toggle('upper', !!o.uppercase);
+    f.classList.toggle('box', o.handles === 'box');
+    this._colKey = null; this._shapeKey = null;
     // clip to the reel along its length (magnified edge cards run past it); room for the tags across
     const vert = o.direction === 'vertical';
     f.style.clipPath = vert ? 'inset(0px -120px)' : 'inset(-80px 0px)';
@@ -607,10 +621,16 @@ export default class ShiftReel {
       if (A) for (let k = 0; k <= A; k++) { const ang = Math.PI / 2 + a0 - (Math.PI / 2) * k / A; pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]); }
       else pts.push([...b]);
     }
-    // corner anchors sit on the arcs, side anchors in the middle of each side
-    const q = r * (1 - Math.SQRT1_2);
-    const anchors = [[-hw + q, hh - q], [0, hh], [hw - q, hh - q], [hw, 0], [hw - q, -hh + q], [0, -hh], [-hw + q, -hh + q], [-hw, 0]];
-    const tangents = [null, [1, 0], null, [0, 1], null, [1, 0], null, [0, 1]];
+    // round: the rounded rectangle's real path nodes, where each corner curve starts and ends,
+    // with tangents along the edge into the corner. box (or sharp corners): corners and side middles.
+    let anchors, tangents;
+    if (this.o.handles !== 'box' && r >= 3) {
+      anchors = [[-hw + r, hh], [hw - r, hh], [hw, hh - r], [hw, -hh + r], [hw - r, -hh], [-hw + r, -hh], [-hw, -hh + r], [-hw, hh - r]];
+      tangents = [[-1, 0], [1, 0], [0, 1], [0, -1], [1, 0], [-1, 0], [0, -1], [0, 1]];
+    } else {
+      anchors = [[-hw, hh], [0, hh], [hw, hh], [hw, 0], [hw, -hh], [0, -hh], [-hw, -hh], [-hw, 0]];
+      tangents = [null, [1, 0], null, [0, 1], null, [1, 0], null, [0, 1]];
+    }
     return { pts, anchors, tangents };
   }
 
@@ -633,7 +653,7 @@ export default class ShiftReel {
     if (on) this._offAt = 0;
 
     const G = this._geo();
-    const key = G.cm + ',' + G.cc + ',' + G.r;
+    const key = G.cm + ',' + G.cc + ',' + G.r + ',' + o.handles;
     if (key !== this._shapeKey) { this._shapeKey = key; this._shape = this._cardShape(G); this._guess = null; }
     const S = this._shape, c = this.sel;
     const g = this._guess || [];
@@ -685,30 +705,36 @@ export default class ShiftReel {
     this.selPath.style.strokeDashoffset = draw < 1 ? String(1 - draw) : '';
     this.selHalo.style.opacity = String(draw);
 
-    const bez = o.handles !== 'box';
+    const bez = !!o.tangents, roundA = o.handles !== 'box';
     const rnd = (v) => v.toFixed(1);
     for (let i = 0; i < 8; i++) {
-      const a = A[i], side = !!S.tangents[i];
+      const a = A[i];
       const pop = outBack((ft - 0.08 - i * 0.03) / 0.24);
-      const size = 8 * pop, round = bez && side;
+      const size = (roundA ? 10 : 9) * pop;
       const el = this.selAnc[i];
       el.setAttribute('x', rnd(a[0] - size / 2)); el.setAttribute('y', rnd(a[1] - size / 2));
       el.setAttribute('width', rnd(Math.max(0, size))); el.setAttribute('height', rnd(Math.max(0, size)));
-      el.setAttribute('rx', round ? rnd(size / 2) : rnd(1.6 * pop));
+      el.setAttribute('rx', roundA ? rnd(size / 2) : rnd(1.5 * pop));
     }
+    const pvPop = outBack((ft - 0.2) / 0.3);
+    this.selPv.setAttribute('cx', rnd(mid[0])); this.selPv.setAttribute('cy', rnd(mid[1]));
+    this.selPv.setAttribute('r', rnd(Math.max(0, 8 * pvPop)));
+    this.selPv.style.display = o.pivot ? '' : 'none';
     // bezier handles on the side nodes: one line through the node, a dot at each end
     const sideLen = (i) => {
       const a = corners[i === 1 ? 0 : i === 3 ? 1 : i === 5 ? 2 : 3], b = corners[i === 1 ? 1 : i === 3 ? 2 : i === 5 ? 3 : 0];
       return Math.hypot(b[0] - a[0], b[1] - a[1]);
     };
     let ti = 0;
+    const single = S.tangents.every(Boolean); // rounded: one handle per node, into its corner
+    for (let k = 0; k < 8; k++) this.selTan[k].style.display = this.selCtl[k].style.display = 'none';
     for (let i = 0; i < 8; i++) {
       if (!S.tangents[i]) continue;
       const grow = bez ? outBack((ft - 0.26 - ti * 0.04) / 0.32) : 0;
-      const len = Math.min(o.handleLength, sideLen(i) * 0.22) * grow;
+      const len = Math.min(o.handleLength, single ? Math.max(12, G.r * 0.9) : sideLen(i) * 0.22) * grow;
       const a = A[i], t = T[i];
-      for (let s = 0; s < 2; s++) {
-        const k = ti * 2 + s, sg = s ? -1 : 1;
+      for (let s = 0; s < (single ? 1 : 2); s++) {
+        const k = single ? i : ti * 2 + s, sg = s ? -1 : 1;
         const x = a[0] + t[0] * len * sg, y = a[1] + t[1] * len * sg;
         const ln = this.selTan[k], ct = this.selCtl[k];
         ln.setAttribute('x1', rnd(a[0])); ln.setAttribute('y1', rnd(a[1])); ln.setAttribute('x2', rnd(x)); ln.setAttribute('y2', rnd(y));
@@ -722,19 +748,30 @@ export default class ShiftReel {
     const it = this.items[c.img] || {};
     const labels = o.labels || [];
     const label = it.label ?? (labels.length ? labels[c.img % labels.length] : '');
-    const title = o.showTitle ? (it.title || '') : '';
+    const title = o.showTitle ? (it.file || it.title || '') : '';
     const tk = label + '|' + title;
     if (tk !== this._tagKey) {
       this._tagKey = tk;
       this.selTag.querySelector('b').textContent = label || '';
-      this.selTag.querySelector('i').textContent = label ? title : '';
-      if (!label) this.selTag.querySelector('b').textContent = title;
+      this.selTag.querySelector('i').textContent = title;
       this.selTag.style.display = label || title ? '' : 'none';
+    }
+    // colour per item; badge text white or black; a bright colour's file name darkens on a light ground
+    const col = it.color || o.selectionColor, ink = getComputedStyle(this.el).color;
+    const ck = col + '|' + ink;
+    if (ck !== this._colKey) {
+      this._colKey = ck;
+      const bright = srLuma(col) > 0.45, m = String(ink).match(/\d+(\.\d+)?/g) || [];
+      const lightGround = m.length >= 3 && (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 110;
+      const f = this.selEl;
+      f.style.setProperty('--sr-sel', col);
+      f.style.setProperty('--sr-text', o.selectionText || (bright ? '#151515' : '#fff'));
+      f.style.setProperty('--sr-file', lightGround && bright ? `color-mix(in srgb, ${col} 45%, ${ink})` : col);
     }
     const [tl, tr, br, bl] = corners;
     const tagIn = outCubic((ft - 0.16) / 0.3);
     const ta = Math.atan2(tr[1] - tl[1], tr[0] - tl[0]) * 180 / Math.PI;
-    this.selTag.style.transform = `translate(${rnd(tl[0])}px, ${rnd(tl[1])}px) rotate(${ta.toFixed(2)}deg) translate(-1px, calc(-100% - ${rnd(9 + (1 - tagIn) * 8)}px))`;
+    this.selTag.style.transform = `translate(${rnd(tl[0])}px, ${rnd(tl[1])}px) rotate(${ta.toFixed(2)}deg) translate(-1px, calc(-100% - ${rnd(12 + (1 - tagIn) * 8)}px))`;
     this.selTag.style.opacity = String(tagIn);
     const bm = [(bl[0] + br[0]) / 2, (bl[1] + br[1]) / 2];
     const ba = Math.atan2(br[1] - bl[1], br[0] - bl[0]) * 180 / Math.PI;

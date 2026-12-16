@@ -21,6 +21,8 @@ const products = defineCollection({
     cover: z.string().optional(),
     // Tag on the hero reel's selection frame (e.g. "Textures"); empty = the Hero reel labels list, else the category
     heroLabel: z.string().optional(),
+    // File name next to the badge on the hero's selection frame; empty = <product>.af (or .jpg, .js…)
+    heroFile: z.string().optional(),
     // A short muted loop (mp4/webm) that plays on cards instead of the cover image
     coverVideo: z.string().optional(),
     // Live demo: a page that runs the effect, e.g. https://fx.shiftedshape.com/embed/retro-screen/ or /demos/retro-screen/

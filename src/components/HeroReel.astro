@@ -12,41 +12,27 @@
 // The engine is the same file the product demo uses: public/demos/shift-reel/shift-reel.js.
 // The previous hero, the Affinity-style canvas, is still in HeroCanvas.astro.
 // Settings: Pages CMS → Site settings → Hero reel (src/data/site.json, "heroReel"). Empty fields use the defaults below.
-import { getCollection } from 'astro:content';
+// The selection frame (labels, colours, anchors) comes from Site settings → Hero selection frame.
 import site from '../data/site.json';
-import { categories } from '../lib/structure';
+import { heroItems, heroSelection, settingsFrom } from '../lib/heroItems';
 
-const defaults = {
-  direction: 'horizontal', speed: 24, hoverSpeed: 0.35, idleEffect: 0.1, lens: 0.5, blur: 1, dim: 0.25, ripple: 1,
-  bend: 1, twist: 0.8, motionBlur: 1, flow: 0.6, flowSpeed: 1, lanes: 1, alternate: true, cardWidth: 320, gap: 18,
-  radius: 14, draggable: true,
-  selection: true, selectionColor: '#C6F432', labels: [] as string[], showTitle: true, showSize: true,
-  handles: 'bezier', linkOnClick: true,
-};
-const saved: Record<string, unknown> = (site as { heroReel?: Record<string, unknown> }).heroReel ?? {};
-const settings = { ...defaults };
-for (const k of Object.keys(defaults) as (keyof typeof defaults)[]) {
-  const v = saved[k];
-  if (Array.isArray(defaults[k])) {
-    if (Array.isArray(v)) (settings as Record<string, unknown>)[k] = v.map((x) => String(x ?? '').trim()).filter(Boolean);
-  } else if (typeof v === typeof defaults[k] && v !== '' && !(typeof v === 'number' && Number.isNaN(v))) {
-    (settings as Record<string, unknown>)[k] = v;
-  }
-}
+const settings = settingsFrom(
+  {
+    direction: 'horizontal', speed: 24, hoverSpeed: 0.35, idleEffect: 0.1, lens: 0.5, blur: 1, dim: 0.25, ripple: 1,
+    bend: 1, twist: 0.8, motionBlur: 1, flow: 0.6, flowSpeed: 1, lanes: 1, alternate: true, cardWidth: 320, gap: 18,
+    radius: 14, draggable: true,
+  },
+  (site as { heroReel?: Record<string, unknown> }).heroReel,
+);
 settings.lanes = Math.min(3, Math.max(1, Math.round(settings.lanes)));
 if (settings.direction !== 'vertical') settings.direction = 'horizontal';
-if (settings.handles !== 'box') settings.handles = 'bezier';
+const sel = heroSelection;
+Object.assign(settings, {
+  selection: sel.enabled, labelSize: sel.labelSize, uppercase: sel.uppercase, showTitle: sel.showFile, showSize: sel.showSize,
+  handles: sel.handles, tangents: sel.tangents, pivot: sel.pivot, linkOnClick: sel.linkOnClick, selectionColor: sel.colors[0],
+});
 
-const useList = settings.labels.length > 0;
-const images = (await getCollection('products'))
-  .filter((p) => p.data.cover)
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((p, i) => ({
-    src: p.data.cover,
-    title: p.data.title,
-    href: `/products/${p.id}/`,
-    label: p.data.heroLabel || (useList ? settings.labels[i % settings.labels.length] : categories[p.data.category].nav),
-  }));
+const images = await heroItems();
 
 ---
 
@@ -58,7 +44,7 @@ const images = (await getCollection('products'))
   for (const el of document.querySelectorAll('[data-hero-reel]')) {
     const images = JSON.parse(el.dataset.images || '[]');
     if (!images.length) continue;
-    const { direction, lens, lanes, cardWidth, gap, flow, labels, ...rest } = JSON.parse(el.dataset.settings || '{}');
+    const { direction, lens, lanes, cardWidth, gap, flow, ...rest } = JSON.parse(el.dataset.settings || '{}');
     const stacked = matchMedia('(max-width: 960px)');
 
     // Room above and below each row: the flow wave plus the selection tags
@@ -88,7 +74,6 @@ const images = (await getCollection('products'))
       ...layout(),
       laneOffset: 0.5,
       placeholder: '#e8e5db',
-      selectionText: '#151515',
     });
 
     let last = '';

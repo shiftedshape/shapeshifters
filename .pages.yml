@@ -118,9 +118,13 @@ content:
         type: image
         description: Used on cards. Leave empty to show a brand placeholder.
       - name: heroLabel
-        label: Hero reel label
+        label: Hero badge label
         type: string
-        description: Tag on the selection frame when this cover is hovered in the home hero, e.g. Textures. Empty = the Hero reel labels list (Site settings), else the category.
+        description: Badge on the selection frame when this cover is hovered in the home hero, e.g. Textures. Empty = the Hero selection labels list (Site settings), else the type.
+      - name: heroFile
+        label: Hero file name
+        type: string
+        description: File name next to the badge, e.g. grain-orbs.jpg. Empty = the product's slug with .af (.jpg for textures, .js for web, .afbrushes for brushes).
       - name: coverVideo
         label: Cover video
         type: file
@@ -414,6 +418,131 @@ content:
           - name: linkText
             label: Button text
             type: string
+      - name: hero
+        label: Hero (home page)
+        type: object
+        description: The home hero's look. Canvas = covers drifting over an infinite design-studio canvas. Reel = the Shift Reel strip (settings in Hero reel).
+        fields:
+          - name: style
+            label: Hero style
+            type: select
+            options:
+              values: [canvas, reel]
+          - name: grid
+            label: Background grid
+            type: select
+            description: studio = lines with + marks at every crossing and a stronger line every 4th. Follows the light/dark theme.
+            options:
+              values: [studio, lines, dots, cross, none]
+          - name: gridSize
+            label: Grid size (px)
+            type: number
+            description: Default 48.
+          - name: gridOpacity
+            label: Grid strength
+            type: number
+            description: 0.02 (faint) to 0.25. Default 0.09.
+            options: { min: 0, max: 1 }
+      - name: heroSelection
+        label: Hero selection frame
+        type: object
+        description: The design-tool selection on the hovered cover (canvas and reel), like shiftedshape.com.
+        fields:
+          - name: enabled
+            label: Show the selection frame
+            type: boolean
+          - name: labels
+            label: Badge labels
+            type: string
+            list: true
+            description: Badge text, e.g. Textures, Overlays, Effects, Brushes, Mockups. Repeats in order over the covers; a product's own Hero badge label wins. Empty = each product's type.
+          - name: colors
+            label: Colours
+            type: string
+            list: true
+            description: Hex colours, one per label in order (repeating). Default #9B6BFF (purple), #C6F432 (lime). Badge text turns white or black to match.
+          - name: labelSize
+            label: Badge text size (px)
+            type: number
+            description: 9 to 24. Default 13; the file name is a touch larger.
+          - name: uppercase
+            label: Badge in capitals
+            type: boolean
+          - name: showFile
+            label: File name next to the badge
+            type: boolean
+          - name: handles
+            label: Anchor points
+            type: select
+            description: round = white round anchors where the corners curve. box = 8 square handles on corners and sides.
+            options:
+              values: [round, box]
+          - name: tangents
+            label: Bezier handles
+            type: boolean
+            description: Short tangent lines with solid dots on the anchors. Off = clean anchors only.
+          - name: pivot
+            label: Centre point
+            type: boolean
+          - name: showSize
+            label: Size tag under the frame
+            type: boolean
+          - name: linkOnClick
+            label: Click opens the product
+            type: boolean
+      - name: heroCanvas
+        label: Hero canvas
+        type: object
+        description: Motion and layout of the canvas hero. Empty fields use the defaults.
+        fields:
+          - name: speed
+            label: Drift speed (px/s)
+            type: number
+            description: Default 14.
+          - name: wander
+            label: Wander
+            type: number
+            description: How much the drift direction turns over time. 0 = straight line. Default 1.
+            options: { min: 0, max: 3 }
+          - name: hoverSpeed
+            label: Speed on hover
+            type: number
+            description: Drift multiplier while a cover is hovered. Default 0.15.
+            options: { min: 0, max: 1 }
+          - name: parallax
+            label: Depth
+            type: number
+            description: Covers move at slightly different speeds, like layers. 0 = flat. Default 0.22.
+            options: { min: 0, max: 0.6 }
+          - name: float
+            label: Float
+            type: number
+            description: Each cover bobs and rocks on its own. 0 = off. Default 1.
+            options: { min: 0, max: 3 }
+          - name: cardMin
+            label: Smallest cover width (px)
+            type: number
+            description: Default 170.
+          - name: cardMax
+            label: Largest cover width (px)
+            type: number
+            description: Default 280.
+          - name: rotate
+            label: Tilt (degrees)
+            type: number
+            description: Maximum tilt of a cover. Default 7.
+          - name: density
+            label: Density
+            type: number
+            description: Covers per area. Default 1.
+            options: { min: 0.3, max: 3 }
+          - name: radius
+            label: Corner radius (px)
+            type: number
+            description: Default 10.
+          - name: draggable
+            label: Visitors can drag it
+            type: boolean
       - name: heroReel
         label: Hero reel (home page)
         type: object
@@ -514,7 +643,7 @@ content:
           - name: selection
             label: Selection frame on hover
             type: boolean
-            description: Hovering a card draws a design-tool selection frame on it (as in Selection Stage FX), with anchors and bezier handles that bend with the wave.
+            description: Older setting; the Hero selection frame group now decides the selection for the reel too.
           - name: labels
             label: Selection labels
             type: string
