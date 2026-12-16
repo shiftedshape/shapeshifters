@@ -8,7 +8,7 @@
     "color": "lime"
   },
   "announcement": {
-    "show": true,
+    "show": false,
     "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",
     "link": "/products/free-starter-pack/"
   },
@@ -26,23 +26,23 @@
   },
   "heroReel": {
     "direction": "horizontal",
-    "speed": 18,
-    "hoverSpeed": 0.35,
+    "speed": 8,
+    "hoverSpeed": 1,
     "idleEffect": 0.1,
     "lens": 0,
     "blur": 1,
     "dim": 0.25,
     "ripple": 0,
-    "bend": 1,
-    "twist": 0.8,
-    "motionBlur": 1,
     "flow": 0.6,
     "flowSpeed": 1,
-    "lanes": 1,
+    "bend": 1,
+    "twist": 0.8,
+    "motionBlur": 0.5,
+    "lanes": 2,
     "alternate": true,
     "cardWidth": 320,
-    "gap": 18,
-    "radius": 14,
+    "gap": 20,
+    "radius": 12,
     "draggable": true,
     "selection": true,
     "labels": [
@@ -56,7 +56,7 @@
     "showSize": true,
     "handles": "bezier",
     "selectionColor": "#C6F432",
-    "linkOnClick": true
+    "linkOnClick": false
   },
   "checkoutOverlay": true,
   "forms": {
