@@ -28,7 +28,8 @@
     "style": "canvas",
     "grid": "studio",
     "gridSize": 48,
-    "gridOpacity": 0.09
+    "gridOpacity": 0.09,
+    "gridMoves": false
   },
   "heroSelection": {
     "enabled": true,
@@ -64,6 +65,10 @@
     "density": 1,
     "radius": 10,
     "draggable": true
+  },
+  "studio": {
+    "toolCursors": true,
+    "smartGuides": true
   },
   "heroReel": {
     "direction": "horizontal",

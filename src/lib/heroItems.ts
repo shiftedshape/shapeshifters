@@ -31,7 +31,7 @@ export function settingsFrom<T extends Record<string, unknown>>(defaults: T, sav
 
 const s = site as Record<string, any>;
 export const heroSettings = settingsFrom(
-  { style: 'canvas', grid: 'studio', gridSize: 48, gridOpacity: 0.09 },
+  { style: 'canvas', grid: 'studio', gridSize: 48, gridOpacity: 0.09, gridMoves: false },
   s.hero,
 );
 // The selection settings used to live in heroReel; those still count where the new group is empty
