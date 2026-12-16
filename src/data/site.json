@@ -30,7 +30,7 @@
     "hoverSpeed": 1,
     "idleEffect": 0.1,
     "lens": 0,
-    "blur": 1,
+    "blur": 0,
     "dim": 0.25,
     "ripple": 0,
     "flow": 0.2,
