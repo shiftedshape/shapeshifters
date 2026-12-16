@@ -3,7 +3,8 @@
  * Shapeshifters · shapeshifters.supply
  *
  * Thumbnails scattered over an endless canvas that drifts slowly in a wandering direction,
- * over a design-tool grid (lines, dots, crosses or the full "studio" grid) that moves with it.
+ * over a design-tool grid (lines, dots, crosses or the full "studio" grid) that stands still
+ * (or pans along with `gridMoves`).
  * Thumbs sit at slightly different depths (parallax) and float on their own. Drag to pan and
  * throw the canvas. Hovering a thumb selects it like a design tool (Selection Stage style):
  * outline, anchors (round or square), an optional pivot and bezier tangent handles, and a
@@ -38,6 +39,7 @@ const DEFAULTS = {
   gridSize: 48,
   gridOpacity: 0.09,       // of the text colour
   gridMajor: 4,            // studio: every Nth line is stronger (0 = off)
+  gridMoves: false,        // true = the grid pans with the canvas; false = it stays put and the thumbs drift over it
   // selection
   selection: true,
   colors: ['#9B6BFF', '#C6F432'], // per label, in order: frame, handles' stroke, badge
@@ -352,7 +354,7 @@ export default class CanvasDrift {
     } else if (!this.drag) { this.cam[0] += this.throw[0] * dt; this.cam[1] += this.throw[1] * dt; }
     const f = Math.exp(-o.throwFriction * dt); this.throw[0] *= f; this.throw[1] *= f;
 
-    if (this.gTile) this.gridEl.style.backgroundPosition = `${(-mod(this.cam[0], this.gTile)).toFixed(1)}px ${(-mod(this.cam[1], this.gTile)).toFixed(1)}px`;
+    if (this.gTile) this.gridEl.style.backgroundPosition = o.gridMoves ? `${(-mod(this.cam[0], this.gTile)).toFixed(1)}px ${(-mod(this.cam[1], this.gTile)).toFixed(1)}px` : '0px 0px';
 
     // which thumb is under the pointer
     const want = this.drag ? this.drag.hit : this.ptr ? this._pick(this.ptr[0], this.ptr[1]) : (this._hold && now < this._hold ? this.sel : -1);

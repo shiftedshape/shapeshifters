@@ -1,0 +1,93 @@
+---
+// Studio details: small design-tool touches across the whole site.
+// - Tool cursors (html.tool-cursors, styles in global.css): a move arrow, a pen nib on links and
+//   buttons, the hand on anything draggable, the I-beam in text fields.
+// - Smart guides: hovering a card in a product grid ([data-guides]) selects it and shows the gaps to
+//   its neighbours and the edges it lines up with, like snapping in Affinity.
+// Settings: Pages CMS → Site settings → Studio details (src/data/site.json, "studio").
+// Mouse and trackpad only; touch screens get none of it.
+import site from '../data/site.json';
+const studio = (site as { studio?: { smartGuides?: boolean } }).studio ?? {};
+---
+
+{
+  studio.smartGuides !== false && (
+    <script is:inline>
+      (() => {
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        const layer = document.createElement('div');
+        layer.className = 'sg';
+        layer.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(layer);
+        let cur = null, until = 0, raf = 0;
+        const R = (n) => Math.round(n);
+        const css = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v === 'number' ? R(v) + 'px' : v}`).join(';');
+        const overlapY = (a, b) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4;
+        const overlapX = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 4;
+        const nearest = (list, d) => list.reduce((m, q) => (d(q) >= 0 && (!m || d(q) < d(m)) ? q : m), null);
+
+        const gapH = (x1, x2, y) => x2 - x1 < 2 ? '' : `<i class="sg-l sg-h" style="${css({ left: x1, top: y, width: x2 - x1 })}"></i><b class="sg-n" style="${css({ left: (x1 + x2) / 2, top: y })}">${R(x2 - x1)}</b>`;
+        const gapV = (y1, y2, x) => y2 - y1 < 2 ? '' : `<i class="sg-l sg-v" style="${css({ left: x, top: y1, height: y2 - y1 })}"></i><b class="sg-n" style="${css({ left: x, top: (y1 + y2) / 2 })}">${R(y2 - y1)}</b>`;
+        const dashH = (x1, x2, y) => `<i class="sg-d sg-dh" style="${css({ left: x1, top: y, width: x2 - x1 })}"></i>`;
+        const dashV = (y1, y2, x) => `<i class="sg-d sg-dv" style="${css({ left: x, top: y1, height: y2 - y1 })}"></i>`;
+
+        function draw() {
+          raf = 0;
+          if (!cur || !cur.isConnected) return hide();
+          const r = cur.getBoundingClientRect();
+          const others = [...cur.parentElement.children]
+            .filter((s) => s !== cur)
+            .map((s) => s.getBoundingClientRect())
+            .filter((q) => q.width > 0 && q.height > 0);
+          const rad = getComputedStyle(cur).borderRadius;
+          let h = `<i class="sg-box" style="${css({ left: r.left, top: r.top, width: r.width, height: r.height, 'border-radius': rad })}"></i>`;
+          for (const [x, y] of [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]]) h += `<i class="sg-k" style="${css({ left: x, top: y })}"></i>`;
+          h += `<b class="sg-n sg-size" style="${css({ left: r.left, top: r.top - 10 })}">${R(r.width)} × ${R(r.height)}</b>`;
+
+          // edges that line up with neighbours: dashed guides through the whole run
+          const near = (a, b) => Math.abs(a - b) < 1.5;
+          const runH = (y, pick) => {
+            const hits = others.filter((q) => near(pick(q), y));
+            if (!hits.length) return '';
+            const xs = hits.flatMap((q) => [q.left, q.right]).concat(r.left, r.right);
+            return dashH(Math.min(...xs), Math.max(...xs), y);
+          };
+          const runV = (x, pick) => {
+            const hits = others.filter((q) => near(pick(q), x));
+            if (!hits.length) return '';
+            const ys = hits.flatMap((q) => [q.top, q.bottom]).concat(r.top, r.bottom);
+            return dashV(Math.min(...ys), Math.max(...ys), x);
+          };
+          h += runH(r.top, (q) => q.top) + runH(r.bottom, (q) => q.bottom) + runV(r.left, (q) => q.left) + runV(r.right, (q) => q.right);
+
+          // gaps to the nearest neighbour on each side
+          const right = nearest(others.filter((q) => overlapY(q, r)), (q) => q.left - r.right);
+          const left = nearest(others.filter((q) => overlapY(q, r)), (q) => r.left - q.right);
+          const below = nearest(others.filter((q) => overlapX(q, r)), (q) => q.top - r.bottom);
+          const above = nearest(others.filter((q) => overlapX(q, r)), (q) => r.top - q.bottom);
+          const midY = (q) => (Math.max(q.top, r.top) + Math.min(q.bottom, r.bottom)) / 2;
+          const midX = (q) => (Math.max(q.left, r.left) + Math.min(q.right, r.right)) / 2;
+          if (right) h += gapH(r.right, right.left, midY(right));
+          if (left) h += gapH(left.right, r.left, midY(left));
+          if (below) h += gapV(r.bottom, below.top, midX(below));
+          if (above) h += gapV(above.bottom, r.top, midX(above));
+          layer.innerHTML = h;
+          if (performance.now() < until) raf = requestAnimationFrame(draw); // follow the card's hover lift
+        }
+        const tick = (ms = 0) => { until = Math.max(until, performance.now() + ms); if (!raf) raf = requestAnimationFrame(draw); };
+        function hide() { cur = null; layer.classList.remove('on'); }
+
+        document.addEventListener('pointerover', (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          const el = e.target instanceof Element ? e.target.closest('[data-guides] > *') : null;
+          if (el === cur) return;
+          if (!el) return hide();
+          cur = el; layer.classList.add('on'); tick(450);
+        });
+        document.addEventListener('pointerleave', hide);
+        addEventListener('scroll', () => cur && tick(), { passive: true, capture: true });
+        addEventListener('resize', () => cur && tick());
+      })();
+    </script>
+  )
+}

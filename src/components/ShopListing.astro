@@ -95,7 +95,7 @@ const showTools = present.length > 1;
 
 <section class="wrap results" hidden={products.length === 0}>
   <p class="count" aria-live="polite" data-count>{products.length} products</p>
-  <div class="grid" data-grid>
+  <div class="grid" data-grid data-guides>
     {products.map((p) => <ProductCard product={p} />)}
   </div>
   <p class="empty" data-empty hidden>Nothing matches that yet. Try another word, or <a href="#join">tell us what to make next</a>.</p>

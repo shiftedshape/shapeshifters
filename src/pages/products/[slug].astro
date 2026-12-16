@@ -325,7 +325,7 @@ const related = (
           <h2>{coll ? `More from ${coll.name}` : `More ${cat.nav.replace(/^(?!WebGL)\w/, (c) => c.toLowerCase())}`}</h2>
           <a href={coll ? `/collections/${d.collection}/` : typeHref}>See all →</a>
         </div>
-        <div class="grid">
+        <div class="grid" data-guides>
           {related.map((p) => <ProductCard product={p} />)}
         </div>
       </section>

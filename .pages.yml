@@ -443,6 +443,10 @@ content:
             type: number
             description: 0.02 (faint) to 0.25. Default 0.09.
             options: { min: 0, max: 1 }
+          - name: gridMoves
+            label: Grid moves with the canvas
+            type: boolean
+            description: Off = the grid stays put and the covers drift over it.
       - name: heroSelection
         label: Hero selection frame
         type: object
@@ -543,6 +547,19 @@ content:
           - name: draggable
             label: Visitors can drag it
             type: boolean
+      - name: studio
+        label: Studio details
+        type: object
+        description: Small design-tool touches across the whole site. Mouse and trackpad only.
+        fields:
+          - name: toolCursors
+            label: Tool cursors
+            type: boolean
+            description: A move arrow everywhere, a pen nib on links and buttons, the hand on draggable things.
+          - name: smartGuides
+            label: Smart guides on product cards
+            type: boolean
+            description: Hovering a card in a product grid selects it and shows the gaps to its neighbours and the edges it lines up with.
       - name: heroReel
         label: Hero reel (home page)
         type: object

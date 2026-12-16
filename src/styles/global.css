@@ -347,3 +347,115 @@ h3 {
 .prose img {
   border-radius: var(--radius-sm);
 }
+
+/* Studio details (Site settings → Studio details): design-tool cursors and smart guides.
+   Cursors: a move arrow, a pen nib on links and buttons, the native hand on draggable things
+   (set where they are, e.g. the hero canvas), the I-beam in text fields. Mouse and trackpad only. */
+@media (hover: hover) and (pointer: fine) {
+  html.tool-cursors,
+  html.tool-cursors body {
+    cursor: url('/cursors/move.svg') 4 3, default;
+  }
+  html.tool-cursors :is(a[href], button:not(:disabled), [role='button'], summary, label[for], select, input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='range'])) {
+    cursor: url('/cursors/pen.svg') 4 4, pointer;
+  }
+  html.tool-cursors :is(input:not([type]), input:is([type='text'], [type='search'], [type='email'], [type='url'], [type='number'], [type='password']), textarea, [contenteditable='true']) {
+    cursor: text;
+  }
+}
+/* Smart guides: the selection, gaps and alignment lines drawn over a hovered grid card */
+.sg {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  --sg: #9b6bff;
+}
+.sg.on {
+  opacity: 1;
+  transition-duration: 0.1s;
+}
+.sg i,
+.sg b {
+  position: absolute;
+  display: block;
+}
+.sg-box {
+  border: 1.5px solid var(--sg);
+  margin: -0.75px 0 0 -0.75px;
+  box-sizing: content-box;
+}
+.sg-k {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: #fff;
+  border: 1.5px solid var(--sg);
+  border-radius: 1.5px;
+  box-sizing: border-box;
+}
+.sg-l {
+  background: var(--sg);
+}
+.sg-h {
+  height: 1px;
+}
+.sg-v {
+  width: 1px;
+}
+.sg-h::before,
+.sg-h::after,
+.sg-v::before,
+.sg-v::after {
+  content: '';
+  position: absolute;
+  background: var(--sg);
+}
+.sg-h::before,
+.sg-h::after {
+  top: -4px;
+  width: 1px;
+  height: 9px;
+}
+.sg-h::before {
+  left: 0;
+}
+.sg-h::after {
+  right: 0;
+}
+.sg-v::before,
+.sg-v::after {
+  left: -4px;
+  width: 9px;
+  height: 1px;
+}
+.sg-v::before {
+  top: 0;
+}
+.sg-v::after {
+  bottom: 0;
+}
+.sg-d {
+  border: 0 dashed var(--sg);
+  opacity: 0.75;
+}
+.sg-dh {
+  border-top-width: 1px;
+}
+.sg-dv {
+  border-left-width: 1px;
+}
+.sg-n {
+  transform: translate(-50%, -50%);
+  background: var(--sg);
+  color: #fff;
+  font: 600 10px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  padding: 3px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.sg-size {
+  transform: translate(-1px, -100%);
+}
