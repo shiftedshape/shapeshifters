@@ -5,6 +5,8 @@ import ProductCard from '../components/ProductCard.astro';
 import JoinBlock from '../components/JoinBlock.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import HeroReel from '../components/HeroReel.astro';
+import HeroDrift from '../components/HeroDrift.astro';
+import { heroSettings } from '../lib/heroItems';
 import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
@@ -55,12 +57,19 @@ const perks = [
 const popular = ['halftone', 'riso', 'carousel', 'brand board'];
 // Hero reel: one full-width strip under the copy (horizontal, default) or lanes beside it (vertical)
 const reelHorizontal = (site as { heroReel?: { direction?: string } }).heroReel?.direction !== 'vertical';
+// Hero style: "canvas" = infinite design-studio canvas (Canvas Drift), "reel" = Shift Reel
+const heroCanvas = heroSettings.style !== 'reel';
+const heroGrid = heroSettings.grid;
 const headline = site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
 ---
 
 <Base>
-  <section class:list={['hero', reelHorizontal ? 'hero-h' : 'wrap']}>
-    <div class:list={['hero-copy', reelHorizontal && 'wrap']}>
+  <section
+    class:list={['hero', heroCanvas ? 'hero-d' : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && heroGrid !== 'none' && `grid-${heroGrid}`]}
+    style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%`}
+  >
+    {heroCanvas && <div class="hero-stage"><HeroDrift /></div>}
+    <div class:list={['hero-copy', (reelHorizontal || heroCanvas) && 'wrap']}>
       <p class="pill pill-lilac eyebrow">For Affinity designers and web builders</p>
       <h1>
         {headline.before && <span class="hl-line">{headline.before} </span>}
@@ -78,9 +87,11 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
         {popular.map((term) => <a href={`/shop/?q=${encodeURIComponent(term)}`}>{term}</a>)}
       </div>
     </div>
-    <div class="hero-canvas">
-      <HeroReel />
-    </div>
+    {!heroCanvas && (
+      <div class="hero-canvas">
+        <HeroReel />
+      </div>
+    )}
   </section>
 
   <Ticker />
@@ -355,6 +366,89 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     .hero-h .hero-canvas {
       margin-inline: 0;
     }
+  }
+  /* Canvas hero: the canvas fills the hero, the copy sits on it at the left. Thumbs fade under the
+     copy (mask on the thumbs only, the grid runs through). Phones: copy first, canvas below. */
+  .hero.hero-d {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-height: clamp(600px, calc(100svh - var(--hero-offset, 133px)), 920px);
+    padding: 64px 0 80px;
+    overflow: hidden;
+  }
+  .hero-d .hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 110px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 110px), transparent);
+    --cd-mask: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.1) calc(max(0px, (100% - var(--wrap)) / 2) + 640px),
+      #000 calc(max(0px, (100% - var(--wrap)) / 2) + 940px)
+    );
+  }
+  .hero-d .hero-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    pointer-events: none;
+  }
+  .hero-d .hero-copy > :global(*) {
+    pointer-events: auto;
+  }
+  .hero-d h1 {
+    max-width: 760px;
+    font-size: clamp(44px, 5.5vw, 86px);
+  }
+  .hero-d .hl-line,
+  .hero-d .lede {
+    text-shadow: 0 0 28px var(--ground), 0 0 3px var(--ground);
+  }
+  .hero-d .search {
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.35);
+  }
+  .hero-d .popular a {
+    background: var(--ground);
+  }
+  @media (max-width: 960px) {
+    .hero.hero-d {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      padding: 40px 0 0;
+    }
+    .hero-d .hero-stage {
+      position: relative;
+      inset: auto;
+      order: 2;
+      height: clamp(360px, 100vw, 460px);
+      margin-top: 32px;
+      --cd-mask: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+    }
+  }
+  /* Reel hero: the same studio grid behind it, standing still */
+  .hero[class*='grid-'] {
+    --gl: color-mix(in srgb, currentColor var(--hero-grid-op), transparent);
+    --gd: color-mix(in srgb, currentColor calc(var(--hero-grid-op) * 2.4), transparent);
+    background-size: var(--hero-grid) var(--hero-grid);
+    background-position: center top;
+  }
+  .hero.grid-lines,
+  .hero.grid-studio {
+    background-image: linear-gradient(to bottom, var(--gl) 1px, transparent 1px), linear-gradient(to right, var(--gl) 1px, transparent 1px);
+  }
+  .hero.grid-studio {
+    background-image: radial-gradient(circle at 0.5px 0.5px, var(--gd) 1.4px, transparent 2px), linear-gradient(to bottom, var(--gl) 1px, transparent 1px), linear-gradient(to right, var(--gl) 1px, transparent 1px);
+  }
+  .hero.grid-dots,
+  .hero.grid-cross {
+    background-image: radial-gradient(circle at 1px 1px, var(--gd) 1.2px, transparent 1.8px);
   }
   .eyebrow {
     margin: 0 0 20px;

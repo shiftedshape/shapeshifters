@@ -24,6 +24,47 @@
     "link": "/products/acid-smudge-fx/",
     "linkText": "See Acid Smudge FX"
   },
+  "hero": {
+    "style": "canvas",
+    "grid": "studio",
+    "gridSize": 48,
+    "gridOpacity": 0.09
+  },
+  "heroSelection": {
+    "enabled": true,
+    "labels": [
+      "Textures",
+      "Overlays",
+      "Effects",
+      "Brushes",
+      "Mockups"
+    ],
+    "colors": [
+      "#9B6BFF",
+      "#C6F432"
+    ],
+    "labelSize": 13,
+    "uppercase": true,
+    "showFile": true,
+    "handles": "round",
+    "tangents": false,
+    "pivot": true,
+    "showSize": false,
+    "linkOnClick": false
+  },
+  "heroCanvas": {
+    "speed": 14,
+    "wander": 1,
+    "hoverSpeed": 0.15,
+    "parallax": 0.22,
+    "float": 1,
+    "cardMin": 170,
+    "cardMax": 280,
+    "rotate": 7,
+    "density": 1,
+    "radius": 10,
+    "draggable": true
+  },
   "heroReel": {
     "direction": "horizontal",
     "speed": 8,
