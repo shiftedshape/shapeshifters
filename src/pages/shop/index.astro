@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import ShopListing from '../../components/ShopListing.astro';
 import JoinBlock from '../../components/JoinBlock.astro';
-import { sections, getProducts, type SectionKey } from '../../lib/catalog';
+import { sections, liveSections, getProducts, type SectionKey } from '../../lib/catalog';
 
 const products = await getProducts();
 const tabs = [
   { key: 'all', label: 'Everything', href: '/shop/' },
-  ...(Object.keys(sections) as SectionKey[]).map((k) => ({ key: k, label: sections[k].label, href: `/${k}/` })),
+  ...liveSections.map((k) => ({ key: k, label: sections[k].label, href: `/${k}/` })),
 ];
 ---
 

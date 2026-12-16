@@ -16,6 +16,7 @@ import {
   getProducts,
   lessonKinds,
   sections,
+  liveSections,
   typesIn,
   type CategoryKey,
   type CollectionKey,
@@ -55,7 +56,7 @@ const icons: Record<string, string[]> = {
 type Item = { label: string; href: string; count?: number; soon?: boolean; link: boolean };
 type Group = { key: string; label: string; href: string; icon: string; count: number; items: Item[]; all: string };
 
-const shopGroups: Group[] = (Object.keys(sections) as SectionKey[]).map((s) => {
+const shopGroups: Group[] = liveSections.map((s) => {
   const types = typesIn(s);
   return {
     key: s,

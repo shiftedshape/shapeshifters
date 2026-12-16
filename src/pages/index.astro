@@ -10,10 +10,10 @@ import { heroSettings } from '../lib/heroItems';
 import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
-import { sections, collectionsInfo, getProducts, priceLabel, sectionOf, type SectionKey } from '../lib/catalog';
+import { sections, isSectionLive, collectionsInfo, getProducts, priceLabel, sectionOf, type SectionKey } from '../lib/catalog';
 
 // One row per section (Graphics first: that's where the real packs are); a section shows once it has featured items
-const rowOrder: SectionKey[] = ['graphics', 'templates', 'mockups', 'web'];
+const rowOrder = (['graphics', 'templates', 'mockups', 'web'] as SectionKey[]).filter(isSectionLive);
 const rows = (
   await Promise.all(
     rowOrder.map(async (key) => ({
@@ -25,7 +25,7 @@ const rows = (
   )
 ).filter((row) => row.items.length > 0);
 
-// Two ways in: designers and web builders
+// Two ways in: making the work, and showing it
 const doors = [
   {
     href: '/graphics/',
@@ -35,11 +35,11 @@ const doors = [
     text: 'One-click scripts, hi-res textures, brushes and layouts.',
   },
   {
-    href: '/web/',
+    href: '/mockups/',
     bg: 'lilac',
-    kicker: 'I build for the web',
-    title: 'WebGL effects & components',
-    text: 'Drop-in effects for Framer, Webflow and plain code.',
+    kicker: 'I present my work',
+    title: 'Mockups & templates',
+    text: 'Native Affinity mockups and layouts. Drop in your design and ship.',
   },
 ];
 
@@ -70,7 +70,7 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
   >
     {heroCanvas && <div class="hero-stage"><HeroDrift /></div>}
     <div class:list={['hero-copy', (reelHorizontal || heroCanvas) && 'wrap']}>
-      <p class="pill pill-lilac eyebrow">For Affinity designers and web builders</p>
+      <p class="pill pill-lilac eyebrow">For Affinity designers</p>
       <h1>
         {headline.before && <span class="hl-line">{headline.before} </span>}
         <span class:list={['slab', `slab-${headline.color || 'lime'}`]}><span>{headline.highlight}</span></span>

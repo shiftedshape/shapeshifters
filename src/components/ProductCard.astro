@@ -38,11 +38,9 @@ const search = [d.title, d.summary, d.excerpt, categories[d.category].nav, categ
     display: flex;
     flex-direction: column;
     gap: 14px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
   }
+  /* No hover lift: the smart guides (Studio details) mark the hovered card */
   .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--text);
     color: var(--text);
   }
   .soon :global(.thumb) {
