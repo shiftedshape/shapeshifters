@@ -21,3 +21,20 @@
 # Mockups moved out of Graphics into its own section
 /graphics/mockups    /mockups/   301
 /graphics/mockups/   /mockups/   301
+
+# The Web section is switched off for now (Site settings → Hidden sections). Temporary (302), so
+# the addresses come back as they were when it is switched on again. Remove these lines then.
+/web            /shop/   302
+/web/*          /shop/   302
+/products/retro-screen    /shop/   302
+/products/retro-screen/   /shop/   302
+/products/shader-media    /shop/   302
+/products/shader-media/   /shop/   302
+/products/selection-stage    /shop/   302
+/products/selection-stage/   /shop/   302
+/products/glass-trail    /shop/   302
+/products/glass-trail/   /shop/   302
+/products/shift-reel    /shop/   302
+/products/shift-reel/   /shop/   302
+/products/fluid-logo    /shop/   302
+/products/fluid-logo/   /shop/   302

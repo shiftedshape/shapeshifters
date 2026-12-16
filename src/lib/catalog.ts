@@ -3,11 +3,12 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Product = CollectionEntry<'products'>;
 
 export * from './structure';
-import { categories, sections, typesIn, type CategoryKey, type SectionKey } from './structure';
+import { categories, sections, typesIn, isCategoryLive, type CategoryKey, type SectionKey } from './structure';
 
 export async function getProducts(filter?: (p: Product) => boolean) {
   const all = await getCollection('products');
   return all
+    .filter((p) => isCategoryLive(p.data.category))
     .filter((p) => (filter ? filter(p) : true))
     .sort(
       (a, b) =>

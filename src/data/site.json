@@ -49,7 +49,7 @@
     "showFile": true,
     "handles": "round",
     "tangents": false,
-    "pivot": true,
+    "pivot": false,
     "showSize": false,
     "linkOnClick": false
   },
@@ -70,6 +70,9 @@
     "toolCursors": true,
     "smartGuides": true
   },
+  "hiddenSections": [
+    "web"
+  ],
   "heroReel": {
     "direction": "horizontal",
     "speed": 8,

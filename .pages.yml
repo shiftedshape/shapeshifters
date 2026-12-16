@@ -547,6 +547,13 @@ content:
           - name: draggable
             label: Visitors can drag it
             type: boolean
+      - name: hiddenSections
+        label: Hidden sections
+        type: select
+        description: Sections switched off for now. They drop out of the menu, the shop, the home page and the hero; their products stay here in the CMS. Old links go to the shop (see public/_redirects).
+        options:
+          multiple: true
+          values: [graphics, templates, mockups, web]
       - name: studio
         label: Studio details
         type: object

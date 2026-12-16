@@ -1,5 +1,6 @@
 // Site structure: sections, types, tools, collections and lesson kinds.
 // Kept free of Astro imports so content.config.ts can use it too.
+import site from '../data/site.json';
 
 /**
  * Site structure. Every product has one type (its `category` field); the type decides the section.
@@ -39,6 +40,15 @@ export const sections = {
 
 export type SectionKey = keyof typeof sections;
 
+/**
+ * Sections switched off in Site settings → Hidden sections (e.g. "web"): no menu entry, no pages,
+ * and their products stay out of the shop, the home page, search and the hero. The product files
+ * stay in the CMS, so switching a section back on brings everything back.
+ */
+const hiddenSections = new Set<string>(((site as { hiddenSections?: string[] }).hiddenSections ?? []).map((s) => String(s).trim()));
+export const isSectionLive = (s: string) => !hiddenSections.has(s);
+export const liveSections = (Object.keys(sections) as SectionKey[]).filter(isSectionLive);
+
 export const categories = {
   // Graphics
   effects: { section: 'graphics', nav: 'Effects & scripts', label: 'Effects & scripts', title: 'One click, printed look' },
@@ -65,6 +75,9 @@ export const categories = {
 
 export type CategoryKey = keyof typeof categories;
 export const categoryKeys = Object.keys(categories) as [CategoryKey, ...CategoryKey[]];
+
+/** Whether a type's section is switched on. */
+export const isCategoryLive = (c: CategoryKey) => isSectionLive(categories[c].section);
 
 /** Types in one section, in menu order. */
 export const typesIn = (section: SectionKey) =>
@@ -94,7 +107,7 @@ export const collectionsInfo = {
   },
   glass: {
     name: 'Glass',
-    text: 'Refraction, fluted glass and liquid glass: for your design files and your website.',
+    text: 'Refraction, fluted glass and liquid glass for your design files.',
   },
 } as const;
 

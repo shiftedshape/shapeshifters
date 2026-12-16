@@ -2,7 +2,7 @@
 // file name and link used by the selection frame. Settings: Pages CMS → Site settings → Hero.
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
-import { categories, type CategoryKey } from './structure';
+import { categories, isCategoryLive, type CategoryKey } from './structure';
 
 export type HeroSelection = {
   enabled: boolean; labels: string[]; colors: string[]; labelSize: number; uppercase: boolean;
@@ -11,7 +11,7 @@ export type HeroSelection = {
 
 const SEL_DEFAULTS: HeroSelection = {
   enabled: true, labels: [], colors: ['#9B6BFF', '#C6F432'], labelSize: 13, uppercase: true,
-  showFile: true, showSize: false, handles: 'round', tangents: false, pivot: true, linkOnClick: false,
+  showFile: true, showSize: false, handles: 'round', tangents: false, pivot: false, linkOnClick: false,
 };
 
 /** Fill a settings object from site.json: missing, empty or wrongly typed values keep the default. */
@@ -51,7 +51,7 @@ const EXT: Partial<Record<CategoryKey, string>> = {
 export async function heroItems() {
   const sel = heroSelection;
   return (await getCollection('products'))
-    .filter((p) => p.data.cover)
+    .filter((p) => p.data.cover && isCategoryLive(p.data.category))
     .sort((a, b) => a.data.order - b.data.order)
     .map((p, i) => {
       const label = p.data.heroLabel || (sel.labels.length ? sel.labels[i % sel.labels.length] : categories[p.data.category].nav.split(/ & | /)[0]);
