@@ -40,9 +40,9 @@
     "motionBlur": 0.2,
     "lanes": 1,
     "alternate": true,
-    "cardWidth": 320,
-    "gap": 20,
-    "radius": 12,
+    "cardWidth": 280,
+    "gap": 32,
+    "radius": 2,
     "draggable": true,
     "selection": true,
     "labels": [
