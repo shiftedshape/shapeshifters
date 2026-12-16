@@ -30,7 +30,7 @@ const swaps = [
   </section>
 
   <section aria-label="Our home base" class="wrap section-sm">
-    <div class="home">
+    <div class="home surface-light">
       <div class="dots" aria-hidden="true"></div>
       <span class="mono-lg" aria-hidden="true">Af</span>
       <div class="home-copy">
@@ -185,7 +185,7 @@ const swaps = [
     flex: 0 1 340px;
     margin: 0;
     font-size: 14px;
-    color: #3a3a3a;
+    color: var(--body);
     background: var(--paper);
     border: 1px solid var(--line-strong);
     border-radius: 16px;
@@ -261,8 +261,8 @@ const swaps = [
   }
   .chips button {
     background: var(--paper);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
+    color: var(--text);
+    border: 1.5px solid var(--text);
     border-radius: 999px;
     padding: 0 18px;
     min-height: 44px;
@@ -272,8 +272,8 @@ const swaps = [
     cursor: pointer;
   }
   .chips button[aria-pressed='true'] {
-    background: var(--ink);
-    color: #fff;
+    background: var(--solid);
+    color: var(--on-solid);
   }
   .tools {
     display: grid;
@@ -331,7 +331,7 @@ const swaps = [
   .tool p {
     margin: 0;
     font-size: 15px;
-    color: #3a3a3a;
+    color: var(--body);
     flex: 1;
   }
   .tool a {
@@ -365,7 +365,7 @@ const swaps = [
     min-width: 0;
     overflow-x: auto;
     background: var(--paper);
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: var(--radius);
   }
   table {

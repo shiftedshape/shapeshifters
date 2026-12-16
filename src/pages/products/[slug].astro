@@ -309,7 +309,7 @@ const related = (
   </section>
 
   <section aria-label="Share your work" class="wrap section">
-    <div class="share">
+    <div class="share surface-light">
       <div>
         <h2>Made something with it?</h2>
         <p>Tag it #shapeshifters{site.discordUrl ? ' or post it in the Discord' : ''}. We feature member work every month.</p>
@@ -383,7 +383,7 @@ const related = (
     color: var(--muted);
   }
   .crumbs [aria-current] {
-    color: var(--ink);
+    color: var(--text);
   }
   .top {
     display: flex;
@@ -400,12 +400,12 @@ const related = (
     gap: 14px;
   }
   .stage :global(.thumb) {
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
   }
   .demo {
     position: relative;
     width: 100%;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: #151515;
@@ -449,14 +449,14 @@ const related = (
     min-height: 44px;
   }
   .thumbs button[aria-pressed='true'] {
-    outline: 2.5px solid var(--ink);
+    outline: 2.5px solid var(--text);
     outline-offset: -1px;
   }
   .buy {
     flex: 1 1 380px;
     min-width: 0;
     background: var(--paper);
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: var(--radius-lg);
     padding: clamp(24px, 3vw, 32px);
     display: flex;
@@ -508,14 +508,14 @@ const related = (
     min-height: 44px;
   }
   .licenses label:has(input:checked) {
-    border: 2px solid var(--ink);
+    border: 2px solid var(--text);
     background: var(--lilac-tint);
   }
   .licenses input {
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: var(--ink);
+    accent-color: var(--text);
   }
   .lic-text {
     flex: 1;
@@ -546,15 +546,15 @@ const related = (
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    border: 1.5px dashed var(--ink);
+    border: 1.5px dashed var(--text);
     border-radius: var(--radius-sm);
     text-decoration: none;
     font-size: 14px;
     line-height: 1.35;
-    color: var(--ink);
+    color: var(--text);
   }
   .all-access:hover {
-    color: var(--ink);
+    color: var(--text);
     background: var(--lilac-tint);
   }
   .aa-tag {
@@ -585,7 +585,7 @@ const related = (
     flex-direction: column;
     gap: 10px;
     font-size: 14px;
-    color: #3a3a3a;
+    color: var(--body);
   }
   .trust li {
     display: flex;
@@ -683,7 +683,7 @@ const related = (
   }
   .share {
     background: var(--lilac);
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: var(--radius-lg);
     padding: 36px 40px;
     display: flex;

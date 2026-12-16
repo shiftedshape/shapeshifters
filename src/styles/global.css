@@ -14,6 +14,13 @@
   --line: #e1ded3;
   --line-strong: #d8d5ca;
   --chip: #f1efe8;
+  /* text and outlines on page surfaces; --ink stays the brand black (on lime, lilac and ink panels) */
+  --text: #151515;
+  --prose: #2c2c2c;
+  --link-hover: #4b3a8c;
+  /* small selected states: active tabs and chips */
+  --solid: #151515;
+  --on-solid: #ffffff;
 
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
@@ -23,6 +30,51 @@
   --radius-lg: 28px;
   --wrap: 1280px;
   --gutter: 24px;
+  color-scheme: light;
+}
+
+/* Dark theme: set by the switch in the sidebar (data-theme on <html>) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0f0f0f;
+  --paper: #1a1a1a;
+  --chip: #262626;
+  --line: #2c2c2c;
+  --line-strong: #3a3a3a;
+  --muted: #a3a3a3;
+  --body: #c9c9c9;
+  --text: #f2f1ec;
+  --prose: #dcdcd6;
+  --link-hover: var(--lilac);
+  --lilac-tint: #2a2440;
+  --solid: #f2f1ec;
+  --on-solid: #151515;
+  /* buttons cast lime halftone shadows on dark, as on the ink panels */
+  --btn-shade: var(--lime);
+}
+
+/*
+ * Light surfaces: lime, lilac and white blocks keep dark text and outlines in both themes.
+ * Add .surface-light to any element with a light brand fill.
+ */
+.bg-lime,
+.bg-lilac,
+.bg-white,
+.pill-lime,
+.pill-lilac,
+.surface-light {
+  --text: #151515;
+  --prose: #2c2c2c;
+  --muted: #555555;
+  --body: #4a4a4a;
+  --paper: #ffffff;
+  --line: #e1ded3;
+  --line-strong: #d8d5ca;
+  --link-hover: #4b3a8c;
+  --solid: #151515;
+  --on-solid: #ffffff;
+  --btn-shade: var(--ink);
+  color: var(--text);
 }
 
 *,
@@ -38,7 +90,7 @@ html {
 body {
   margin: 0;
   background: var(--ground);
-  color: var(--ink);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
@@ -50,10 +102,10 @@ img {
 }
 
 a {
-  color: var(--ink);
+  color: var(--text);
 }
 a:hover {
-  color: #4b3a8c;
+  color: var(--link-hover);
 }
 
 :focus-visible {
@@ -121,8 +173,8 @@ h3 {
  */
 .btn {
   --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  --btn-edge: var(--ink);
+  --btn-fg: var(--text);
+  --btn-edge: var(--text);
   --depth: 5px;
   position: relative;
   isolation: isolate;
@@ -161,8 +213,8 @@ h3 {
 /* textured shadow: an outlined slab filled with fine halftone dots */
 .btn::after {
   z-index: -2;
-  border: 1.5px solid var(--btn-shade, var(--ink));
-  background: radial-gradient(circle, var(--btn-shade, var(--ink)) 1px, transparent 1.4px) 0 0 / 3px 3px;
+  border: 1.5px solid var(--btn-shade, var(--text));
+  background: radial-gradient(circle, var(--btn-shade, var(--text)) 1px, transparent 1.4px) 0 0 / 3px 3px;
   transform: translate(var(--depth), var(--depth));
   transition: transform 0.14s cubic-bezier(0.3, 0.7, 0.4, 1.4);
 }
@@ -187,9 +239,16 @@ h3 {
 }
 .btn-lime {
   --btn-bg: var(--lime);
+  --btn-fg: var(--ink);
+  --btn-edge: var(--ink);
 }
 .btn-lilac {
   --btn-bg: var(--lilac);
+  --btn-fg: var(--ink);
+  --btn-edge: var(--ink);
+}
+:root[data-theme='dark'] .btn-ink {
+  --btn-edge: var(--lime);
 }
 .btn-block {
   width: calc(100% - var(--depth));
@@ -247,7 +306,7 @@ h3 {
   background: var(--ink);
 }
 .bg-white {
-  background: var(--paper);
+  background: #ffffff;
 }
 
 /* Card grid */
@@ -263,18 +322,18 @@ h3 {
   min-width: 0;
   min-height: 52px;
   padding: 0 20px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--text);
   border-radius: 999px;
   font: inherit;
   font-size: 16px;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--text);
 }
 
 .prose {
   font-size: 17px;
   line-height: 1.65;
-  color: #2c2c2c;
+  color: var(--prose);
   max-width: 68ch;
 }
 .prose h2 {

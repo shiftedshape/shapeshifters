@@ -32,12 +32,22 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="theme-color" content="#c6f432" />
+    <script is:inline>
+      // Theme and pinned sidebar are set before the first paint, so nothing flashes on load.
+      // Theme: the visitor's choice from the sidebar switch, else their system setting.
+      try {
+        const d = document.documentElement;
+        const t = localStorage.getItem('ss-theme');
+        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (localStorage.getItem('ss-rail') === 'pinned') d.dataset.rail = 'pinned';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <Sidebar />
     {
       site.announcement.show && site.announcement.text && (
-        <div class="announce">
+        <div class="announce surface-light">
           <a href={site.announcement.link || '#'}>{site.announcement.text}</a>
         </div>
       )

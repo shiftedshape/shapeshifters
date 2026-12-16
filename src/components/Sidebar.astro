@@ -1,9 +1,11 @@
 ---
 /*
  * Sidebar navigation.
- * Desktop: a dark icon rail on the left that opens over the page when you hover it (or tab into it).
+ * Desktop: a slim dark icon rail on the left that opens over the page when you hover it (or tab into it).
  * The pin button keeps it open and moves the page over; that choice is remembered in this browser.
  * Phones and tablets: a light top bar with a Menu button that slides the same sidebar in as a drawer.
+ * Icons are one colour: grey, lilac on hover, lime for the page you are on.
+ * The theme switch at the bottom sets data-theme on <html> for the whole site (see Base.astro and global.css).
  */
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
@@ -38,15 +40,20 @@ const icons: Record<string, string[]> = {
   mockups: ['M7 3.5h10v17H7z', 'M10.5 17.5h3', 'M3.5 8v8', 'M20.5 8v8'],
   web: ['M8.5 8 4.5 12l4 4', 'M15.5 8l4 4-4 4', 'M13.5 5.5l-3 13'],
   learn: ['M4.5 5.5h5a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H4.5z', 'M19.5 5.5h-5A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h5.5z'],
+  offset: ['M7 7h.01', 'M12 7h.01', 'M17 7h.01', 'M7 12h.01', 'M12 12h.01', 'M17 12h.01', 'M7 17h.01', 'M12 17h.01', 'M17 17h.01'],
+  detach: ['M14 4.5h5.5V10', 'M19.5 4.5 11 13', 'M17 14v5.5H4.5V7H10'],
+  glass: ['M12 3.5c3.5 4.2 5.5 7.3 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 2-5.8 5.5-10z', 'M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5'],
   search: ['M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z', 'M15 15l4.5 4.5'],
   pin: ['M4.5 5.5h15v13h-15z', 'M9.5 5.5v13'],
   chevron: ['M8 10l4 4 4-4'],
   bolt: ['M13 3.5 6 13.5h5.5L10.5 20.5l7.5-10h-5.5z'],
   close: ['M6 6l12 12', 'M18 6 6 18'],
+  moon: ['M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'],
+  sun: ['M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z', 'M12 3v2', 'M12 19v2', 'M3 12h2', 'M19 12h2', 'M5.6 5.6 7 7', 'M17 17l1.4 1.4', 'M5.6 18.4 7 17', 'M17 7l1.4-1.4'],
 };
 
 type Item = { label: string; href: string; count?: number; soon?: boolean; link: boolean };
-type Group = { key: string; label: string; href: string; icon: string; tint: string; count: number; items: Item[]; all: string };
+type Group = { key: string; label: string; href: string; icon: string; count: number; items: Item[]; all: string };
 
 const shopGroups: Group[] = (Object.keys(sections) as SectionKey[]).map((s) => {
   const types = typesIn(s);
@@ -55,7 +62,6 @@ const shopGroups: Group[] = (Object.keys(sections) as SectionKey[]).map((s) => {
     label: sections[s].label,
     href: `/${s}/`,
     icon: s,
-    tint: `var(--tint-${s})`,
     count: types.reduce((n, t) => n + live(t), 0),
     all: sections[s].all,
     items: types.map((t) => ({
@@ -73,7 +79,6 @@ const learnGroup: Group = {
   label: 'Learn',
   href: '/learn/',
   icon: 'learn',
-  tint: 'var(--tint-learn)',
   count: lessons.length,
   all: 'Everything in Learn',
   items: [
@@ -87,20 +92,13 @@ const learnGroup: Group = {
 
 const groups = [...shopGroups, learnGroup];
 const liveTotal = products.filter((p) => !p.data.comingSoon).length;
-const collectionDots: Record<CollectionKey, string> = { offset: 'var(--lime)', detach: 'var(--lilac)', glass: 'var(--tint-web)' };
 
 const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const allAccess = site.allAccess.live
   ? { title: 'All-access', text: 'Every pack, current and new.', cta: 'Get all-access', href: '/#pricing' }
-  : { title: 'All-access is coming', text: 'Every pack, current and new. Join the waitlist for launch pricing.', cta: 'Join the waitlist', href: '/#join' };
----
+  : { title: 'All-access is coming', text: 'Every pack, current and new.', cta: 'Join the waitlist', href: '/#join' };
 
-<script is:inline>
-  // Set the pinned state before the first paint, so a pinned sidebar doesn't jump on page load.
-  try {
-    if (localStorage.getItem('ss-rail') === 'pinned') document.documentElement.dataset.rail = 'pinned';
-  } catch (e) {}
-</script>
+---
 
 <a href="#main" class="skip">Skip to content</a>
 
@@ -119,7 +117,7 @@ const allAccess = site.allAccess.live
   <div class="panel">
     <div class="rail-head">
       <a href="/" class="brand" aria-label={`${site.name} home`}>
-        <Logo size={32} />
+        <Logo size={28} />
         <span class="label">{site.name}</span>
       </a>
       <button type="button" class="icon-btn pin" aria-pressed="false" data-rail-pin>
@@ -162,10 +160,10 @@ const allAccess = site.allAccess.live
           groups.map((g) => {
             const open = here(g.href);
             return (
-              <li class="group" data-group style={`--tint: ${g.tint}`}>
+              <li class="group">
                 <div class="row-wrap">
                   <a href={g.href} class="row" aria-current={open ? 'page' : undefined}>
-                    <span class="tile">
+                    <span class="ico">
                       <svg viewBox="0 0 24 24" aria-hidden="true">{icons[g.icon].map((d) => <path d={d} />)}</svg>
                     </span>
                     <span class="label">{g.label}</span>
@@ -213,7 +211,7 @@ const allAccess = site.allAccess.live
             <li>
               <a href={`/collections/${c}/`} class="row" aria-current={here(`/collections/${c}/`) ? 'page' : undefined}>
                 <span class="ico">
-                  <i class="dot" style={`background: ${collectionDots[c]}`} />
+                  <svg viewBox="0 0 24 24" aria-hidden="true">{icons[c].map((d) => <path d={d} />)}</svg>
                 </span>
                 <span class="label">{collectionsInfo[c].name}</span>
               </a>
@@ -224,19 +222,28 @@ const allAccess = site.allAccess.live
     </nav>
 
     <div class="rail-foot">
-      <div class="promo">
-        <span class="promo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24">{icons.bolt.map((d) => <path d={d} />)}</svg>
+      <button type="button" class="row theme" role="switch" aria-checked="false" data-theme-toggle>
+        <span class="ico">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">{icons.moon.map((d) => <path d={d} />)}</svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">{icons.sun.map((d) => <path d={d} />)}</svg>
         </span>
-        <div class="promo-body label">
+        <span class="label">Dark mode</span>
+        <span class="knob label" aria-hidden="true"><i></i></span>
+      </button>
+
+      <div class="promo-slot">
+        <div class="promo surface-light">
+          <span class="promo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">{icons.bolt.map((d) => <path d={d} />)}</svg>
+          </span>
           <strong>{allAccess.title}</strong>
           <p>{allAccess.text}</p>
           <a href={allAccess.href} class="btn btn-lime btn-block">{allAccess.cta}</a>
         </div>
+        <a href={allAccess.href} class="promo-mini" aria-label={allAccess.cta} tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{icons.bolt.map((d) => <path d={d} />)}</svg>
+        </a>
       </div>
-      <a href={allAccess.href} class="promo-mini" aria-label={allAccess.cta}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">{icons.bolt.map((d) => <path d={d} />)}</svg>
-      </a>
     </div>
   </div>
 </aside>
@@ -245,21 +252,35 @@ const allAccess = site.allAccess.live
   const root = document.documentElement;
   const rail = document.querySelector<HTMLElement>('[data-rail]')!;
   const pin = rail.querySelector<HTMLButtonElement>('[data-rail-pin]')!;
+  const themeBtn = rail.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const openBtn = document.querySelector<HTMLButtonElement>('[data-rail-open]')!;
   const backdrop = document.querySelector<HTMLElement>('.rail-backdrop')!;
   const search = rail.querySelector<HTMLInputElement>('#rail-q')!;
   const mobile = window.matchMedia('(max-width: 1023px)');
+  const save = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  };
 
   // Pin: keeps the sidebar open on desktop and remembers it in this browser
   const setPinned = (on: boolean) => {
     on ? (root.dataset.rail = 'pinned') : delete root.dataset.rail;
     pin.setAttribute('aria-pressed', String(on));
-    try {
-      localStorage.setItem('ss-rail', on ? 'pinned' : 'rail');
-    } catch {}
+    save('ss-rail', on ? 'pinned' : 'rail');
   };
   pin.setAttribute('aria-pressed', String(root.dataset.rail === 'pinned'));
   pin.addEventListener('click', () => setPinned(root.dataset.rail !== 'pinned'));
+
+  // Theme switch: light or dark for the whole site, remembered in this browser
+  const showTheme = () => themeBtn.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+  showTheme();
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    save('ss-theme', next);
+    showTheme();
+  });
 
   // Sections fold open and closed; the current section starts open
   rail.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
@@ -296,22 +317,18 @@ const allAccess = site.allAccess.live
 </script>
 
 <style>
-  /* ---- sizes and the colours only the sidebar uses ---- */
+  /* ---- sizes and the colours only the sidebar uses (the rail is dark in both themes) ---- */
   :global(:root) {
-    --rail: 72px;
-    --rail-open: 288px;
+    --rail: 60px;
+    --rail-open: 240px;
     --rail-bg: #141414;
     --rail-raised: #1f1f1f;
-    --rail-hover: #242424;
+    --rail-hover: #222222;
     --rail-line: #2a2a2a;
     --rail-text: #d9d9d9;
     --rail-muted: #8a8a8a;
-    /* soft tints for the section tiles; lime and lilac are the brand colours */
-    --tint-graphics: var(--lime);
-    --tint-templates: var(--lilac);
-    --tint-mockups: #ffb38a;
-    --tint-web: #8fd3ff;
-    --tint-learn: #ffe27a;
+    --rail-hover-icon: var(--lilac);
+    --rail-active-icon: var(--lime);
   }
 
   /* Desktop: the page sits to the right of the rail, or of the whole sidebar when it is pinned */
@@ -336,8 +353,8 @@ const allAccess = site.allAccess.live
     overflow: hidden;
     /* closing waits a moment, so brushing past the edge doesn't snap it shut */
     transition:
-      width 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s,
-      box-shadow 0.22s ease 0.15s;
+      width 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s,
+      box-shadow 0.2s ease 0.15s;
   }
   .panel {
     width: var(--rail-open);
@@ -350,11 +367,9 @@ const allAccess = site.allAccess.live
   @media (min-width: 1024px) {
     @media (hover: hover) {
       .rail:hover {
-        transition-delay: 0.08s;
-      }
-      .rail:hover {
         width: var(--rail-open);
         box-shadow: 24px 0 60px rgb(0 0 0 / 0.28);
+        transition-delay: 0.08s;
       }
     }
     .rail:focus-within {
@@ -402,28 +417,28 @@ const allAccess = site.allAccess.live
   .rail-head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    height: 72px;
-    padding: 0 12px 0 19px;
+    gap: 6px;
+    height: 64px;
+    padding: 0 10px 0 16px;
     flex: none;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
     margin-right: auto;
     color: #fff;
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 20px;
+    font-size: 18px;
     letter-spacing: -0.02em;
     border-radius: 10px;
   }
   .brand :global(svg) {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     stroke: none;
   }
   .brand:hover {
@@ -432,22 +447,26 @@ const allAccess = site.allAccess.live
   .icon-btn {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     flex: none;
     padding: 0;
     border: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     background: none;
     color: var(--rail-muted);
     cursor: pointer;
   }
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
   .icon-btn:hover {
     background: var(--rail-hover);
-    color: #fff;
+    color: var(--rail-hover-icon);
   }
   .pin[aria-pressed='true'] {
-    color: var(--lime);
+    color: var(--rail-active-icon);
   }
   .pin {
     opacity: 0;
@@ -469,42 +488,48 @@ const allAccess = site.allAccess.live
     display: none;
   }
 
-  /* ---- search ---- */
+  /* ---- search: an icon-sized box when closed ---- */
   .search {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    width: calc(var(--rail) - 28px);
-    height: 42px;
-    margin: 0 14px 10px;
-    padding: 0 12px 0 11px;
+    gap: 9px;
+    width: calc(var(--rail) - 20px);
+    height: 40px;
+    margin: 0 10px 8px;
+    padding: 0 10px;
     overflow: hidden;
     background: var(--rail-raised);
     border: 1px solid var(--rail-line);
-    border-radius: 12px;
+    border-radius: 10px;
     color: var(--rail-muted);
     flex: none;
     transition:
       border-color 0.15s ease,
-      width 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+      width 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+  }
+  .search svg {
+    width: 18px;
+    height: 18px;
+  }
+  .search:hover {
+    color: var(--rail-hover-icon);
+  }
+  .search:focus-within {
+    border-color: var(--lime);
+    color: var(--rail-text);
   }
   @media (min-width: 1024px) {
     @media (hover: hover) {
       .rail:hover .search {
-        width: calc(var(--rail-open) - 28px);
+        width: calc(var(--rail-open) - 20px);
         transition-delay: 0s, 0.08s;
       }
     }
     .rail:focus-within .search,
     :global(html[data-rail='pinned']) .search {
-      width: calc(var(--rail-open) - 28px);
+      width: calc(var(--rail-open) - 20px);
       transition-delay: 0s;
     }
-  }
-  .search:focus-within {
-    border-color: var(--lime);
-    color: var(--rail-text);
   }
   .search input {
     flex: 1;
@@ -522,11 +547,11 @@ const allAccess = site.allAccess.live
     color: var(--rail-muted);
   }
   .search kbd {
-    font: 600 12px/1 var(--font-body);
+    font: 600 11px/1 var(--font-body);
     color: var(--rail-muted);
     border: 1px solid var(--rail-line);
-    border-radius: 6px;
-    padding: 4px 7px;
+    border-radius: 5px;
+    padding: 3px 6px;
   }
 
   /* ---- lists ---- */
@@ -535,7 +560,7 @@ const allAccess = site.allAccess.live
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 4px 12px 16px;
+    padding: 2px 10px 12px;
     scrollbar-width: thin;
     scrollbar-color: var(--rail-line) transparent;
   }
@@ -550,8 +575,8 @@ const allAccess = site.allAccess.live
     gap: 2px;
   }
   .heading {
-    margin: 18px 0 6px;
-    padding-left: 12px;
+    margin: 14px 0 4px;
+    padding-left: 10px;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -565,19 +590,24 @@ const allAccess = site.allAccess.live
   .row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    height: 44px;
-    padding: 0 12px 0 6px;
-    border-radius: 10px;
+    gap: 10px;
+    width: 100%;
+    height: 40px;
+    padding: 0 10px 0 4px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
     color: var(--rail-text);
     text-decoration: none;
-    font-size: 15px;
+    font: inherit;
+    font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
+    cursor: pointer;
     transition: background-color 0.15s ease;
   }
   .group .row {
-    padding-right: 44px;
+    padding-right: 38px;
   }
   .row:hover {
     background: var(--rail-hover);
@@ -587,45 +617,21 @@ const allAccess = site.allAccess.live
     background: var(--rail-raised);
     color: #fff;
   }
-  .ico,
-  .tile {
+  /* one-colour icons: grey, lilac on hover, lime for the current page */
+  .ico {
     display: grid;
     place-items: center;
-    width: 36px;
+    width: 32px;
     height: 32px;
     flex: none;
-    border-radius: 9px;
-  }
-  .ico {
     color: var(--rail-muted);
+    transition: color 0.15s ease;
   }
-  .row:hover .ico,
+  .row:hover .ico {
+    color: var(--rail-hover-icon);
+  }
   .row[aria-current='page'] .ico {
-    color: var(--lime);
-  }
-  /* craftwork-style tinted tiles: a soft wash of the section colour, solid when you are in that section */
-  .tile {
-    background: color-mix(in srgb, var(--tint) 14%, transparent);
-    color: var(--tint);
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
-  }
-  .tile svg {
-    width: 18px;
-    height: 18px;
-  }
-  .row:hover .tile {
-    background: color-mix(in srgb, var(--tint) 24%, transparent);
-  }
-  .row[aria-current='page'] .tile {
-    background: var(--tint);
-    color: var(--ink);
-  }
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    color: var(--rail-active-icon);
   }
   .label {
     min-width: 0;
@@ -641,44 +647,44 @@ const allAccess = site.allAccess.live
   .toggle {
     position: absolute;
     top: 6px;
-    right: 4px;
+    right: 3px;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 7px;
     background: none;
     color: var(--rail-muted);
     cursor: pointer;
   }
   .toggle:hover {
     background: var(--rail-line);
-    color: #fff;
+    color: var(--rail-hover-icon);
   }
   .toggle svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     transition: transform 0.2s ease;
   }
   .toggle[aria-expanded='true'] svg {
     transform: rotate(180deg);
   }
 
-  /* types under a section: an Envato-style indented list with a guide line */
+  /* types under a section: an indented list with a guide line */
   .sub {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: grid-template-rows 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .sub > ul {
     overflow: hidden;
-    margin-left: 23px;
+    margin-left: 19px;
     border-left: 1px solid var(--rail-line);
-    padding-left: 10px;
+    padding-left: 8px;
     visibility: hidden;
-    transition: visibility 0s linear 0.22s;
+    transition: visibility 0s linear 0.2s;
   }
   /* types only show while the sidebar is open */
   @media (min-width: 1024px) {
@@ -705,27 +711,27 @@ const allAccess = site.allAccess.live
     padding-top: 2px;
   }
   .sub li:last-child {
-    padding-bottom: 8px;
+    padding-bottom: 6px;
   }
   .sub a,
   .sub .off {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 36px;
-    padding: 0 10px;
-    border-radius: 8px;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 8px;
+    border-radius: 7px;
     color: var(--rail-text);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13.5px;
     white-space: nowrap;
   }
   .sub a:hover {
     background: var(--rail-hover);
-    color: #fff;
+    color: var(--rail-hover-icon);
   }
   .sub a[aria-current='page'] {
-    color: var(--lime);
+    color: var(--rail-active-icon);
     background: var(--rail-raised);
   }
   .sub .off {
@@ -736,9 +742,9 @@ const allAccess = site.allAccess.live
     font-style: normal;
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--lilac) 20%, transparent);
+    background: color-mix(in srgb, var(--lilac) 18%, transparent);
     color: var(--lilac);
   }
   .sub .all {
@@ -746,81 +752,127 @@ const allAccess = site.allAccess.live
     font-weight: 600;
   }
 
-  /* ---- foot: a light card in the dark rail ---- */
+  /* ---- foot: theme switch and a light card ---- */
   .rail-foot {
+    flex: none;
+    display: grid;
+    gap: 8px;
+    padding: 8px 10px 12px;
+    border-top: 1px solid var(--rail-line);
+  }
+  .theme .ico svg {
+    width: 19px;
+    height: 19px;
+  }
+  .i-sun,
+  .theme[aria-checked='true'] .i-moon {
+    display: none;
+  }
+  .theme[aria-checked='true'] .i-sun {
+    display: block;
+  }
+  .knob {
     position: relative;
     flex: none;
-    padding: 12px;
-    border-top: 1px solid var(--rail-line);
+    width: 30px;
+    height: 18px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: var(--rail-line);
+    transition:
+      opacity 0.12s ease 0.1s,
+      background-color 0.15s ease;
+  }
+  .knob i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rail-muted);
+    transition:
+      transform 0.18s ease,
+      background-color 0.15s ease;
+  }
+  .theme[aria-checked='true'] .knob {
+    background: var(--lime);
+  }
+  .theme[aria-checked='true'] .knob i {
+    transform: translateX(12px);
+    background: var(--ink);
+  }
+
+  .promo-slot {
+    position: relative;
+    min-height: 40px;
   }
   .promo {
     position: relative;
-    padding: 14px 14px 12px;
-    border-radius: 16px;
-    background: var(--ground);
-    color: var(--ink);
+    padding: 12px 12px 10px;
+    border-radius: 14px;
+    background: #f7f6f1;
     opacity: 0;
     transform: translateY(6px);
+    visibility: hidden;
     transition:
-      opacity 0.15s ease 0.1s,
-      transform 0.2s ease 0.1s;
+      opacity 0.15s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
   }
   .promo-mark {
     position: absolute;
-    top: -14px;
-    right: 14px;
+    top: -12px;
+    right: 12px;
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: var(--lilac);
     color: var(--ink);
     border: 2px solid var(--rail-bg);
   }
   .promo-mark svg {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     fill: currentColor;
-  }
-  .promo-body {
-    opacity: 1;
   }
   .promo strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 15px;
     letter-spacing: -0.01em;
   }
   .promo p {
-    margin: 3px 0 10px;
-    font-size: 13px;
-    line-height: 1.45;
+    margin: 2px 0 9px;
+    font-size: 12.5px;
+    line-height: 1.4;
     color: var(--body);
   }
   .promo .btn {
-    min-height: 38px;
-    padding: 7px 18px;
-    font-size: 14px;
-    --depth: 4px;
+    min-height: 34px;
+    padding: 6px 14px;
+    font-size: 13px;
+    --depth: 3px;
   }
-  /* collapsed: only a round lime button shows */
+  /* closed: only a round lime button shows */
   .promo-mini {
     position: absolute;
-    left: 16px;
-    bottom: 16px;
+    left: 2px;
+    bottom: 0;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: var(--lime);
     color: var(--ink);
     transition: opacity 0.12s ease 0.1s;
   }
   .promo-mini svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     fill: currentColor;
     stroke-width: 1.4;
   }
@@ -829,7 +881,8 @@ const allAccess = site.allAccess.live
       .rail:hover .promo {
         opacity: 1;
         transform: none;
-        transition-delay: 0.18s;
+        visibility: visible;
+        transition-delay: 0.18s, 0.18s, 0s;
       }
       .rail:hover .promo-mini {
         opacity: 0;
@@ -841,17 +894,13 @@ const allAccess = site.allAccess.live
     :global(html[data-rail='pinned']) .promo {
       opacity: 1;
       transform: none;
+      visibility: visible;
+      transition-delay: 0s;
     }
     .rail:focus-within .promo-mini,
     :global(html[data-rail='pinned']) .promo-mini {
       opacity: 0;
       pointer-events: none;
-    }
-    /* keep keyboard users out of the hidden card while the rail is collapsed */
-    .rail:not(:focus-within):not(:hover) .promo {
-      visibility: hidden;
-      transition-property: opacity, transform, visibility;
-      transition-delay: 0s, 0s, 0.25s;
     }
   }
 
@@ -871,7 +920,7 @@ const allAccess = site.allAccess.live
     transform: none;
   }
 
-  /* ---- light top bar: phones and tablets only ---- */
+  /* ---- top bar: phones and tablets only, follows the theme ---- */
   .topbar {
     display: none;
   }
@@ -897,7 +946,7 @@ const allAccess = site.allAccess.live
       gap: 16px;
       height: 64px;
       padding: 0 var(--gutter);
-      background: rgb(247 246 241 / 0.9);
+      background: color-mix(in srgb, var(--ground) 90%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -917,10 +966,10 @@ const allAccess = site.allAccess.live
       gap: 10px;
       min-height: 44px;
       padding: 0 16px;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--text);
       border-radius: 999px;
       background: var(--paper);
-      color: var(--ink);
+      color: var(--text);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
@@ -938,7 +987,7 @@ const allAccess = site.allAccess.live
 
     /* the sidebar becomes a drawer, always fully open */
     .rail {
-      width: min(var(--rail-open), 86vw);
+      width: min(280px, 86vw);
       transform: translateX(-100%);
       visibility: hidden;
       transition:
@@ -961,15 +1010,16 @@ const allAccess = site.allAccess.live
     .promo {
       opacity: 1;
       transform: none;
+      visibility: visible;
       transition: none;
-    }
-    .pin,
-    .promo-mini {
-      display: none;
     }
     .search {
       width: auto;
       transition: border-color 0.15s ease;
+    }
+    .pin,
+    .promo-mini {
+      display: none;
     }
     .close {
       display: grid;
@@ -989,9 +1039,12 @@ const allAccess = site.allAccess.live
     .rail,
     .label,
     .pin,
+    .search,
     .sub,
     .sub > ul,
     .toggle svg,
+    .knob,
+    .knob i,
     .promo,
     .promo-mini,
     :global(body) {

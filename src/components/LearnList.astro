@@ -89,7 +89,7 @@ const active = kind ?? 'all';
     gap: 8px;
     min-height: 44px;
     padding: 0 18px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: 999px;
     font-weight: 600;
     font-size: 15px;
@@ -97,8 +97,8 @@ const active = kind ?? 'all';
     background: var(--paper);
   }
   .tabs a[aria-current='page'] {
-    background: var(--ink);
-    color: #fff;
+    background: var(--solid);
+    color: var(--on-solid);
   }
   .soon-tab {
     border-style: dashed;
@@ -116,7 +116,7 @@ const active = kind ?? 'all';
   .none {
     font-size: 18px;
     padding: 24px 0;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--text);
   }
   .list {
     padding-top: 40px;
@@ -129,7 +129,7 @@ const active = kind ?? 'all';
     gap: 20px;
     align-items: center;
     padding: 24px 0;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--text);
     text-decoration: none;
   }
   .row .pill {

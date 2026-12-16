@@ -107,7 +107,7 @@ const rows = [
   /* chunky pill with the same halftone shadow as the buttons, one size up */
   .tk-pill {
     --bg: var(--paper);
-    --fg: var(--ink);
+    --fg: var(--text);
     --depth: 6px;
     position: relative;
     isolation: isolate;
@@ -138,12 +138,12 @@ const rows = [
   .tk-pill::before {
     z-index: -1;
     background: var(--bg);
-    border: 3px solid var(--ink);
+    border: 3px solid var(--text);
   }
   .tk-pill::after {
     z-index: -2;
-    border: 3px solid var(--ink);
-    background: radial-gradient(circle, var(--ink) 1.25px, transparent 1.7px) 0 0 / 4px 4px;
+    border: 3px solid var(--text);
+    background: radial-gradient(circle, var(--text) 1.25px, transparent 1.7px) 0 0 / 4px 4px;
     transform: translate(var(--depth), var(--depth));
     transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1.4);
   }
@@ -205,7 +205,7 @@ const rows = [
   .tk-shade {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, var(--ink) 1.2px, transparent 1.65px) 0 0 / 4px 4px;
+    background: radial-gradient(circle, var(--text) 1.2px, transparent 1.65px) 0 0 / 4px 4px;
     -webkit-mask: var(--src) center / contain no-repeat;
     mask: var(--src) center / contain no-repeat;
     translate: 7px 10px;
