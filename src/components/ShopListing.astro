@@ -171,7 +171,7 @@ const showTools = present.length > 1;
     align-items: center;
     min-height: 44px;
     padding: 0 18px;
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid var(--text);
     border-radius: 999px;
     font-weight: 600;
     font-size: 15px;
@@ -179,8 +179,8 @@ const showTools = present.length > 1;
     background: var(--paper);
   }
   .tabs a[aria-current='page'] {
-    background: var(--ink);
-    color: #fff;
+    background: var(--solid);
+    color: var(--on-solid);
   }
   .soon-tab {
     display: inline-flex;
@@ -222,12 +222,13 @@ const showTools = present.length > 1;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--paper);
-    color: var(--ink);
+    color: var(--text);
     cursor: pointer;
   }
   .tools button[aria-pressed='true'] {
     background: var(--lime);
-    border-color: var(--ink);
+    color: var(--ink);
+    border-color: var(--text);
   }
   .filter {
     margin-top: 16px;
@@ -238,7 +239,7 @@ const showTools = present.length > 1;
     padding-top: 32px;
   }
   .soon-panel {
-    border: 1.5px dashed var(--ink);
+    border: 1.5px dashed var(--text);
     border-radius: var(--radius);
     padding: clamp(28px, 5vw, 48px);
     display: flex;
