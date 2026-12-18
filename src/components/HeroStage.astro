@@ -1,0 +1,88 @@
+---
+// The home hero as a Selection Stage board, like shiftedshape.com: product covers at fixed positions
+// around the centred headline and search bar, each with its own size and rotation. The whole board
+// moves opposite to the cursor (covers at slightly different depths), so covers placed off-screen slide
+// into view; while a cover is hovered the board holds still. Covers drop in on load; drag one to move it.
+// Hovering a cover: it blows up and tilts towards the cursor with a sheen, with the design-tool
+// selection frame and badge + file name tag.
+// Decorative (aria-hidden); stands still for reduced motion.
+// Engine: public/demos/stage-board/stage-board.js. Settings: Pages CMS → Site settings → Hero board
+// (src/data/site.json: heroStage — board motion + the covers' positions), Hero, Hero selection frame.
+import site from '../data/site.json';
+import { heroItems, heroSelection, heroSettings, settingsFrom } from '../lib/heroItems';
+
+type Layer = { product?: string; x?: number; y?: number; width?: number; rotation?: number; depth?: number; phone?: string };
+const saved = (site as Record<string, any>).heroStage ?? {};
+const s = settingsFrom(
+  {
+    rangeX: 0.3, rangeY: 0.2, ease: 2.6, depth: 0.25, invert: true, holdOnHover: 0.12, releaseTime: 1.1,
+    radius: 10, hoverScale: 1.14, tilt: 12, glare: 0.35, draggable: true, float: 0,
+  },
+  saved,
+);
+const sel = heroSelection;
+const items = await heroItems();
+const slug = (href: string) => href.replace(/^\/products\/|\/$/g, '');
+const num = (v: unknown, d?: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+const layers = (Array.isArray(saved.layers) ? (saved.layers as Layer[]) : [])
+  .filter((L) => L && typeof L === 'object')
+  .map((L) => {
+    const i = L.product ? items.findIndex((it) => slug(it.href) === String(L.product).trim()) : -1;
+    return {
+      ...(i >= 0 ? { item: i } : {}),
+      x: num(L.x, 0), y: num(L.y, 0), width: num(L.width, 15), rotation: num(L.rotation, 0),
+      ...(num(L.depth) ? { depth: num(L.depth) } : {}),
+      mobile: L.phone === 'hide' ? 'Hide' : 'Show',
+    };
+  });
+const options = {
+  layers, // empty = shiftedshape.com's board (built into the engine)
+  // phones: the board sits under the copy, so sizes follow the phone's width (not Selection Stage's 720 px minimum)
+  board: { minBasis: 320, mobileScale: 1.45, mobileSquash: 0.62, range: [s.rangeX, s.rangeY], ease: s.ease, depth: s.depth, invert: s.invert, holdOnHover: s.holdOnHover, releaseTime: s.releaseTime },
+  radius: s.radius, hoverScale: s.hoverScale, tilt: s.tilt, glare: s.glare, float: s.float,
+  drag: s.draggable ? 'cards' : 'none',
+  grid: heroSettings.grid,
+  gridSize: heroSettings.gridSize,
+  gridOpacity: heroSettings.gridOpacity,
+  selection: sel.enabled,
+  labelSize: sel.labelSize,
+  uppercase: sel.uppercase,
+  showFile: sel.showFile,
+  showSize: sel.showSize,
+  handles: sel.handles,
+  tangents: sel.tangents,
+  pivot: sel.pivot,
+  linkOnClick: sel.linkOnClick,
+};
+---
+
+<div class="hero-board" aria-hidden="true" data-hero-board data-items={JSON.stringify(items)} data-options={JSON.stringify(options)}></div>
+
+<script is:inline type="module">
+  import StageBoard from '/demos/stage-board/stage-board.js';
+
+  for (const el of document.querySelectorAll('[data-hero-board]')) {
+    const items = JSON.parse(el.dataset.items || '[]');
+    if (!items.length) continue;
+    const o = JSON.parse(el.dataset.options || '{}');
+    new StageBoard(el, { ...o, items });
+  }
+</script>
+
+<style>
+  .hero-board {
+    position: absolute;
+    inset: 0;
+    --cd-placeholder: var(--paper-2, #e8e5db);
+    /* a light dot grid at the back that fades out towards the edges */
+    --cd-grid-mask: radial-gradient(ellipse 75% 80% at 50% 50%, #000 25%, transparent 90%);
+  }
+  .hero-board :global(.cd-grid) {
+    -webkit-mask-image: var(--cd-grid-mask);
+    mask-image: var(--cd-grid-mask);
+  }
+  :global(:root[data-theme='dark']) .hero-board {
+    --cd-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+    --cd-shadow-hot: 0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 70px -14px rgba(0, 0, 0, 0.85);
+  }
+</style>
