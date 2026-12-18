@@ -5,7 +5,9 @@
   "headline": {
     "before": "Creative design assets & resources,",
     "highlight": "for Affinity.",
-    "color": "lime"
+    "color": "lime",
+    "style": "frame",
+    "tag": ""
   },
   "announcement": {
     "show": false,
@@ -25,10 +27,10 @@
     "linkText": "See Acid Smudge FX"
   },
   "hero": {
-    "style": "canvas",
-    "grid": "studio",
+    "style": "ring",
+    "grid": "dots",
     "gridSize": 48,
-    "gridOpacity": 0.09,
+    "gridOpacity": 0.045,
     "gridMoves": false
   },
   "heroSelection": {
@@ -75,6 +77,28 @@
     "thin": 0.7,
     "copyBackdrop": "glass",
     "glassBlur": 16
+  },
+  "heroRing": {
+    "count": 8,
+    "speed": 5,
+    "direction": "clockwise",
+    "steer": 5,
+    "cardWidth": 270,
+    "aspect": 0.64,
+    "follow": 0.28,
+    "turn": 16,
+    "backScale": 0.62,
+    "depthBlur": 1.5,
+    "hideTop": -0.1,
+    "float": 1,
+    "radius": 10,
+    "hoverSpeed": 0.15,
+    "hoverScale": 1.14,
+    "tilt": 12,
+    "glare": 0.35,
+    "mouseParallax": 18,
+    "scrollPush": 1,
+    "draggable": true
   },
   "studio": {
     "toolCursors": true,

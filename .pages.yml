@@ -355,20 +355,39 @@ content:
       - name: headline
         label: Home headline
         type: object
-        description: The big line at the top of the home page. The highlight sits in a tilted slab with a halftone shadow.
+        description: The big line at the top of the home page, with one highlighted part.
         fields:
           - name: before
-            label: Text before the slab
+            label: Text before the highlight
             type: string
           - name: highlight
-            label: Text in the slab
+            label: Highlighted text
             type: string
           - name: after
-            label: Text after the slab
+            label: Text after the highlight
             type: string
+          - name: style
+            label: Highlight style
+            type: select
+            description: Frame = the words selected like text in a design tool (thin purple frame with four anchors). Underline = a lime pen stroke under the words. Outline = hollow letters. Slab = the tilted lime block with a halftone shadow. Default Frame.
+            options:
+              values:
+                - name: frame
+                  label: Selection frame
+                - name: underline
+                  label: Pen underline
+                - name: outline
+                  label: Hollow letters
+                - name: slab
+                  label: Slab (block)
+          - name: tag
+            label: Frame tag
+            type: string
+            description: Optional small badge on top of the selection frame, e.g. Text. Empty = no tag.
           - name: color
             label: Slab colour
             type: select
+            description: Only for the Slab style.
             options:
               values: [lime, lilac, white, ink]
       - name: announcement
@@ -421,17 +440,17 @@ content:
       - name: hero
         label: Hero (home page)
         type: object
-        description: The home hero's look. Canvas = covers drifting over an infinite design-studio canvas. Reel = the Shift Reel strip (settings in Hero reel).
+        description: The home hero's look. Ring = covers orbiting around the centred headline and search bar (settings in Hero ring). Canvas = covers drifting over an infinite design-studio canvas (Hero canvas). Reel = the Shift Reel strip (Hero reel).
         fields:
           - name: style
             label: Hero style
             type: select
             options:
-              values: [canvas, reel]
+              values: [ring, canvas, reel]
           - name: grid
             label: Background grid
             type: select
-            description: studio = lines with + marks at every crossing and a stronger line every 4th. Follows the light/dark theme.
+            description: dots = a light dot grid (default for the ring, fades out towards the edges). studio = lines with + marks at every crossing and a stronger line every 4th. Follows the light/dark theme.
             options:
               values: [studio, lines, dots, cross, none]
           - name: gridSize
@@ -441,7 +460,7 @@ content:
           - name: gridOpacity
             label: Grid strength
             type: number
-            description: 0.02 (faint) to 0.25. Default 0.09.
+            description: 0.02 (faint) to 0.25. Default 0.045 (dots); lines look right around 0.09.
             options: { min: 0, max: 1 }
           - name: gridMoves
             label: Grid moves with the canvas
@@ -494,6 +513,95 @@ content:
           - name: linkOnClick
             label: Click opens the product
             type: boolean
+      - name: heroRing
+        label: Hero ring
+        type: object
+        description: The ring hero (Hero style = ring). Covers orbit around the search bar; the top of the ring fades out behind the headline. Empty fields use the defaults.
+        fields:
+          - name: count
+            label: Covers on the ring
+            type: number
+            description: 4 to 16. Default 8 (about five are in view at a time). Products repeat when there are fewer.
+          - name: speed
+            label: Speed (degrees per second)
+            type: number
+            description: Default 5, one turn in about 70 seconds. 0 = still until dragged.
+          - name: direction
+            label: Direction
+            type: select
+            options:
+              values: [clockwise, counter-clockwise]
+          - name: steer
+            label: Cursor steering
+            type: number
+            description: Degrees per second the ring turns extra when the cursor is at the far left or right. 0 = off. Default 5.
+          - name: draggable
+            label: Drag to spin
+            type: boolean
+            description: Drag around the ring to spin it; it keeps going with momentum.
+          - name: cardWidth
+            label: Cover width (px)
+            type: number
+            description: At the front of the ring, on wide screens. Default 270.
+          - name: aspect
+            label: Cover shape
+            type: number
+            description: Height divided by width. 0.64 (default) = landscape 16:10, 0.5625 = 16:9, 0.75 = 4:3.
+          - name: follow
+            label: Lean along the ring
+            type: number
+            description: 0 = covers stay upright, 1 = they follow the curve fully. Default 0.28.
+            options: { min: 0, max: 1 }
+          - name: turn
+            label: 3D turn at the sides (degrees)
+            type: number
+            description: Covers at the sides turn towards the centre. 0 = flat. Default 16.
+          - name: backScale
+            label: Size at the back
+            type: number
+            description: Covers shrink towards the top of the ring. 1 = no shrink. Default 0.62.
+            options: { min: 0.2, max: 1 }
+          - name: depthBlur
+            label: Blur at the back (px)
+            type: number
+            description: Default 1.5. 0 = off.
+          - name: hideTop
+            label: Where the ring fades out
+            type: number
+            description: -1 = nothing fades, 0 = the top half fades out, 0.5 = only the bottom stays. Default -0.1.
+            options: { min: -1, max: 0.8 }
+          - name: float
+            label: Float
+            type: number
+            description: Each cover bobs a little on its own. 0 = off, default 1.
+          - name: radius
+            label: Corner radius (px)
+            type: number
+            description: Default 10.
+          - name: hoverSpeed
+            label: Speed while hovering
+            type: number
+            description: The ring slows to this share of its speed while a cover is hovered. Default 0.15.
+          - name: hoverScale
+            label: Hover blow-up
+            type: number
+            description: Default 1.14 (same as the canvas hero). 1 = off.
+          - name: tilt
+            label: Hover tilt (degrees)
+            type: number
+            description: Default 12. 0 = off.
+          - name: glare
+            label: Hover sheen
+            type: number
+            description: Default 0.35. 0 = off.
+          - name: mouseParallax
+            label: Cursor parallax (px)
+            type: number
+            description: The ring leans away from the cursor. Default 18. 0 = off.
+          - name: scrollPush
+            label: Scroll push
+            type: number
+            description: Scrolling gives the ring a spin. Default 1. 0 = off.
       - name: heroCanvas
         label: Hero canvas
         type: object

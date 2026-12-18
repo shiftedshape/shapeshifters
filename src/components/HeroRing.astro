@@ -1,0 +1,111 @@
+---
+// The home hero as an orbit (Orbit Ring): 6–12 landscape product covers on a large ring around the
+// search bar. The ring turns slowly; its top fades out behind the headline, so the covers pass along
+// the sides and the bottom. Drag to spin it (with momentum), the cursor steers it, scrolling pushes it.
+// Hovering a cover is the same as the canvas hero: it blows up and tilts towards the cursor with a
+// sheen, and the design-tool selection frame with badge + file name tag follows it.
+// The ring is fitted to the copy: centred on the search bar, wide enough to pass beside the text,
+// and low enough that the front cover sits at the bottom of the hero.
+// Decorative (aria-hidden); stands still for reduced motion.
+// Engine: public/demos/orbit-ring/orbit-ring.js. Settings: Pages CMS → Site settings → Hero ring
+// (src/data/site.json: heroRing), plus Hero and Hero selection frame.
+import site from '../data/site.json';
+import { heroItems, heroSelection, heroSettings, settingsFrom } from '../lib/heroItems';
+
+const ring = settingsFrom(
+  {
+    count: 8, speed: 5, direction: 'clockwise', steer: 5, cardWidth: 270, aspect: 0.64, follow: 0.28, turn: 16,
+    backScale: 0.62, depthBlur: 1.5, hideTop: -0.1, float: 1, radius: 10, hoverSpeed: 0.15,
+    hoverScale: 1.14, tilt: 12, glare: 0.35, mouseParallax: 18, scrollPush: 1, draggable: true,
+  },
+  (site as Record<string, any>).heroRing,
+);
+const sel = heroSelection;
+const items = await heroItems();
+const { draggable, direction, ...rest } = ring;
+const options = {
+  ...rest,
+  count: Math.max(4, Math.min(16, Math.round(ring.count))),
+  direction: direction === 'counter-clockwise' ? -1 : 1,
+  drag: draggable ? 'ring' : 'none',
+  grid: heroSettings.grid,
+  gridSize: heroSettings.gridSize,
+  gridOpacity: heroSettings.gridOpacity,
+  selection: sel.enabled,
+  labelSize: sel.labelSize,
+  uppercase: sel.uppercase,
+  showFile: sel.showFile,
+  showSize: sel.showSize,
+  handles: sel.handles,
+  tangents: sel.tangents,
+  pivot: sel.pivot,
+  linkOnClick: sel.linkOnClick,
+};
+---
+
+<div class="hero-ring" aria-hidden="true" data-hero-ring data-items={JSON.stringify(items)} data-options={JSON.stringify(options)}></div>
+
+<script is:inline type="module">
+  import OrbitRing from '/demos/orbit-ring/orbit-ring.js';
+
+  for (const el of document.querySelectorAll('[data-hero-ring]')) {
+    const items = JSON.parse(el.dataset.items || '[]');
+    if (!items.length) continue;
+    const o = JSON.parse(el.dataset.options || '{}');
+    const small = matchMedia('(max-width: 960px)');
+    const hero = el.closest('.hero');
+    const copy = hero?.querySelector('.hero-copy');
+    const anchor = hero?.querySelector('.search') || copy;
+    // fit the ring around the copy
+    const fit = () => {
+      const box = el.getBoundingClientRect();
+      const W = box.width || 1, H = box.height || 1;
+      if (small.matches || !copy || !anchor) {
+        // phones: the ring sits under the copy, its sides near the top of the stage
+        const cw = Math.round(Math.min(o.cardWidth * 0.62, W * 0.44));
+        const cy = 0.16;
+        return { cardWidth: cw, cx: 0.5, cy, rx: 0.4, ry: clamp((H - cw * o.aspect * 0.75 - cy * H) / H, 0.3, 0.7), steer: 0, mouseParallax: 0 };
+      }
+      const a = anchor.getBoundingClientRect();
+      // the ring passes beside the lede, search and popular tags (the headline sits where the ring fades out)
+      let half = 0;
+      for (const c of copy.children) {
+        if (c.tagName === 'H1' || c.classList.contains('eyebrow')) continue;
+        const r = c.getBoundingClientRect();
+        if (r.width) half = Math.max(half, Math.abs(r.left - (box.left + W / 2)), Math.abs(r.right - (box.left + W / 2)));
+      }
+      const cw = Math.round(clamp(W * 0.19, o.cardWidth * 0.75, o.cardWidth));
+      const cy = clamp((a.top + a.height / 2 - box.top) / H, 0.35, 0.75);
+      // the side covers (turned and a little smaller) pass beside the copy with some air
+      const rx = clamp((half + cw * 0.5 + 64) / W, 0.28, 0.44);
+      // the front cover sits fully in view above the bottom edge
+      const ry = clamp((H - cw * o.aspect * 0.78 - cy * H) / H, 0.2, 0.6);
+      return { cardWidth: cw, cx: 0.5, cy, rx, ry };
+    };
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const board = new OrbitRing(el, { ...o, ...fit(), items });
+    const refit = () => board.setOptions(fit());
+    small.addEventListener('change', refit);
+    let t;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(refit, 120); }, { passive: true });
+    document.fonts?.ready.then(refit);
+  }
+</script>
+
+<style>
+  .hero-ring {
+    position: absolute;
+    inset: 0;
+    --cd-placeholder: var(--paper-2, #e8e5db);
+    /* the dots fade out towards the edges: a light grid at the back */
+    --cd-grid-mask: radial-gradient(ellipse 70% 75% at 50% 45%, #000 20%, transparent 85%);
+  }
+  .hero-ring :global(.cd-grid) {
+    -webkit-mask-image: var(--cd-grid-mask);
+    mask-image: var(--cd-grid-mask);
+  }
+  :global(:root[data-theme='dark']) .hero-ring {
+    --cd-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+    --cd-shadow-hot: 0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 70px -14px rgba(0, 0, 0, 0.85);
+  }
+</style>

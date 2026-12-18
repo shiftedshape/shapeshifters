@@ -6,6 +6,7 @@ import JoinBlock from '../components/JoinBlock.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import HeroReel from '../components/HeroReel.astro';
 import HeroDrift from '../components/HeroDrift.astro';
+import HeroRing from '../components/HeroRing.astro';
 import { heroSettings, settingsFrom } from '../lib/heroItems';
 import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
@@ -57,27 +58,48 @@ const perks = [
 const popular = ['halftone', 'riso', 'carousel', 'brand board'];
 // Hero reel: one full-width strip under the copy (horizontal, default) or lanes beside it (vertical)
 const reelHorizontal = (site as { heroReel?: { direction?: string } }).heroReel?.direction !== 'vertical';
-// Hero style: "canvas" = infinite design-studio canvas (Canvas Drift), "reel" = Shift Reel
-const heroCanvas = heroSettings.style !== 'reel';
+// Hero style: "ring" = covers orbiting around the centred copy (Orbit Ring), "canvas" = infinite
+// design-studio canvas (Canvas Drift), "reel" = Shift Reel
+const heroRing = heroSettings.style === 'ring';
+const heroCanvas = heroSettings.style === 'canvas';
 const heroGrid = heroSettings.grid;
 // What sits behind the headline on the canvas hero: glass = frosted blur, wash = soft ground colour, none
 const copyBack = settingsFrom({ copyBackdrop: 'glass', glassBlur: 16 }, (site as Record<string, any>).heroCanvas);
 const backdrop = ['glass', 'wash', 'none'].includes(copyBack.copyBackdrop) ? copyBack.copyBackdrop : 'glass';
-const headline = site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
+const headline: { before?: string; highlight?: string; after?: string; color?: string; style?: string; tag?: string } =
+  site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
+// How the highlight stands out: frame = a design-tool selection frame with anchors (default),
+// underline = a hand-drawn pen stroke, outline = hollow letters, slab = the old tilted block
+const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.style ?? '') ? headline.style : 'frame';
 ---
 
 <Base>
   <section
-    class:list={['hero', heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && heroGrid !== 'none' && `grid-${heroGrid}`]}
+    class:list={['hero', heroRing ? 'hero-r' : heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && !heroRing && heroGrid !== 'none' && `grid-${heroGrid}`]}
     style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%; --glass-blur: ${Math.max(0, Math.min(60, copyBack.glassBlur))}px`}
   >
+    {heroRing && <div class="hero-stage"><HeroRing /></div>}
     {heroCanvas && <div class="hero-stage"><HeroDrift /></div>}
     {heroCanvas && backdrop === 'glass' && <div class="hero-glass" aria-hidden="true" />}
-    <div class:list={['hero-copy', (reelHorizontal || heroCanvas) && 'wrap']}>
+    <div class:list={['hero-copy', (reelHorizontal || heroCanvas || heroRing) && 'wrap']}>
       <p class="pill pill-lilac eyebrow">For Affinity designers</p>
       <h1>
         {headline.before && <span class="hl-line">{headline.before} </span>}
-        <span class:list={['slab', `slab-${headline.color || 'lime'}`]}><span>{headline.highlight}</span></span>
+        {hlStyle === 'slab' && <span class:list={['slab', `slab-${headline.color || 'lime'}`]}><span>{headline.highlight}</span></span>}
+        {hlStyle === 'frame' && (
+          <span class="hl-frame">
+            <span class="hl-word">{headline.highlight}</span>
+            <i class="hl-h" aria-hidden="true" /><i class="hl-h" aria-hidden="true" /><i class="hl-h" aria-hidden="true" /><i class="hl-h" aria-hidden="true" />
+            {headline.tag && <b class="hl-tag" aria-hidden="true">{headline.tag}</b>}
+          </span>
+        )}
+        {hlStyle === 'underline' && (
+          <span class="hl-under">
+            {headline.highlight}
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 60 7, 120 6, 170 9 S 260 14, 296 8" pathLength="1" /></svg>
+          </span>
+        )}
+        {hlStyle === 'outline' && <span class="hl-outline">{headline.highlight}</span>}
         {headline.after && <span class="hl-line"> {headline.after}</span>}
       </h1>
       <p class="lede">{site.description}</p>
@@ -91,7 +113,7 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
         {popular.map((term) => <a href={`/shop/?q=${encodeURIComponent(term)}`}>{term}</a>)}
       </div>
     </div>
-    {!heroCanvas && (
+    {!heroCanvas && !heroRing && (
       <div class="hero-canvas">
         <HeroReel />
       </div>
@@ -471,6 +493,77 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
       mask-image: linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent);
     }
   }
+  /* Ring hero: the headline at the top centre, the search bar in the middle, the covers orbiting
+     around it (Orbit Ring). The ring's top fades out behind the headline; a light dot grid sits at
+     the back. Phones: copy first, the ring below. */
+  .hero.hero-r {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-height: clamp(720px, calc(100svh - var(--hero-offset, 133px)), 980px);
+    padding: 72px 0 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero-r .hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 70px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 70px), transparent);
+  }
+  .hero-r .hero-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 860px;
+    pointer-events: none;
+  }
+  .hero-r .hero-copy > :global(*) {
+    pointer-events: auto;
+    position: relative;
+  }
+  .hero-r h1 {
+    max-width: 840px;
+    font-size: clamp(42px, 5.2vw, 80px);
+    text-wrap: balance;
+  }
+  .hero-r .lede {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-r .search {
+    width: min(600px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.3);
+  }
+  .hero-r .popular {
+    justify-content: center;
+  }
+  .hero-r .popular a {
+    background: var(--ground);
+  }
+  @media (max-width: 960px) {
+    .hero.hero-r {
+      min-height: 0;
+      padding: 40px 0 0;
+    }
+    .hero-r .hero-stage {
+      position: relative;
+      inset: auto;
+      order: 2;
+      width: 100%;
+      height: clamp(340px, 92vw, 440px);
+      margin-top: 8px;
+    }
+  }
   /* Reel hero: the same studio grid behind it, standing still */
   .hero[class*='grid-'] {
     --gl: color-mix(in srgb, currentColor var(--hero-grid-op), transparent);
@@ -501,6 +594,103 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.045em;
+  }
+  /* Headline highlight, frame: the words selected like text in a design tool — a thin purple frame
+     with four square anchors that draws itself in; optional small tag on top */
+  .hl-frame {
+    --hl-c: var(--hl-frame, #9b6bff);
+    position: relative;
+    display: inline-block;
+    padding: 0 0.12em 0.04em;
+    margin: 0 0.04em;
+    white-space: nowrap;
+  }
+  .hl-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0.1em 0 -0.02em;
+    border: max(1.5px, 0.022em) solid var(--hl-c);
+    pointer-events: none;
+    animation: hl-frame 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s both;
+  }
+  .hl-h {
+    position: absolute;
+    width: 0.12em;
+    height: 0.12em;
+    min-width: 8px;
+    min-height: 8px;
+    background: var(--ground);
+    border: max(1.5px, 0.022em) solid var(--hl-c);
+    box-sizing: border-box;
+    translate: -50% -50%;
+    animation: hl-pop 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  .hl-h:nth-of-type(1) { left: 0; top: 0.1em; animation-delay: 0.45s; }
+  .hl-h:nth-of-type(2) { left: 100%; top: 0.1em; animation-delay: 0.5s; }
+  .hl-h:nth-of-type(3) { left: 100%; top: calc(100% + 0.02em); animation-delay: 0.55s; }
+  .hl-h:nth-of-type(4) { left: 0; top: calc(100% + 0.02em); animation-delay: 0.6s; }
+  .hl-tag {
+    position: absolute;
+    left: -0.02em;
+    bottom: calc(100% - 0.02em);
+    background: var(--hl-c);
+    color: #fff;
+    font: 700 max(11px, 0.15em) / 1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.5em 0.6em 0.42em;
+    border-radius: 0.35em;
+    animation: hl-rise 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) 0.6s both;
+  }
+  @keyframes hl-frame {
+    from { clip-path: inset(0 100% 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes hl-pop {
+    from { scale: 0; }
+  }
+  @keyframes hl-rise {
+    from { opacity: 0; translate: 0 6px; }
+  }
+  /* underline: a lime pen stroke drawn under the words */
+  .hl-under {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .hl-under svg {
+    position: absolute;
+    left: -0.04em;
+    right: -0.04em;
+    bottom: -0.1em;
+    width: calc(100% + 0.08em);
+    height: 0.28em;
+    overflow: visible;
+    z-index: -1;
+  }
+  .hl-under path {
+    fill: none;
+    stroke: var(--lime);
+    stroke-width: 9;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    animation: hl-draw 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+  }
+  @keyframes hl-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  /* outline: hollow letters */
+  .hl-outline {
+    color: transparent;
+    -webkit-text-stroke: max(1.5px, 0.025em) var(--text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-frame::before, .hl-h, .hl-tag, .hl-under path {
+      animation: none;
+    }
   }
   /* Headline slab: tilted block with a heavy outline and a halftone shadow; the word overflows it */
   .slab {
