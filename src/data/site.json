@@ -3,11 +3,13 @@
   "tagline": "Assets for designers who switched.",
   "description": "Affinity templates, brushes, textures and social media packs. Pay once, keep the files, and learn how to use them.",
   "headline": {
-    "before": "Creative design assets & resources,",
+    "before": "Design assets & resources",
     "highlight": "for Affinity.",
-    "color": "lime",
+    "after": "",
+    "text": "Textures, effect scripts, mockups and templates, made natively for Affinity Studio. Pay once and keep the files.",
     "style": "frame",
-    "tag": ""
+    "tag": "",
+    "color": "lime"
   },
   "announcement": {
     "show": false,
@@ -27,7 +29,7 @@
     "linkText": "See Acid Smudge FX"
   },
   "hero": {
-    "style": "ring",
+    "style": "stage",
     "grid": "dots",
     "gridSize": 48,
     "gridOpacity": 0.045,
@@ -99,6 +101,103 @@
     "mouseParallax": 18,
     "scrollPush": 1,
     "draggable": true
+  },
+  "heroStage": {
+    "rangeX": 0.3,
+    "rangeY": 0.2,
+    "ease": 2.6,
+    "depth": 0.25,
+    "invert": true,
+    "holdOnHover": 0.12,
+    "releaseTime": 1.1,
+    "radius": 10,
+    "hoverScale": 1.14,
+    "tilt": 12,
+    "glare": 0.35,
+    "draggable": true,
+    "float": 0,
+    "layers": [
+      {
+        "product": "offset-fx",
+        "x": -7.5,
+        "y": 2.4,
+        "width": 22.5,
+        "rotation": 6,
+        "phone": "show"
+      },
+      {
+        "product": "texture-bundle",
+        "x": 35.8,
+        "y": 6.3,
+        "width": 13.8,
+        "rotation": 2,
+        "phone": "show"
+      },
+      {
+        "product": "grain-orbs",
+        "x": 71,
+        "y": 2,
+        "width": 19.5,
+        "rotation": -12,
+        "phone": "show"
+      },
+      {
+        "product": "glitch-halftone",
+        "x": -1.4,
+        "y": 63.4,
+        "width": 13,
+        "rotation": 0,
+        "phone": "hide"
+      },
+      {
+        "product": "free-starter-pack",
+        "x": 23,
+        "y": 75,
+        "width": 9.4,
+        "rotation": 5,
+        "phone": "show"
+      },
+      {
+        "product": "vintage-film-fx",
+        "x": 50.8,
+        "y": 75,
+        "width": 13.2,
+        "rotation": 2,
+        "phone": "show"
+      },
+      {
+        "product": "acid-smudge-fx",
+        "x": 76.7,
+        "y": 66,
+        "width": 18,
+        "rotation": -5,
+        "phone": "show"
+      },
+      {
+        "product": "glass-burst-fx",
+        "x": 104,
+        "y": 42.6,
+        "width": 16,
+        "rotation": 4,
+        "phone": "hide"
+      },
+      {
+        "product": "noise-gradients",
+        "x": -30,
+        "y": 30,
+        "width": 15.5,
+        "rotation": -4,
+        "phone": "hide"
+      },
+      {
+        "product": "light-leak-fx",
+        "x": 44,
+        "y": 102,
+        "width": 18,
+        "rotation": -2,
+        "phone": "hide"
+      }
+    ]
   },
   "studio": {
     "toolCursors": true,

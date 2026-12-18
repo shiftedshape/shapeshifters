@@ -366,6 +366,10 @@ content:
           - name: after
             label: Text after the highlight
             type: string
+          - name: text
+            label: Text under the headline
+            type: text
+            description: One or two short sentences. Empty = the site description.
           - name: style
             label: Highlight style
             type: select
@@ -440,13 +444,13 @@ content:
       - name: hero
         label: Hero (home page)
         type: object
-        description: The home hero's look. Ring = covers orbiting around the centred headline and search bar (settings in Hero ring). Canvas = covers drifting over an infinite design-studio canvas (Hero canvas). Reel = the Shift Reel strip (Hero reel).
+        description: The home hero's look. Stage = covers at fixed positions around the centred headline, on a board that moves opposite the cursor, like shiftedshape.com (settings and positions in Hero board). Ring = covers orbiting around the headline (Hero ring). Canvas = covers drifting over an infinite design-studio canvas (Hero canvas). Reel = the Shift Reel strip (Hero reel).
         fields:
           - name: style
             label: Hero style
             type: select
             options:
-              values: [ring, canvas, reel]
+              values: [stage, ring, canvas, reel]
           - name: grid
             label: Background grid
             type: select
@@ -513,6 +517,93 @@ content:
           - name: linkOnClick
             label: Click opens the product
             type: boolean
+      - name: heroStage
+        label: Hero board
+        type: object
+        description: The stage hero (Hero style = stage), like shiftedshape.com. Covers sit at fixed positions; the whole board moves opposite the cursor, so covers placed off-screen slide into view. Empty fields use the defaults.
+        fields:
+          - name: layers
+            label: Covers
+            type: object
+            list: true
+            description: One entry per cover. Positions are the cover's top-left corner in % of the hero (below 0 or above 100 = off screen until the board moves there). Empty list = the shiftedshape.com layout.
+            fields:
+              - name: product
+                label: Product
+                type: string
+                description: The product's file name without .md, e.g. offset-fx or grain-orbs. Empty = the next product in order.
+              - name: x
+                label: X (% from the left)
+                type: number
+              - name: y
+                label: Y (% from the top)
+                type: number
+              - name: width
+                label: Width (% of the hero width)
+                type: number
+                description: E.g. 9 (small) to 23 (large). The height follows the cover image.
+              - name: rotation
+                label: Rotation (degrees)
+                type: number
+                description: Negative = counter-clockwise. 0 = straight.
+              - name: depth
+                label: Depth
+                type: number
+                description: How fast this cover moves with the board. 1 = normal, 0.7 = slower (feels further away), 1.3 = faster (closer). Empty = a slight random difference.
+              - name: phone
+                label: On phones
+                type: select
+                options:
+                  values: [show, hide]
+          - name: rangeX
+            label: Board movement, horizontal
+            type: number
+            description: How far the board shifts when the cursor is at the left or right edge, as a share of the hero width. Default 0.3 (as on shiftedshape.com). 0 = no movement.
+          - name: rangeY
+            label: Board movement, vertical
+            type: number
+            description: Share of the hero height. Default 0.2.
+          - name: ease
+            label: Follow speed
+            type: number
+            description: How quickly the board follows the cursor. Lower = floatier. Default 2.6.
+          - name: depth
+            label: Depth difference
+            type: number
+            description: Covers without their own depth move at slightly different speeds. 0 = all the same. Default 0.25.
+          - name: invert
+            label: Move opposite to the cursor
+            type: boolean
+          - name: holdOnHover
+            label: Hold while hovering
+            type: number
+            description: While a cover is hovered the board follows only this share of the cursor movement. 0 = stops, 1 = no hold. Default 0.12.
+          - name: releaseTime
+            label: Release time (s)
+            type: number
+            description: After a hover the board eases back into following the cursor over this time. Default 1.1.
+          - name: draggable
+            label: Drag covers
+            type: boolean
+          - name: radius
+            label: Corner radius (px)
+            type: number
+          - name: hoverScale
+            label: Hover blow-up
+            type: number
+            description: Default 1.14. 1 = off.
+          - name: tilt
+            label: Hover tilt (degrees)
+            type: number
+            description: Default 12. 0 = off.
+          - name: glare
+            label: Hover sheen
+            type: number
+            description: Default 0.35. 0 = off.
+          - name: float
+            label: Float
+            type: number
+            description: Covers bob gently on their own. 0 = still (default, as on shiftedshape.com).
       - name: heroRing
         label: Hero ring
         type: object

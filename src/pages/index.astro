@@ -7,6 +7,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import HeroReel from '../components/HeroReel.astro';
 import HeroDrift from '../components/HeroDrift.astro';
 import HeroRing from '../components/HeroRing.astro';
+import HeroStage from '../components/HeroStage.astro';
 import { heroSettings, settingsFrom } from '../lib/heroItems';
 import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
@@ -55,18 +56,19 @@ const perks = [
   { n: '03', bg: 'lime', title: 'Free packs to start', text: 'Try the quality before you spend a cent.' },
   { n: '04', bg: 'lilac', title: 'Tutorials included', text: 'Every pack comes with a how-to.' },
 ];
-const popular = ['halftone', 'riso', 'carousel', 'brand board'];
 // Hero reel: one full-width strip under the copy (horizontal, default) or lanes beside it (vertical)
 const reelHorizontal = (site as { heroReel?: { direction?: string } }).heroReel?.direction !== 'vertical';
-// Hero style: "ring" = covers orbiting around the centred copy (Orbit Ring), "canvas" = infinite
-// design-studio canvas (Canvas Drift), "reel" = Shift Reel
+// Hero style: "stage" = fixed covers around the centred copy on a board that moves opposite the
+// cursor (Stage Board, like shiftedshape.com), "ring" = covers orbiting around the copy (Orbit Ring),
+// "canvas" = infinite design-studio canvas (Canvas Drift), "reel" = Shift Reel
+const heroStage = heroSettings.style === 'stage';
 const heroRing = heroSettings.style === 'ring';
 const heroCanvas = heroSettings.style === 'canvas';
 const heroGrid = heroSettings.grid;
 // What sits behind the headline on the canvas hero: glass = frosted blur, wash = soft ground colour, none
 const copyBack = settingsFrom({ copyBackdrop: 'glass', glassBlur: 16 }, (site as Record<string, any>).heroCanvas);
 const backdrop = ['glass', 'wash', 'none'].includes(copyBack.copyBackdrop) ? copyBack.copyBackdrop : 'glass';
-const headline: { before?: string; highlight?: string; after?: string; color?: string; style?: string; tag?: string } =
+const headline: { before?: string; highlight?: string; after?: string; text?: string; color?: string; style?: string; tag?: string } =
   site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
 // How the highlight stands out: frame = a design-tool selection frame with anchors (default),
 // underline = a hand-drawn pen stroke, outline = hollow letters, slab = the old tilted block
@@ -75,14 +77,15 @@ const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.styl
 
 <Base>
   <section
-    class:list={['hero', heroRing ? 'hero-r' : heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && !heroRing && heroGrid !== 'none' && `grid-${heroGrid}`]}
+    class:list={['hero', heroStage ? 'hero-r hero-s' : heroRing ? 'hero-r' : heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && !heroRing && !heroStage && heroGrid !== 'none' && `grid-${heroGrid}`]}
     style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%; --glass-blur: ${Math.max(0, Math.min(60, copyBack.glassBlur))}px`}
   >
+    {heroStage && <div class="hero-stage"><HeroStage /></div>}
     {heroRing && <div class="hero-stage"><HeroRing /></div>}
     {heroCanvas && <div class="hero-stage"><HeroDrift /></div>}
     {heroCanvas && backdrop === 'glass' && <div class="hero-glass" aria-hidden="true" />}
-    <div class:list={['hero-copy', (reelHorizontal || heroCanvas || heroRing) && 'wrap']}>
-      <p class="pill pill-lilac eyebrow">For Affinity designers</p>
+    <div class:list={['hero-copy', (reelHorizontal || heroCanvas || heroRing || heroStage) && 'wrap']}>
+      {!heroStage && <p class="pill pill-lilac eyebrow">For Affinity designers</p>}
       <h1>
         {headline.before && <span class="hl-line">{headline.before} </span>}
         {hlStyle === 'slab' && <span class:list={['slab', `slab-${headline.color || 'lime'}`]}><span>{headline.highlight}</span></span>}
@@ -102,18 +105,14 @@ const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.styl
         {hlStyle === 'outline' && <span class="hl-outline">{headline.highlight}</span>}
         {headline.after && <span class="hl-line"> {headline.after}</span>}
       </h1>
-      <p class="lede">{site.description}</p>
+      <p class="lede">{headline.text || site.description}</p>
       <form role="search" action="/shop/" method="get" class="search">
         <label for="q" class="sr-only">Search the supply</label>
         <input id="q" name="q" type="search" placeholder="Search effects, textures, templates…" />
         <button type="submit" class="btn btn-ink">Search</button>
       </form>
-      <div class="popular">
-        <span>Popular:</span>
-        {popular.map((term) => <a href={`/shop/?q=${encodeURIComponent(term)}`}>{term}</a>)}
-      </div>
     </div>
-    {!heroCanvas && !heroRing && (
+    {!heroCanvas && !heroRing && !heroStage && (
       <div class="hero-canvas">
         <HeroReel />
       </div>
@@ -562,6 +561,44 @@ const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.styl
       width: 100%;
       height: clamp(340px, 92vw, 440px);
       margin-top: 8px;
+    }
+  }
+  /* Stage hero (Stage Board, like shiftedshape.com): the copy sits in the middle of the board, on top
+     of the covers (the pointer passes through it, except the search bar); a soft halo of the ground
+     colour keeps the text readable when a cover slides behind it */
+  .hero.hero-s {
+    justify-content: center;
+    padding: 48px 0;
+  }
+  .hero-s .hero-copy {
+    max-width: 760px;
+  }
+  .hero-s h1 {
+    max-width: 760px;
+    font-size: clamp(40px, 4.8vw, 74px);
+  }
+  .hero-s h1,
+  .hero-s .lede {
+    text-shadow: 0 0 32px var(--ground), 0 0 12px var(--ground), 0 0 3px var(--ground);
+  }
+  .hero-s .lede {
+    max-width: 520px;
+    margin-top: 18px;
+  }
+  .hero-s .search {
+    margin-top: 6px;
+  }
+  .hero-s .hero-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 36px), transparent);
+  }
+  @media (max-width: 960px) {
+    .hero.hero-s {
+      justify-content: flex-start;
+      padding: 40px 0 0;
+    }
+    .hero-s .hero-stage {
+      height: clamp(300px, 84vw, 380px);
     }
   }
   /* Reel hero: the same studio grid behind it, standing still */

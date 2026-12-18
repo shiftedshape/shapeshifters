@@ -1,4 +1,4 @@
-// Items for the home hero (Orbit Ring, Canvas Drift or Shift Reel): product covers with the badge label,
+// Items for the home hero (Stage Board, Orbit Ring, Canvas Drift or Shift Reel): product covers with the badge label,
 // file name and link used by the selection frame. Settings: Pages CMS → Site settings → Hero.
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
@@ -31,7 +31,7 @@ export function settingsFrom<T extends Record<string, unknown>>(defaults: T, sav
 
 const s = site as Record<string, any>;
 export const heroSettings = settingsFrom(
-  { style: 'ring', grid: 'dots', gridSize: 48, gridOpacity: 0.045, gridMoves: false },
+  { style: 'stage', grid: 'dots', gridSize: 48, gridOpacity: 0.045, gridMoves: false },
   s.hero,
 );
 // The selection settings used to live in heroReel; those still count where the new group is empty
