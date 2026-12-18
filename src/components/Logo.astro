@@ -1,12 +1,14 @@
 ---
+// Shapeshifters brand mark: the S/A mark (a nod to the Affinity mark, same build) on a rounded
+// app-icon tile. Tile and mark colours follow --logo-tile / --logo-mark (lime and ink by default).
+// The plain mark lives in public/brand/shapeshifters-mark.svg; the favicon is public/favicon.svg.
 interface Props {
   size?: number;
 }
 const { size = 34 } = Astro.props;
 ---
 
-<svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true">
-  <rect x="2" y="8" width="20" height="20" rx="4" fill="var(--lilac)"></rect>
-  <circle cx="21" cy="13" r="11" fill="var(--lime)" fill-opacity="0.9"></circle>
-  <circle cx="21" cy="13" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"></circle>
+<svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true" class="logo-mark">
+  <rect width="34" height="34" rx="8.5" fill="var(--logo-tile, var(--lime))"></rect>
+  <svg x="6.00" y="6.39" width="22" height="21.22" viewBox="0 0 766 739"><path transform="matrix(-0.878547 0 0 0.756745 810.560 -2.018)" d="M389.029,758.509C300.556,763.178 276.549,694.646 307.608,619.208C363.627,483.143 593.922,428.888 662.536,376.092C793.045,275.669 813.663,174.392 795.451,117.06C769.082,34.048 688.377,2.674 490.375,2.667L90.192,5.309C90.192,5.309 89.33,296.879 89.107,372.443C89.097,375.561 90.663,378.395 93.108,379.687C95.552,380.978 98.422,380.486 100.441,378.429C321.65,156.057 708.065,85.626 708.065,184.884C708.067,473.224 51.388,247.486 51.386,746.339C51.385,928.932 162.725,978.339 320.003,978.339C455.427,978.339 565.825,919.485 611.029,855.379C703.153,724.733 767.465,628.579 810.816,537.828L856.476,537.828C856.464,537.855 692.243,962.098 692.243,962.098L922.614,962.098C922.614,962.098 901.818,455.308 899.021,387.134C898.847,382.906 895.845,379.583 892.199,379.582C878.487,379.582 846.968,379.582 835.61,379.582C833.05,379.582 830.706,381.244 829.536,383.887C706.952,660.388 527.733,758.509 391.307,758.509L389.029,758.509Z" fill="var(--logo-mark, var(--ink))"></path></svg>
 </svg>
