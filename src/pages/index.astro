@@ -6,7 +6,7 @@ import JoinBlock from '../components/JoinBlock.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import HeroReel from '../components/HeroReel.astro';
 import HeroDrift from '../components/HeroDrift.astro';
-import { heroSettings } from '../lib/heroItems';
+import { heroSettings, settingsFrom } from '../lib/heroItems';
 import Ticker from '../components/Ticker.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
@@ -60,15 +60,19 @@ const reelHorizontal = (site as { heroReel?: { direction?: string } }).heroReel?
 // Hero style: "canvas" = infinite design-studio canvas (Canvas Drift), "reel" = Shift Reel
 const heroCanvas = heroSettings.style !== 'reel';
 const heroGrid = heroSettings.grid;
+// What sits behind the headline on the canvas hero: glass = frosted blur, wash = soft ground colour, none
+const copyBack = settingsFrom({ copyBackdrop: 'glass', glassBlur: 16 }, (site as Record<string, any>).heroCanvas);
+const backdrop = ['glass', 'wash', 'none'].includes(copyBack.copyBackdrop) ? copyBack.copyBackdrop : 'glass';
 const headline = site.headline ?? { before: 'Assets for designers who', highlight: 'switched.', after: '', color: 'lime' };
 ---
 
 <Base>
   <section
-    class:list={['hero', heroCanvas ? 'hero-d' : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && heroGrid !== 'none' && `grid-${heroGrid}`]}
-    style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%`}
+    class:list={['hero', heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && heroGrid !== 'none' && `grid-${heroGrid}`]}
+    style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%; --glass-blur: ${Math.max(0, Math.min(60, copyBack.glassBlur))}px`}
   >
     {heroCanvas && <div class="hero-stage"><HeroDrift /></div>}
+    {heroCanvas && backdrop === 'glass' && <div class="hero-glass" aria-hidden="true" />}
     <div class:list={['hero-copy', (reelHorizontal || heroCanvas) && 'wrap']}>
       <p class="pill pill-lilac eyebrow">For Affinity designers</p>
       <h1>
@@ -368,8 +372,9 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     }
   }
   /* Canvas hero: the canvas fills the hero, the copy sits on it at the left. Every thumb sits fully on
-     top of the grid; a soft wash of the ground colour behind the copy keeps the text readable.
-     Phones: copy first, canvas below. */
+     top of the grid, most of them on the right (they thin out behind the copy). Behind the copy: a
+     frosted glass blur with feathered edges (back-glass) or a soft wash of the ground colour
+     (back-wash). Phones: copy first, canvas below. */
   .hero.hero-d {
     position: relative;
     display: flex;
@@ -388,7 +393,7 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
   }
   .hero-d .hero-copy {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
     pointer-events: none;
   }
@@ -396,7 +401,7 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
     pointer-events: auto;
     position: relative;
   }
-  .hero-d .hero-copy::before {
+  .hero-d.back-wash .hero-copy::before {
     content: '';
     position: absolute;
     left: calc(var(--gutter) - 220px);
@@ -411,12 +416,32 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
       transparent
     );
   }
+  /* Glass: runs from the hero's left edge to just past the copy, feathered on every open edge, so
+     there is no hard panel line; the thumbs behind it go soft and quiet */
+  .hero-glass {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter) + 860px);
+    pointer-events: none;
+    background: color-mix(in srgb, var(--ground) 38%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    --feather-x: linear-gradient(to right, #000 calc(100% - 300px), transparent);
+    --feather-y: linear-gradient(to bottom, transparent, #000 90px, #000 calc(100% - 130px), transparent);
+    -webkit-mask-image: var(--feather-x), var(--feather-y);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--feather-x), var(--feather-y);
+    mask-composite: intersect;
+  }
   .hero-d h1 {
     max-width: 760px;
     font-size: clamp(44px, 5.5vw, 86px);
   }
-  .hero-d .hl-line,
-  .hero-d .lede {
+  .hero-d.back-wash .hl-line,
+  .hero-d.back-wash .lede {
     text-shadow: 0 0 28px var(--ground), 0 0 3px var(--ground);
   }
   .hero-d .search {
@@ -432,7 +457,8 @@ const headline = site.headline ?? { before: 'Assets for designers who', highligh
       min-height: 0;
       padding: 40px 0 0;
     }
-    .hero-d .hero-copy::before {
+    .hero-d .hero-copy::before,
+    .hero-glass {
       display: none;
     }
     .hero-d .hero-stage {

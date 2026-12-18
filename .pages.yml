@@ -581,6 +581,28 @@ content:
             type: number
             description: Scrolling gives the drift a push in the scroll direction. 0 = off. Default 1.
             options: { min: 0, max: 3 }
+          - name: thin
+            label: Fewer covers behind the headline
+            type: number
+            description: Share of covers that fade out on the left, behind the text, so most sit on the right. 0 = even spread, 1 = left side empty. Default 0.7.
+            options: { min: 0, max: 1 }
+          - name: copyBackdrop
+            label: Behind the headline
+            type: select
+            description: Glass = a frosted blur with soft edges. Wash = a soft haze of the background colour. None = nothing. Default Glass.
+            options:
+              values:
+                - name: glass
+                  label: Glass blur
+                - name: wash
+                  label: Soft wash
+                - name: none
+                  label: None
+          - name: glassBlur
+            label: Glass blur (px)
+            type: number
+            description: How strong the glass blur is. Default 16.
+            options: { min: 0, max: 60 }
       - name: hiddenSections
         label: Hidden sections
         type: select

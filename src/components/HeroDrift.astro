@@ -1,7 +1,8 @@
 ---
 // The home hero as an infinite design-studio canvas (Canvas Drift): product covers scattered over
 // a moving design-tool grid, drifting slowly in a wandering direction, at slightly different depths.
-// Drag to pan and throw it. Hovering a cover selects it like in Affinity: outline, anchors, pivot,
+// Most covers sit on the right: they thin out behind the headline (`thin`), measured from the copy.
+// Drag a single cover to move or throw it. Hovering a cover selects it like in Affinity: outline, anchors, pivot,
 // and a badge + file name tag ([TEXTURES] grain-orbs.jpg) in lime or purple.
 // Decorative (aria-hidden); stands still for reduced motion.
 // Engine: public/demos/canvas-drift/canvas-drift.js. Settings: Pages CMS → Site settings → Hero,
@@ -12,7 +13,7 @@ import { heroItems, heroSelection, heroSettings, settingsFrom } from '../lib/her
 const motion = settingsFrom(
   {
     speed: 14, wander: 1, hoverSpeed: 0.15, parallax: 0.22, float: 1, cardMin: 170, cardMax: 280, rotate: 7, density: 1, radius: 10,
-    draggable: true, hoverScale: 1.14, tilt: 12, glare: 0.35, mouseParallax: 28, magnet: 0.6, scrollParallax: 0.3, scrollPush: 1,
+    draggable: true, thin: 0.7, hoverScale: 1.14, tilt: 12, glare: 0.35, mouseParallax: 28, magnet: 0.6, scrollParallax: 0.3, scrollPush: 1,
   },
   (site as Record<string, any>).heroCanvas,
 );
@@ -48,9 +49,26 @@ const options = {
     if (!items.length) continue;
     const o = JSON.parse(el.dataset.options || '{}');
     const small = matchMedia('(max-width: 960px)');
-    const sized = () => (small.matches ? { cardMin: Math.round(o.cardMin * 0.72), cardMax: Math.round(o.cardMax * 0.72), density: o.density * 1.2 } : { cardMin: o.cardMin, cardMax: o.cardMax, density: o.density });
-    const board = new CanvasDrift(el, { ...o, ...sized(), items });
-    small.addEventListener('change', () => board.setOptions(sized()));
+    // with a quiet left side, add covers so the right side stays as full as before
+    const sized = () => (small.matches ? { cardMin: Math.round(o.cardMin * 0.72), cardMax: Math.round(o.cardMax * 0.72), density: o.density * 1.2 } : { cardMin: o.cardMin, cardMax: o.cardMax, density: o.density * (1 + 0.9 * (o.thin || 0)) });
+    // the quiet side runs up to the right edge of the headline, search and lede
+    const copy = el.closest('.hero')?.querySelector('.hero-copy');
+    const quiet = () => {
+      if (small.matches || !copy || !o.thin) return { thin: 0 };
+      const box = el.getBoundingClientRect();
+      let right = 0;
+      for (const c of copy.children) {
+        const r = c.getBoundingClientRect();
+        if (r.width) right = Math.max(right, r.right - box.left);
+      }
+      if (!right || !box.width) return { thin: o.thin };
+      return { thin: o.thin, thinFrom: Math.max(0, (right - 300) / box.width), thinTo: Math.min(1, (right + 80) / box.width) };
+    };
+    const board = new CanvasDrift(el, { ...o, ...sized(), ...quiet(), items });
+    small.addEventListener('change', () => board.setOptions({ ...sized(), ...quiet() }));
+    let t;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => board.setOptions(quiet()), 150); }, { passive: true });
+    document.fonts?.ready.then(() => board.setOptions(quiet()));
   }
 </script>
 

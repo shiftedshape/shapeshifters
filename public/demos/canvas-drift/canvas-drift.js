@@ -1,5 +1,5 @@
 /*!
- * Canvas Drift v1.1 — infinite design-studio canvas
+ * Canvas Drift v1.2 — infinite design-studio canvas
  * Shapeshifters · shapeshifters.supply
  *
  * Thumbnails scattered over an endless canvas that drifts slowly in a wandering direction,
@@ -38,6 +38,10 @@ const DEFAULTS = {
   scrollParallax: 0.3,     // layers move at different speeds while the page scrolls
   scrollPush: 1,           // scrolling gives the drift a push in the scroll direction
   intro: true,             // thumbs drop in on load
+  // a quieter side (e.g. behind a headline): thumbs thin out towards the left edge
+  thin: 0,                 // share of thumbs that fade away at the left (0 = even spread, 1 = left side empty)
+  thinFrom: 0.3,           // fraction of the width: fully thinned left of this…
+  thinTo: 0.65,            // …and full density right of this
   // layout
   cardMin: 170,            // css px, thumb widths are random in [cardMin, cardMax]
   cardMax: 280,
@@ -192,6 +196,7 @@ export default class CanvasDrift {
       order.push(...pass);
     }
     const prev = this.cards; this.cards = [];
+    const kr = rng(o.seed * 7919 + 3); // separate stream: changing `thin` never reshuffles the layout
     const frag = document.createDocumentFragment();
     for (let k = 0; k < n; k++) {
       const cx = k % cols, cy = Math.floor(k / cols);
@@ -205,6 +210,7 @@ export default class CanvasDrift {
         x: (cx + 0.5 + (r() - 0.5) * 0.5) * cell, y: (cy + 0.5 + (r() - 0.5) * 0.5) * cell,
         width, depth: 1 + (r() * 2 - 1) * o.parallax,
         rot: (r() * 2 - 1) * o.rotate, ph: r() * 6.283, fq: 0.6 + r() * 0.5, hov: 0,
+        keep: kr() * 0.8, wv: 1,
         delay: Math.min(0.9, k * 0.03) + r() * 0.2, glare: el._glare, front: 0, vx: 0, vy: 0, sx: 0, sy: 0, sw: 0, sh: 0, sr: 0, ss: 1,
       });
     }
@@ -322,7 +328,7 @@ export default class CanvasDrift {
       const [x, y] = pos(e), hit = this._pick(x, y), mode = this.o.drag;
       if (mode === 'none' || (mode === 'cards' && hit < 0)) { this._down = { hit, x, y, t0: performance.now() }; return; }
       this.drag = { id: e.pointerId, x, y, t: performance.now(), vx: 0, vy: 0, dist: 0, hit, card: mode === 'cards' ? hit : -1, t0: performance.now() };
-      if (mode === 'cards') { const c = this.cards[hit]; c.vx = c.vy = 0; c.front = ++this.front; }
+      if (mode === 'cards') { const c = this.cards[hit]; c.vx = c.vy = 0; c.front = ++this.front; c.keep = 0; }
       else this.throw = [0, 0];
       try { el.setPointerCapture(e.pointerId); } catch {}
       el.classList.add('is-drag');
@@ -361,7 +367,7 @@ export default class CanvasDrift {
     let best = -1, bz = -1;
     for (let k = 0; k < this.cards.length; k++) {
       const c = this.cards[k];
-      if (!c.vis) continue;
+      if (!c.vis || c.wv < 0.5) continue;
       const a = -c.sr * Math.PI / 180, dx = x - c.sx, dy = y - c.sy;
       const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
       if (Math.abs(lx) <= c.sw * c.ss / 2 && Math.abs(ly) <= c.sh * c.ss / 2 && c.zs > bz) { bz = c.zs; best = k; }
@@ -437,8 +443,17 @@ export default class CanvasDrift {
         c.gx = clamp(lx, -1, 1); c.gy = clamp(ly, -1, 1);
       }
       c.tx = (c.tx || 0) + (tx - (c.tx || 0)) * e(10); c.ty = (c.ty || 0) + (ty - (c.ty || 0)) * e(10);
-      let s = 1 + c.hov * (o.hoverScale - 1), op = 1;
-      if (intro) { const p = (age - c.delay) / 0.7; s *= 0.86 + 0.14 * outBack(p); op = outCubic(p * 1.4); }
+      // thinning: a card fades and sinks a little as it drifts into the quiet side
+      let wv = 1;
+      if (o.thin > 0) {
+        const a = o.thinFrom * this.w, b = Math.max(a + 1, o.thinTo * this.w), u = clamp((x - a) / (b - a), 0, 1);
+        const dens = 1 - clamp(o.thin, 0, 1) * (1 - u * u * (3 - 2 * u));
+        wv = clamp((dens - c.keep) / 0.2, 0, 1);
+      }
+      if (c.hov > 0.01 || dragging) wv = Math.max(wv, c.wv);
+      c.wv = c.wvSet ? c.wv + (wv - c.wv) * e(5) : wv; c.wvSet = true;
+      let s = (1 + c.hov * (o.hoverScale - 1)) * (0.92 + 0.08 * c.wv), op = c.wv;
+      if (intro) { const p = (age - c.delay) / 0.7; s *= 0.86 + 0.14 * outBack(p); op *= outCubic(p * 1.4); }
       c.sx = x; c.sy = y; c.sw = w; c.sh = hgt; c.sr = r; c.ss = s;
       c.vis = x > -w && x < this.w + w && y > -hgt && y < this.h + hgt && op > 0.05;
       if (!c.vis && c.hidden) continue;
