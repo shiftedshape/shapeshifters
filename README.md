@@ -21,7 +21,7 @@ npm run build    # outputs to dist/
 | `src/content/tutorials/` | One Markdown file per tutorial |
 | `src/content/tools/` | One YAML file per tool on the Tools page |
 | `src/data/site.json` | Announcement bar, pricing plans, FAQ, Discord and all-access links |
-| `src/styles/global.css` | Brand tokens: change `--lime`, `--lilac` and `--ink` here to restyle everything |
+| `src/styles/global.css` | Brand tokens (lime is now mint `#5ef8b0`): change `--lime`, `--lilac` and `--ink` here to restyle everything |
 | `public/images/` | Uploaded images (Pages CMS puts uploads here) |
 | `.pages.yml` | Pages CMS configuration |
 
@@ -67,12 +67,24 @@ Web products (WebGL effects, Framer components, code) have three extra fields in
 
 ## Home hero
 
-The home hero is **Shift Reel** (`src/components/HeroReel.astro`): every product's cover image
-drifts in two lanes that run in opposite directions, the full height of the screen. Hover wakes the
-lens, drag to throw it. It picks up new product covers by itself. The engine is the same file the
-product demo uses (`public/demos/shift-reel/shift-reel.js`). The previous hero, the Affinity-style
-canvas, is still in `src/components/HeroCanvas.astro`: swap the import in `src/pages/index.astro`
-to bring it back.
+Pick the hero in Pages CMS → Site settings → **Hero (home page)** → Hero style: `ring` (Orbit Ring,
+the default: covers slowly turning around the search bar, selection frame with handles on hover),
+`stage`, `canvas` or `reel`. Each style has its own settings group.
+
+**Your own images:** Site settings → **Hero images**. Add images (landscape, about 3:2) with an
+optional badge label, file name and link. "Show in the hero": `own` = only your images (an empty
+list falls back to the product covers), `mix` = your images first, then product covers, `products`
+= covers only. Works for ring, canvas and reel; the stage places products by name in Hero board.
+
+Under the hero sits the **bento** of new & featured products (Site settings → Home bento: pick up
+to six products, the first gets the big tile; empty = the products marked "Show on homepage").
+The ticker closes the page, right above the footer.
+
+## Sidebar
+
+`src/components/Sidebar.astro`: a light paper rail with a halftone fade at the bottom
+(`public/brand/rail-halftone.svg`) and the print version of the S mark
+(`public/brand/shapeshifters-mark-print-*.webp`). It stays light in dark mode.
 
 ## Buttons and ticker
 

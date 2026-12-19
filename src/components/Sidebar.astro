@@ -1,14 +1,13 @@
 ---
 /*
  * Sidebar navigation.
- * Desktop: a slim dark icon rail on the left that opens over the page when you hover it (or tab into it).
+ * Desktop: a slim light icon rail (paper with a soft halftone fade at the bottom) on the left that opens over the page when you hover it (or tab into it).
  * The pin button keeps it open and moves the page over; that choice is remembered in this browser.
- * Phones and tablets: a light top bar with a Menu button that slides the same sidebar in as a drawer.
- * Icons are one colour: grey, lilac on hover, lime for the page you are on.
+ * Phones and tablets: a light top bar (light in both themes, like the rail) with a Menu button that slides the same sidebar in as a drawer.
+ * Icons are one colour: grey, purple on hover, ink on a mint chip for the page you are on.
  * The theme switch at the bottom sets data-theme on <html> for the whole site (see Base.astro and global.css).
  */
 import { getCollection } from 'astro:content';
-import Logo from './Logo.astro';
 import site from '../data/site.json';
 import {
   categories,
@@ -94,6 +93,9 @@ const learnGroup: Group = {
 const groups = [...shopGroups, learnGroup];
 const liveTotal = products.filter((p) => !p.data.comingSoon).length;
 
+// Brand mark: the halftone print version of the S mark (made for light backgrounds)
+const mark = { src: '/brand/shapeshifters-mark-print-96.webp', srcset: '/brand/shapeshifters-mark-print-96.webp 96w, /brand/shapeshifters-mark-print-192.webp 192w' };
+
 const here = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const allAccess = site.allAccess.live
   ? { title: 'All-access', text: 'Every pack, current and new.', cta: 'Get all-access', href: '/#pricing' }
@@ -105,7 +107,7 @@ const allAccess = site.allAccess.live
 
 <!-- Phones and tablets: light top bar -->
 <div class="topbar">
-  <a href="/" class="tb-brand"><Logo size={30} /><span>{site.name}</span></a>
+  <a href="/" class="tb-brand"><img class="mark" src={mark.src} srcset={mark.srcset} sizes="38px" width="38" height="38" alt="" /><span>{site.name}</span></a>
   <button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-rail" data-rail-open>
     <span class="bars" aria-hidden="true"><i></i><i></i></span>
     Menu
@@ -118,7 +120,7 @@ const allAccess = site.allAccess.live
   <div class="panel">
     <div class="rail-head">
       <a href="/" class="brand" aria-label={`${site.name} home`}>
-        <Logo size={28} />
+        <img class="mark" src={mark.src} srcset={mark.srcset} sizes="38px" width="38" height="38" alt="" />
         <span class="label">{site.name}</span>
       </a>
       <button type="button" class="icon-btn pin" aria-pressed="false" data-rail-pin>
@@ -318,18 +320,21 @@ const allAccess = site.allAccess.live
 </script>
 
 <style>
-  /* ---- sizes and the colours only the sidebar uses (the rail is dark in both themes) ---- */
+  /* ---- sizes and the colours only the sidebar uses (the rail is light paper in both themes) ---- */
   :global(:root) {
     --rail: 60px;
     --rail-open: 240px;
-    --rail-bg: #141414;
-    --rail-raised: #1f1f1f;
-    --rail-hover: #222222;
-    --rail-line: #2a2a2a;
-    --rail-text: #d9d9d9;
-    --rail-muted: #8a8a8a;
-    --rail-hover-icon: var(--lilac);
-    --rail-active-icon: var(--lime);
+    --rail-bg: #fbfaf6;
+    --rail-raised: #ffffff;
+    --rail-hover: #efede5;
+    --rail-line: #e3e0d6;
+    --rail-text: #2b2b2b;
+    --rail-strong: #151515;
+    --rail-muted: #7d7b73;
+    --rail-dots: rgb(21 21 21 / 0.13);
+    --rail-hover-icon: #7b55f0;
+    --rail-active-icon: #151515;
+    --rail-active-bg: color-mix(in srgb, var(--lime) 34%, #ffffff);
   }
 
   /* Desktop: the page sits to the right of the rail, or of the whole sidebar when it is pinned */
@@ -352,6 +357,7 @@ const allAccess = site.allAccess.live
     color: var(--rail-text);
     border-right: 1px solid var(--rail-line);
     overflow: hidden;
+    isolation: isolate;
     /* closing waits a moment, so brushing past the edge doesn't snap it shut */
     transition:
       width 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s,
@@ -363,19 +369,40 @@ const allAccess = site.allAccess.live
     display: flex;
     flex-direction: column;
   }
+  /* Halftone: an ink dot screen whose dots grow towards the bottom (public/brand/rail-halftone.svg,
+     a 12px tile that repeats sideways), kept faint; plus a very light flat screen behind the head */
+  .rail::before,
+  .rail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .rail::before {
+    top: auto;
+    height: 440px;
+    background: url('/brand/rail-halftone.svg') left bottom / 12px 440px repeat-x;
+    opacity: 0.13;
+  }
+  .rail::after {
+    background: radial-gradient(circle at center, var(--rail-dots) 0.8px, transparent 1.3px) 0 0 / 6px 6px;
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 120px);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 120px);
+  }
 
   /* open: hover (after a short pause), keyboard focus, pinned */
   @media (min-width: 1024px) {
     @media (hover: hover) {
       .rail:hover {
         width: var(--rail-open);
-        box-shadow: 24px 0 60px rgb(0 0 0 / 0.28);
+        box-shadow: 18px 0 50px rgb(0 0 0 / 0.12);
         transition-delay: 0.08s;
       }
     }
     .rail:focus-within {
       width: var(--rail-open);
-      box-shadow: 24px 0 60px rgb(0 0 0 / 0.28);
+      box-shadow: 18px 0 50px rgb(0 0 0 / 0.12);
       transition-delay: 0s;
     }
     :global(html[data-rail='pinned']) .rail {
@@ -419,8 +446,8 @@ const allAccess = site.allAccess.live
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 64px;
-    padding: 0 10px 0 16px;
+    height: 68px;
+    padding: 0 10px 0 11px;
     flex: none;
   }
   .brand {
@@ -429,7 +456,7 @@ const allAccess = site.allAccess.live
     gap: 10px;
     min-width: 0;
     margin-right: auto;
-    color: #fff;
+    color: var(--rail-strong);
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 700;
@@ -437,13 +464,18 @@ const allAccess = site.allAccess.live
     letter-spacing: -0.02em;
     border-radius: 10px;
   }
-  .brand :global(svg) {
-    width: 28px;
-    height: 28px;
-    stroke: none;
+  .mark {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
   .brand:hover {
-    color: #fff;
+    color: var(--rail-strong);
+  }
+  .brand:hover .mark {
+    transform: rotate(-6deg) scale(1.06);
   }
   .icon-btn {
     display: grid;
@@ -516,7 +548,7 @@ const allAccess = site.allAccess.live
     color: var(--rail-hover-icon);
   }
   .search:focus-within {
-    border-color: var(--lime);
+    border-color: var(--rail-strong);
     color: var(--rail-text);
   }
   @media (min-width: 1024px) {
@@ -540,7 +572,7 @@ const allAccess = site.allAccess.live
     border: 0;
     outline: 0;
     background: none;
-    color: #fff;
+    color: var(--rail-strong);
     font: inherit;
     font-size: 14px;
   }
@@ -612,13 +644,13 @@ const allAccess = site.allAccess.live
   }
   .row:hover {
     background: var(--rail-hover);
-    color: #fff;
+    color: var(--rail-strong);
   }
   .row[aria-current='page'] {
-    background: var(--rail-raised);
-    color: #fff;
+    color: var(--rail-strong);
+    font-weight: 600;
   }
-  /* one-colour icons: grey, lilac on hover, lime for the current page */
+  /* one-colour icons: grey, purple on hover, ink on the mint chip for the current page */
   .ico {
     display: grid;
     place-items: center;
@@ -633,6 +665,9 @@ const allAccess = site.allAccess.live
   }
   .row[aria-current='page'] .ico {
     color: var(--rail-active-icon);
+    background: var(--lime);
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
   }
   .label {
     min-width: 0;
@@ -732,8 +767,9 @@ const allAccess = site.allAccess.live
     color: var(--rail-hover-icon);
   }
   .sub a[aria-current='page'] {
-    color: var(--rail-active-icon);
-    background: var(--rail-raised);
+    color: var(--rail-strong);
+    background: var(--rail-active-bg);
+    font-weight: 600;
   }
   .sub .off {
     color: var(--rail-muted);
@@ -745,8 +781,8 @@ const allAccess = site.allAccess.live
     font-weight: 600;
     padding: 2px 7px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--lilac) 18%, transparent);
-    color: var(--lilac);
+    background: color-mix(in srgb, var(--lilac) 40%, transparent);
+    color: #4b3a8c;
   }
   .sub .all {
     color: var(--rail-muted);
@@ -760,6 +796,13 @@ const allAccess = site.allAccess.live
     gap: 8px;
     padding: 8px 10px 12px;
     border-top: 1px solid var(--rail-line);
+  }
+  /* the theme switch is the only control that sits on the dots: give it a solid face */
+  .rail-foot .theme {
+    background: color-mix(in srgb, var(--rail-bg) 70%, transparent);
+  }
+  .rail-foot .theme:hover {
+    background: var(--rail-hover);
   }
   .theme .ico svg {
     width: 19px;
@@ -797,11 +840,11 @@ const allAccess = site.allAccess.live
       background-color 0.15s ease;
   }
   .theme[aria-checked='true'] .knob {
-    background: var(--lime);
+    background: var(--ink);
   }
   .theme[aria-checked='true'] .knob i {
     transform: translateX(12px);
-    background: var(--ink);
+    background: var(--lime);
   }
 
   .promo-slot {
@@ -812,7 +855,8 @@ const allAccess = site.allAccess.live
     position: relative;
     padding: 12px 12px 10px;
     border-radius: 14px;
-    background: #f7f6f1;
+    background: #ffffff;
+    border: 1.5px solid var(--ink);
     opacity: 0;
     transform: translateY(6px);
     visibility: hidden;
@@ -869,6 +913,7 @@ const allAccess = site.allAccess.live
     border-radius: 50%;
     background: var(--lime);
     color: var(--ink);
+    border: 1.5px solid var(--ink);
     transition: opacity 0.12s ease 0.1s;
   }
   .promo-mini svg {
@@ -921,7 +966,7 @@ const allAccess = site.allAccess.live
     transform: none;
   }
 
-  /* ---- top bar: phones and tablets only, follows the theme ---- */
+  /* ---- top bar: phones and tablets only, light paper like the rail ---- */
   .topbar {
     display: none;
   }
@@ -947,9 +992,10 @@ const allAccess = site.allAccess.live
       gap: 16px;
       height: 64px;
       padding: 0 var(--gutter);
-      background: color-mix(in srgb, var(--ground) 90%, transparent);
+      background: color-mix(in srgb, var(--rail-bg) 92%, transparent);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--rail-line);
+      color: var(--rail-strong);
     }
     .tb-brand {
       display: flex;
@@ -960,6 +1006,7 @@ const allAccess = site.allAccess.live
       font-weight: 700;
       font-size: 20px;
       letter-spacing: -0.02em;
+      color: var(--rail-strong);
     }
     .tb-menu {
       display: inline-flex;
@@ -967,10 +1014,10 @@ const allAccess = site.allAccess.live
       gap: 10px;
       min-height: 44px;
       padding: 0 16px;
-      border: 1.5px solid var(--text);
+      border: 1.5px solid var(--rail-strong);
       border-radius: 999px;
-      background: var(--paper);
-      color: var(--text);
+      background: #ffffff;
+      color: var(--rail-strong);
       font: inherit;
       font-weight: 600;
       cursor: pointer;

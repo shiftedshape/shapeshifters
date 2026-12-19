@@ -14,6 +14,19 @@
     "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",
     "link": "/products/free-starter-pack/"
   },
+  "bento": {
+    "show": true,
+    "kicker": "Fresh from the studio",
+    "title": "New & featured",
+    "products": [
+      "acid-smudge-fx",
+      "offset-fx",
+      "glow-flow-fx",
+      "texture-bundle",
+      "vintage-film-fx",
+      "light-leak-fx"
+    ]
+  },
   "showcase": {
     "show": true,
     "kicker": "Before / after",
@@ -27,11 +40,15 @@
     "linkText": "See Acid Smudge FX"
   },
   "hero": {
-    "style": "stage",
+    "style": "ring",
     "grid": "dots",
     "gridSize": 48,
     "gridOpacity": 0.045,
     "gridMoves": false
+  },
+  "heroImages": {
+    "use": "own",
+    "items": []
   },
   "heroSelection": {
     "enabled": true,
@@ -44,7 +61,7 @@
     ],
     "colors": [
       "#9B6BFF",
-      "#C6F432"
+      "#5EF8B0"
     ],
     "labelSize": 13,
     "uppercase": true,
@@ -235,7 +252,7 @@
     "showTitle": true,
     "showSize": false,
     "handles": "bezier",
-    "selectionColor": "#C6F432",
+    "selectionColor": "#5EF8B0",
     "linkOnClick": false
   },
   "checkoutOverlay": true,

@@ -407,6 +407,28 @@ content:
           - name: link
             label: Link
             type: string
+      - name: bento
+        label: Home bento (new & featured)
+        type: object
+        description: The grid of products right under the hero. The first product gets the big tile. Empty list = the products marked "Show on homepage", then the newest live packs. Up to 6; only products with a cover image that are on sale show.
+        fields:
+          - name: show
+            label: Show the bento
+            type: boolean
+          - name: kicker
+            label: Small heading
+            type: string
+          - name: title
+            label: Heading
+            type: string
+          - name: products
+            label: Products
+            type: reference
+            list: true
+            options:
+              collection: products
+              value: "{name}"
+              label: "{primary}"
       - name: showcase
         label: Before / after on the home page
         type: object
@@ -470,6 +492,40 @@ content:
             label: Grid moves with the canvas
             type: boolean
             description: Off = the grid stays put and the covers drift over it.
+      - name: heroImages
+        label: Hero images
+        type: object
+        description: Your own images for the hero carousel (all hero styles except stage, which places products by name in Hero board). Landscape images around 3:2 look best; webp or jpg, about 800 px wide.
+        fields:
+          - name: use
+            label: Show in the hero
+            type: select
+            description: own = only the images below (empty list = the product covers). mix = the images below first, then the product covers. products = only the product covers.
+            options:
+              values: [own, mix, products]
+          - name: items
+            label: Images
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Image
+                type: image
+              - name: title
+                label: Title / alt text
+                type: string
+              - name: label
+                label: Badge label
+                type: string
+                description: Badge on the selection frame when hovered, e.g. Textures. Empty = the Hero selection labels list.
+              - name: file
+                label: File name
+                type: string
+                description: Shown next to the badge, e.g. poster-mockup.af. Empty = the image's file name.
+              - name: link
+                label: Link
+                type: string
+                description: Optional, e.g. /products/acid-smudge-fx/. Opens on click when "Click opens the product" is on in Hero selection frame.
       - name: heroSelection
         label: Hero selection frame
         type: object
@@ -487,7 +543,7 @@ content:
             label: Colours
             type: string
             list: true
-            description: Hex colours, one per label in order (repeating). Default #9B6BFF (purple), #C6F432 (lime). Badge text turns white or black to match.
+            description: Hex colours, one per label in order (repeating). Default #9B6BFF (purple), #5EF8B0 (lime). Badge text turns white or black to match.
           - name: labelSize
             label: Badge text size (px)
             type: number
@@ -944,7 +1000,7 @@ content:
           - name: selectionColor
             label: Selection colour
             type: string
-            description: Hex colour of the frame and tags. Default #C6F432 (lime).
+            description: Hex colour of the frame and tags. Default #5EF8B0 (lime).
           - name: linkOnClick
             label: Click opens the product
             type: boolean
