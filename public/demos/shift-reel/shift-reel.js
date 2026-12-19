@@ -766,7 +766,7 @@ export default class ShiftReel {
       const f = this.selEl;
       f.style.setProperty('--sr-sel', col);
       f.style.setProperty('--sr-text', o.selectionText || (bright ? '#151515' : '#fff'));
-      f.style.setProperty('--sr-file', lightGround && bright ? `color-mix(in srgb, ${col} 45%, ${ink})` : col);
+      f.style.setProperty('--sr-file', lightGround && bright ? ink : col);
     }
     const [tl, tr, br, bl] = corners;
     const tagIn = outCubic((ft - 0.16) / 0.3);

@@ -58,7 +58,7 @@ const DEFAULTS = {
   gridMoves: false,        // true = the grid pans with the canvas; false = it stays put and the thumbs drift over it
   // selection
   selection: true,
-  colors: ['#9B6BFF', '#C6F432'], // per label, in order: frame, handles' stroke, badge
+  colors: ['#9B6BFF', '#5EF8B0'], // per label, in order: frame, handles' stroke, badge
   labels: [],              // badge text, repeats in order over the items; an item's `label` wins
   labelSize: 13,           // css px of the badge text (the file name is a touch larger)
   uppercase: true,
