@@ -10,7 +10,7 @@
     "color": "lime"
   },
   "announcement": {
-    "show": false,
+    "show": true,
     "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",
     "link": "/products/free-starter-pack/"
   },
