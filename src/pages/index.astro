@@ -87,7 +87,7 @@ const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.styl
 
 <Base>
   <section
-    class:list={['hero', heroStage ? 'hero-r hero-s' : heroRing ? 'hero-r' : heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap', !heroCanvas && !heroRing && !heroStage && heroGrid !== 'none' && `grid-${heroGrid}`]}
+    class:list={['hero', heroStage ? 'hero-r hero-s' : heroRing ? 'hero-r' : heroCanvas ? ['hero-d', `back-${backdrop}`] : reelHorizontal ? 'hero-h' : 'wrap hero-v', !heroCanvas && !heroRing && !heroStage && heroGrid !== 'none' && `grid-${heroGrid}`]}
     style={`--hero-grid: ${heroSettings.gridSize}px; --hero-grid-op: ${Math.round(heroSettings.gridOpacity * 100)}%; --glass-blur: ${Math.max(0, Math.min(60, copyBack.glassBlur))}px`}
   >
     {heroStage && <div class="hero-stage"><HeroStage /></div>}
@@ -640,23 +640,55 @@ const hlStyle = ['frame', 'underline', 'outline', 'slab'].includes(headline.styl
       height: clamp(300px, 84vw, 380px);
     }
   }
-  /* Reel hero: the same studio grid behind it, standing still */
+  /* Reel hero: a soft design-canvas grid behind it, standing still. The grid runs edge to edge of the
+     page (not just the content column) and fades out towards the edges and the bottom, so it reads
+     as a canvas, not a box. */
   .hero[class*='grid-'] {
     --gl: color-mix(in srgb, currentColor var(--hero-grid-op), transparent);
     --gd: color-mix(in srgb, currentColor calc(var(--hero-grid-op) * 2.4), transparent);
+    position: relative;
+    isolation: isolate;
+  }
+  .hero[class*='grid-']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    pointer-events: none;
     background-size: var(--hero-grid) var(--hero-grid);
     background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 62% 78% at 38% 42%, #000 35%, rgb(0 0 0 / 0.4) 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 62% 78% at 38% 42%, #000 35%, rgb(0 0 0 / 0.4) 70%, transparent 100%);
   }
-  .hero.grid-lines,
-  .hero.grid-studio {
+  :global(main) {
+    overflow-x: clip;
+  }
+  .hero.grid-lines::before,
+  .hero.grid-studio::before {
     background-image: linear-gradient(to bottom, var(--gl) 1px, transparent 1px), linear-gradient(to right, var(--gl) 1px, transparent 1px);
   }
-  .hero.grid-studio {
+  .hero.grid-studio::before {
     background-image: radial-gradient(circle at 0.5px 0.5px, var(--gd) 1.4px, transparent 2px), linear-gradient(to bottom, var(--gl) 1px, transparent 1px), linear-gradient(to right, var(--gl) 1px, transparent 1px);
   }
-  .hero.grid-dots,
-  .hero.grid-cross {
+  .hero.grid-dots::before,
+  .hero.grid-cross::before {
     background-image: radial-gradient(circle at 1px 1px, var(--gd) 1.2px, transparent 1.8px);
+  }
+  /* Vertical reel: copy on the left (a bit wider, so the headline breaks in two), two lanes of covers
+     on the right running in opposite directions */
+  @media (min-width: 961px) {
+    .hero.hero-v {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+    }
+    .hero-v h1 {
+      font-size: clamp(48px, 5.2vw, 82px);
+      text-wrap: balance;
+    }
   }
   .eyebrow {
     margin: 0 0 20px;

@@ -67,14 +67,16 @@ Web products (WebGL effects, Framer components, code) have three extra fields in
 
 ## Home hero
 
-Pick the hero in Pages CMS → Site settings → **Hero (home page)** → Hero style: `ring` (Orbit Ring,
-the default: covers slowly turning around the search bar, selection frame with handles on hover),
-`stage`, `canvas` or `reel`. Each style has its own settings group.
+Pick the hero in Pages CMS → Site settings → **Hero (home page)** → Hero style. The default is
+`reel` with Hero reel → direction `vertical`: the copy on the left on a soft canvas grid (Hero →
+Background grid, `studio` at strength 0.05; it runs edge to edge and fades out), two lanes of
+covers on the right running in opposite directions, with the selection frame and handles on hover.
+Phones get one horizontal strip under the copy. Other styles: `ring`, `stage`, `canvas`.
 
 **Your own images:** Site settings → **Hero images**. Add images (landscape, about 3:2) with an
 optional badge label, file name and link. "Show in the hero": `own` = only your images (an empty
 list falls back to the product covers), `mix` = your images first, then product covers, `products`
-= covers only. Works for ring, canvas and reel; the stage places products by name in Hero board.
+= covers only. Works for reel, ring and canvas; the stage places products by name in Hero board.
 
 Under the hero sits the **bento** of new & featured products (Site settings → Home bento: pick up
 to six products, the first gets the big tile; empty = the products marked "Show on homepage").

@@ -40,10 +40,10 @@
     "linkText": "See Acid Smudge FX"
   },
   "hero": {
-    "style": "ring",
-    "grid": "dots",
+    "style": "reel",
+    "grid": "studio",
     "gridSize": 48,
-    "gridOpacity": 0.045,
+    "gridOpacity": 0.05,
     "gridMoves": false
   },
   "heroImages": {
@@ -222,7 +222,7 @@
     "smartGuides": false
   },
   "heroReel": {
-    "direction": "horizontal",
+    "direction": "vertical",
     "speed": 8,
     "hoverSpeed": 1,
     "idleEffect": 0.1,
