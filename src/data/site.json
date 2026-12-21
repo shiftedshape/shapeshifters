@@ -15,7 +15,7 @@
     "link": "/products/free-starter-pack/"
   },
   "bento": {
-    "show": true,
+    "show": false,
     "kicker": "Fresh from the studio",
     "title": "New & featured",
     "products": [
