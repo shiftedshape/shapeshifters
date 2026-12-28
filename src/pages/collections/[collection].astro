@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ShopListing from '../../components/ShopListing.astro';
-import JoinBlock from '../../components/JoinBlock.astro';
+import Listing from '../../components/Listing.astro';
 import { collectionsInfo, getProducts, type CollectionKey } from '../../lib/catalog';
 
 export function getStaticPaths() {
@@ -14,6 +13,5 @@ const products = await getProducts((p) => p.data.collection === key);
 ---
 
 <Base title={`${info.name} collection`} description={info.text}>
-  <ShopListing kicker="Collection" title={info.name} intro={info.text} products={products} active="" />
-  <JoinBlock />
+  <Listing title={`${info.name} <em>collection</em>`} intro={info.text} products={products} />
 </Base>

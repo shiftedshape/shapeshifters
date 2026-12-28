@@ -27,5 +27,3 @@ comingSoon: true
 order: 1
 ---
 A brand board you can fill in an afternoon: logo lockups, palette, type scale and usage examples.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

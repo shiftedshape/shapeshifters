@@ -52,6 +52,8 @@ specs:
 featured: true
 comingSoon: false
 order: 4
+tagline: "Smash it. Nothing breaks."
+cardImage: /images/cards/glass-burst-fx.jpg
 ---
 
 Glass Burst FX puts your photo behind real-looking patterned glass. Every lens, rib and tile bends its own piece of the photo, so it reads as glass instead of a filter. Cover the whole picture, or one side, the top, the bottom or a band with a clean straight glass edge.

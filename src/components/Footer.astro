@@ -1,80 +1,29 @@
 ---
 import site from '../data/site.json';
-const year = new Date().getFullYear();
 ---
 
-<footer class="wrap site-footer">
-  <div class="cols">
+<section class="band dark" id="join">
+  <div class="join">
     <div>
-      <div class="name">{site.name}</div>
-      <p>Design assets, resources and tutorials for Affinity. A Shifted Shape project.</p>
+      <h2>Shift the <em>ordinary.</em></h2>
+      <p>Get the free Starter Pack: one effect script and eight high-resolution textures. New drops follow by email.</p>
+      <form id="joinform" method="POST" action={`https://app.kit.com/forms/${site.forms.kitFormId}/subscriptions`}><input id="email" name="email_address" type="email" required autocomplete="email" placeholder="you@studio.com" aria-label="Email address" /><button class="btn lime">Send me the pack</button></form>
+      <p id="msg" role="status" class="mono">Unsubscribe whenever you like.</p>
     </div>
-    <nav aria-label="Shop">
-      <span>Shop</span>
-      <a href="/graphics/">Graphics</a>
-      <a href="/templates/">Templates</a>
-      <a href="/shop/">Everything</a>
-      <a href="/shop/?q=free">Freebies</a>
-    </nav>
-    <nav aria-label="Learn">
-      <span>Learn</span>
-      <a href="/learn/tutorials/">Tutorials</a>
-      <a href="/learn/cheat-sheets/">Cheat sheets</a>
-      <a href="/learn/tools/">Tools we use</a>
-      <a href="/collections/detach/">Switching from Adobe</a>
-    </nav>
-    <nav aria-label="Support">
-      <span>Support</span>
-      <a href="/license/">License</a>
-      <a href="mailto:hello@shapeshifters.supply">Contact</a>
-      {site.discordUrl && <a href={site.discordUrl}>Discord</a>}
-    </nav>
+    <div class="mo" aria-hidden="true">
+      <div class="r"><div class="o lime" style="color:#0c0c0d"><b>1</b></div><div class="d"><b>script</b></div></div>
+      <div class="r"><div class="c"><b>textures</b></div><div class="o purple"><b>8</b></div></div>
+      <div class="r"><div class="p"><b>free</b></div><div class="o lime"><svg viewBox="0 0 730 730" fill="#17182b"><use href="#s"/></svg></div></div>
+    </div>
   </div>
-  <div class="base">
-    <span>© {year} Shifted Shape</span>
-    <span>Some links on this site are affiliate links, marked as such.</span>
+</section>
+<footer class="dark">
+  <div class="cols">
+    <p>Handcrafted design resources for Affinity.<br>Real photos. No renders.</p>
+    <div><a href="/mockups/">Mockups</a><a href="/graphics/effects/">Scripts</a><a href="/graphics/textures/">Textures</a><a href="/shop/">Everything</a></div>
+    <div><a href="/about/">About</a><a href="/#plans">Pricing</a><a href="#join">Free starter pack</a><a href="/license/">Licence</a><a href="/learn/tools/">Tools we use</a></div>
+    <div><a href="mailto:hello@shapeshifters.supply">hello@shapeshifters.supply</a></div>
   </div>
+  <div class="giant" aria-hidden="true">shapeshifters</div>
+  <p class="mono">© {new Date().getFullYear()} Shapeshifters, a Shifted Shape project. Independent, and not affiliated with Affinity or Canva.</p>
 </footer>
-
-<style>
-  .site-footer {
-    padding-top: 88px;
-    padding-bottom: 40px;
-  }
-  .cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 32px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 22px;
-  }
-  p {
-    margin: 10px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-    max-width: 240px;
-  }
-  nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 15px;
-  }
-  nav span {
-    font-weight: 600;
-  }
-  .base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 20px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-</style>

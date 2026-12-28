@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ShopListing from '../../components/ShopListing.astro';
-import JoinBlock from '../../components/JoinBlock.astro';
+import Listing from '../../components/Listing.astro';
 import { sections, liveSections, getProducts, sectionOf, sectionTabs, type SectionKey } from '../../lib/catalog';
 
 export function getStaticPaths() {
@@ -15,6 +14,5 @@ const tabs = await sectionTabs(section);
 ---
 
 <Base title={info.label} description={info.intro}>
-  <ShopListing kicker={info.label} title={info.title} intro={info.intro} products={products} tabs={tabs} active="all" search placeholder={info.search} />
-  <JoinBlock />
+  <Listing title={info.title} intro={info.intro} products={products} tabs={tabs} active="all" />
 </Base>

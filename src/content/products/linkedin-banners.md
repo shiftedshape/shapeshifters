@@ -27,5 +27,3 @@ order: 4
 ---
 
 Profile and company banners that still look right on mobile.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

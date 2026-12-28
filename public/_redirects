@@ -38,3 +38,10 @@
 /products/shift-reel/   /shop/   302
 /products/fluid-logo    /shop/   302
 /products/fluid-logo/   /shop/   302
+
+# New design (December 2026): British spelling works too, and lessons that are still drafts lead to Learn
+/licence    /license/   301
+/licence/   /license/   301
+/learn/carousel-that-keeps-its-system/   /learn/   302
+/learn/first-week-in-affinity/           /learn/   302
+/learn/riso-print-any-photo/             /learn/   302

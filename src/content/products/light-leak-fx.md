@@ -46,6 +46,8 @@ specs:
 featured: false
 comingSoon: false
 order: 6
+tagline: "Leaks we won’t fix."
+cardImage: /images/cards/light-leak-fx.jpg
 ---
 
 Light Leak FX adds the light that old cameras let in. Nothing is pasted from a stock overlay: every leak, flare and glow is drawn fresh for your photo, as its own Screen layer, and Shuffle gives you a new one each time.

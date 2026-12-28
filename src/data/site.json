@@ -1,325 +1,102 @@
 {
   "name": "Shapeshifters",
-  "tagline": "Assets for designers who switched.",
-  "description": "Design resources for Affinity. Free and premium. Browser our one-click scripts, Affinity navite mockups, handmade brushes and bundles. Pay once and keep the files, or get all-access to our total library and all future releases. ",
-  "headline": {
-    "before": "Design resources & assets",
-    "highlight": "for Affinity.",
-    "text": "All our design assets are natively made for Affinity. Textures, effect scripts, custom mockups and graphics. Get all acces starting from €8 a month.",
-    "style": "outline",
-    "color": "lime"
-  },
-  "announcement": {
-    "show": false,
-    "text": "Free: an FX script + 8 hi-res textures. Get the Starter Pack →",
-    "link": "/products/free-starter-pack/"
-  },
-  "bento": {
-    "show": false,
-    "kicker": "Fresh from the studio",
-    "title": "New & featured",
-    "products": [
-      "acid-smudge-fx",
-      "offset-fx",
-      "glow-flow-fx",
-      "texture-bundle",
-      "vintage-film-fx",
-      "light-leak-fx"
-    ]
-  },
-  "showcase": {
-    "show": true,
-    "kicker": "Before / after",
-    "title": "One click in Affinity.",
-    "text": "Neon Sun from Acid Smudge FX: a two-colour neon grade with a glowing outline, prism streaks and glitch bars. Drag to compare.",
-    "after": "/images/showcase/after.webp",
-    "before": "/images/fx-photos/cyberpunk.webp",
-    "label": "Neon Sun",
-    "alt": "Neon Sun from Acid Smudge FX on a neon street at night",
-    "link": "/products/acid-smudge-fx/",
-    "linkText": "See Acid Smudge FX"
-  },
-  "hero": {
-    "style": "reel",
-    "grid": "studio",
-    "gridSize": 48,
-    "gridOpacity": 0.05,
-    "gridMoves": false
-  },
-  "heroImages": {
-    "use": "own"
-  },
-  "heroSelection": {
-    "enabled": true,
-    "labels": [
-      "Textures",
-      "Overlays",
-      "Effects",
-      "Brushes",
-      "Mockups"
-    ],
-    "colors": [
-      "#9B6BFF",
-      "#5EF8B0"
-    ],
-    "labelSize": 13,
-    "uppercase": true,
-    "showFile": true,
-    "handles": "round",
-    "tangents": false,
-    "pivot": false,
-    "showSize": false,
-    "linkOnClick": false
-  },
-  "heroStage": {
-    "layers": [
-      {
-        "product": "offset-fx",
-        "x": -7.5,
-        "y": 2.4,
-        "width": 22.5,
-        "rotation": 6,
-        "phone": "show"
-      },
-      {
-        "product": "texture-bundle",
-        "x": 35.8,
-        "y": 6.3,
-        "width": 13.8,
-        "rotation": 2,
-        "phone": "show"
-      },
-      {
-        "product": "grain-orbs",
-        "x": 71,
-        "y": 2,
-        "width": 19.5,
-        "rotation": -12,
-        "phone": "show"
-      },
-      {
-        "product": "glitch-halftone",
-        "x": -1.4,
-        "y": 63.4,
-        "width": 13,
-        "rotation": 0,
-        "phone": "hide"
-      },
-      {
-        "product": "free-starter-pack",
-        "x": 23,
-        "y": 75,
-        "width": 9.4,
-        "rotation": 5,
-        "phone": "show"
-      },
-      {
-        "product": "vintage-film-fx",
-        "x": 50.8,
-        "y": 75,
-        "width": 13.2,
-        "rotation": 2,
-        "phone": "show"
-      },
-      {
-        "product": "acid-smudge-fx",
-        "x": 76.7,
-        "y": 66,
-        "width": 18,
-        "rotation": -5,
-        "phone": "show"
-      },
-      {
-        "product": "glass-burst-fx",
-        "x": 104,
-        "y": 42.6,
-        "width": 16,
-        "rotation": 4,
-        "phone": "hide"
-      },
-      {
-        "product": "noise-gradients",
-        "x": -30,
-        "y": 30,
-        "width": 15.5,
-        "rotation": -4,
-        "phone": "hide"
-      },
-      {
-        "product": "light-leak-fx",
-        "x": 44,
-        "y": 102,
-        "width": 18,
-        "rotation": -2,
-        "phone": "hide"
-      }
-    ],
-    "rangeX": 0.3,
-    "rangeY": 0.2,
-    "ease": 2.6,
-    "depth": 0.25,
-    "invert": true,
-    "holdOnHover": 0.12,
-    "releaseTime": 1.1,
-    "draggable": true,
-    "radius": 10,
-    "hoverScale": 1.14,
-    "tilt": 12,
-    "glare": 0.35,
-    "float": 0
-  },
-  "heroRing": {
-    "count": 8,
-    "speed": 5,
-    "direction": "clockwise",
-    "steer": 5,
-    "draggable": true,
-    "cardWidth": 270,
-    "aspect": 0.64,
-    "follow": 0.28,
-    "turn": 16,
-    "backScale": 0.62,
-    "depthBlur": 1.5,
-    "hideTop": -0.1,
-    "float": 1,
-    "radius": 10,
-    "hoverSpeed": 0.15,
-    "hoverScale": 1.14,
-    "tilt": 12,
-    "glare": 0.35,
-    "mouseParallax": 18,
-    "scrollPush": 1
-  },
-  "heroCanvas": {
-    "speed": 14,
-    "wander": 1,
-    "hoverSpeed": 0.15,
-    "parallax": 0.22,
-    "float": 1,
-    "cardMin": 170,
-    "cardMax": 280,
-    "rotate": 7,
-    "density": 1,
-    "radius": 10,
-    "draggable": true,
-    "hoverScale": 1.14,
-    "tilt": 12,
-    "glare": 0.35,
-    "mouseParallax": 28,
-    "magnet": 0.6,
-    "scrollParallax": 0.3,
-    "scrollPush": 1,
-    "thin": 0.7,
-    "copyBackdrop": "glass",
-    "glassBlur": 16
-  },
+  "tagline": "Design supply for Affinity",
+  "description": "Handcrafted mockups, textures and one-click effect scripts, made natively for Affinity. Buy a pack once and keep it.",
   "hiddenSections": [
     "web"
   ],
-  "studio": {
-    "toolCursors": true,
-    "smartGuides": false
-  },
-  "heroReel": {
-    "direction": "vertical",
-    "speed": 8,
-    "hoverSpeed": 1,
-    "idleEffect": 0.1,
-    "lens": 0,
-    "blur": 0,
-    "dim": 0.25,
-    "ripple": 0,
-    "flow": 0.6,
-    "flowSpeed": 0.5,
-    "bend": 1,
-    "twist": 0.8,
-    "motionBlur": 0.2,
-    "lanes": 2,
-    "alternate": true,
-    "cardWidth": 280,
-    "gap": 24,
-    "radius": 2,
-    "draggable": true,
-    "selection": true,
-    "labels": [
-      "Textures",
-      "Overlays",
-      "Effects",
-      "Brushes",
-      "Mockups"
-    ],
-    "showTitle": true,
-    "showSize": false,
-    "handles": "bezier",
-    "selectionColor": "#5EF8B0",
-    "linkOnClick": false
-  },
   "checkoutOverlay": true,
   "forms": {
     "kitFormId": "10252980"
-  },
-  "allAccess": {
-    "live": false
   },
   "plans": [
     {
       "name": "Free",
       "price": "€0",
-      "style": "white",
-      "cta": "Browse freebies",
-      "link": "/shop/?q=free",
+      "per": "",
+      "style": "paper",
+      "deal": "",
+      "cta": "Get the free pack",
+      "link": "#join",
       "features": [
-        "Free packs, updated regularly",
-        "Tutorials on the site",
-        "Newsletter with new drops"
+        "Starter pack",
+        "No card needed",
+        "New drops by email"
       ]
     },
     {
-      "name": "Single packs",
+      "name": "Single pack",
       "price": "€9",
-      "per": "per pack",
-      "style": "lilac",
-      "cta": "Shop packs",
+      "per": "per pack, once",
+      "style": "sand",
+      "deal": "",
+      "cta": "Pick a pack",
       "link": "/shop/",
       "features": [
-        "Buy only what you need",
+        "Only what you need",
         "Keep the files forever",
-        "Free updates to that pack",
-        "All 4 texture packs for €20"
+        "Free updates to that pack"
+      ]
+    },
+    {
+      "name": "Texture bundle",
+      "price": "€20",
+      "per": "once, instead of €36",
+      "style": "lime",
+      "deal": "",
+      "cta": "See the bundle",
+      "link": "/products/texture-bundle/",
+      "features": [
+        "All four texture packs",
+        "140 high-resolution files",
+        "Keep the files forever"
       ]
     },
     {
       "name": "All-access",
-      "price": "€[PRICE]",
-      "per": "per year",
-      "style": "ink",
-      "badge": "Coming soon",
+      "price": "€96",
+      "per": "a year, coming soon<br>That’s €8 a month",
+      "style": "purple",
+      "deal": "<b>First 100 members: €79 a year.</b> Keep that price for as long as you stay.",
       "cta": "Join the waitlist",
       "link": "#join",
       "features": [
-        "Every pack, current and new",
-        "Members-only drops",
+        "The whole growing library",
+        "At least 1 new mockup pack every month",
+        "Plus 1 or 2 new texture or script packs",
         "Request the next pack",
-        "Commercial license"
+        "Use the files while you’re a member"
       ]
     }
   ],
   "faq": [
     {
-      "q": "Do the files work in Affinity Studio?",
-      "a": "Yes. Every pack is made in Affinity Studio and opens with its layers, styles and swatches intact."
+      "q": "Do the files work in Affinity?",
+      "a": "Yes. The scripts run inside Affinity, and the textures are JPG files you can place in any document."
     },
     {
-      "q": "Can I use the assets in client work?",
-      "a": "[YOUR LICENSE TERMS: what buyers can and cannot do with the files.]"
+      "q": "How do the scripts work?",
+      "a": "Double-click the script file and Affinity adds it to the Scripts panel. Select a layer, run the script, adjust the sliders and press OK. Your original layer stays untouched."
     },
     {
-      "q": "Do I keep the files if I stop paying?",
-      "a": "Single packs are yours forever. [YOUR ALL-ACCESS TERMS for files downloaded during a membership.]"
+      "q": "Can I use the files in client work?",
+      "a": "Yes, for as many clients and projects as you like. You can also sell products with your design on them. Just don’t resell the files or share them outside your team. <a href=\"/license/\">Read the licence</a>"
+    },
+    {
+      "q": "Do I keep what I buy?",
+      "a": "Yes. Single packs and bundles are yours to keep."
+    },
+    {
+      "q": "What happens when my All-access ends?",
+      "a": "Work you finished as a member stays yours to use, sell and share. For new work, you’ll need to renew or buy the pack. Packs you bought separately are always yours to keep."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes, within 14 days, as long as you haven’t downloaded anything yet. If a file is faulty and we can’t fix it, you get your money back too. <a href=\"/license/\">Read the full rules</a>"
     },
     {
       "q": "Who handles VAT and invoices?",
-      "a": "Checkout runs through our payment partner, which acts as the seller of record and handles VAT and invoices for your country."
+      "a": "Our payment partner is the seller of record. It handles VAT and invoices for your country."
     }
   ]
 }

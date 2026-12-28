@@ -44,6 +44,8 @@ specs:
     value: 150 MB
 featured: true
 order: 1
+tagline: "Broken. And loud."
+cardImage: /images/cards/glitch-halftone.jpg
 ---
 Glitch & Halftone is the loudest pack in the Offset collection: torn scan lines, pixel blocks and halftone screens layered over saturated blues, pinks and greens.
 

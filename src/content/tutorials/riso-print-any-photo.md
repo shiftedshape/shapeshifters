@@ -5,6 +5,7 @@ excerpt: "Halftones, grain and misregistration in four steps."
 date: 2026-11-08
 video: ""
 color: lilac
+draft: true
 ---
 
 Halftones, grain and misregistration in four steps.

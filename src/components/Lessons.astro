@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import type { LessonKind } from '../lib/catalog';
+interface Props { title: string; intro: string; kind?: LessonKind }
+const { title, intro, kind } = Astro.props;
+const lessons = (await getCollection('tutorials', (l) => !l.data.draft && (!kind || l.data.kind === kind))).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<section class="band dark shophead">
+  <h1>{title}</h1>
+  <p>{intro}</p>
+</section>
+<section class="band">
+  {lessons.length ? (
+    <dl>{lessons.map((l) => <div><dt><a href={`/learn/${l.id}/`}>{l.data.title}</a></dt><dd>{l.data.excerpt}</dd></div>)}</dl>
+  ) : (
+    <div class="head"><h2>Still <em>taking shape</em></h2><p>The first ones are being written. Join the list and you hear when they’re out.</p></div>
+  )}
+  <a class="btn line more" href="/learn/tools/">See the tools we use</a>
+</section>

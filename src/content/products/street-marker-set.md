@@ -27,5 +27,3 @@ order: 3
 ---
 
 Marker and spray brushes with real drips, fades and overspray.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

@@ -41,9 +41,11 @@ specs:
     value: "53 JPG \u00b7 4500 \u00d7 3000 px"
   - label: "Download size"
     value: "174 MB"
-featured: true
+featured: false
 comingSoon: false
 order: 3
+tagline: "Clean is boring."
+cardImage: /images/cards/noise-grain.jpg
 ---
 
 Noise & Grain is the biggest pack in the Offset collection: 53 gradient backgrounds with a visible, film-like grain.

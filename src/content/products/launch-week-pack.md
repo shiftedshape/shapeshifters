@@ -27,5 +27,3 @@ order: 2
 ---
 
 Everything for a launch week: teasers, countdowns, the big day and the thank-you post.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

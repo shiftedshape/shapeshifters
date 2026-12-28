@@ -41,9 +41,11 @@ specs:
     value: "25 JPG \u00b7 4000 \u00d7 2667 px"
   - label: "Download size"
     value: "472 MB"
-featured: true
+featured: false
 comingSoon: false
 order: 4
+tagline: "Smooth, with bite."
+cardImage: /images/cards/noise-gradients.jpg
 ---
 
 Noise Gradients is a set of 25 soft, dreamy backgrounds in blue, pink and violet, finished with fine noise and the occasional scan-line glitch.

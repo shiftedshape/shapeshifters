@@ -27,5 +27,3 @@ order: 4
 ---
 
 Scanned paper textures that look great under a two-colour duotone.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

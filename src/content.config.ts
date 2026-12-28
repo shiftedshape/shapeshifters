@@ -19,6 +19,11 @@ const products = defineCollection({
     color: swatch,
     motif: motif,
     cover: z.string().optional(),
+    // One short line in the brand voice, e.g. "Broken. And loud."
+    tagline: z.string().optional(),
+    // Picture on shop cards; empty = the cover image. The big one is for the product that opens the shop page.
+    cardImage: z.string().optional(),
+    cardImageBig: z.string().optional(),
     // Tag on the hero reel's selection frame (e.g. "Textures"); empty = the Hero reel labels list, else the category
     heroLabel: z.string().optional(),
     // File name next to the badge on the hero's selection frame; empty = <product>.af (or .jpg, .js…)
@@ -82,6 +87,8 @@ const tutorials = defineCollection({
     excerpt: z.string(),
     date: z.coerce.date(),
     video: z.string().optional(),
+    // Drafts stay off the site
+    draft: z.boolean().default(false),
     color: swatch,
   }),
 });

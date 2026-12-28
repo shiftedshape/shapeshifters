@@ -5,6 +5,7 @@ excerpt: "Where everything lives, and the shortcuts worth relearning."
 date: 2026-11-01
 video: ""
 color: lime
+draft: true
 ---
 
 Where everything lives, and the shortcuts worth relearning.

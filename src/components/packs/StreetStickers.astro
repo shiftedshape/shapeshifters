@@ -1,0 +1,34 @@
+<section class="band dark" id="own">
+    <div class="head"><h2>Stick your <em>own on it.</em></h2><p>Type something or drop in an image. It lands on a photo of a real sticker, creases and all.</p></div>
+    <div class="lab">
+      <div class="stage"><canvas id="stcanvas" width="1600" height="1067" role="img" aria-label="Your design on a real sticker"></canvas></div>
+      <div class="ctrl">
+        <label><h3>Your words</h3><input type="text" id="stwords" maxlength="36" value="Shape shift" autocomplete="off" spellcheck="false"></label>
+        <div><h3>Colours</h3><div class="inks" id="stinks" role="group" aria-label="Colours"></div></div>
+        <div><h3>Place</h3><div class="pick" id="stplace" role="group" aria-label="Place"><button type="button" data-p="paint" aria-label="Painted wall" aria-pressed="true"><img src="/design/st/blank-paint.jpg" alt="" loading="lazy"></button><button type="button" data-p="pole" aria-label="Lamp post" aria-pressed="false"><img src="/design/st/blank-pole.jpg" alt="" loading="lazy"></button><button type="button" data-p="panel" aria-label="Sunny panel" aria-pressed="false"><img src="/design/st/blank-panel.jpg" alt="" loading="lazy"></button></div></div>
+        <div class="up"><input type="file" id="stfile" accept="image/*" hidden><button type="button" class="btn lime" id="stup">Use my own image</button><p id="stnote" role="status">Your image stays on this device.</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="band" id="spots">
+    <div class="head"><h2>Eight spots. <em class="nw">All yours.</em></h2><p>Walls, posts and panels. Click one to see it large.</p></div>
+    <div class="wall" id="wall"><div><button type="button" data-n="7" style="--r:1.333" aria-label="Enlarge Layered paper"><img src="/design/st/7.jpg" alt="Sticker mockup: layered paper" loading="lazy"><span>Layered paper</span></button><button type="button" data-n="2" style="--r:1.5" aria-label="Enlarge Lamp post"><img src="/design/st/2.jpg" alt="Sticker mockup: lamp post" loading="lazy"><span>Lamp post</span></button><button type="button" data-n="8" style="--r:0.667" aria-label="Enlarge Scratched oval"><img src="/design/st/8.jpg" alt="Sticker mockup: scratched oval" loading="lazy"><span>Scratched oval</span></button></div><div><button type="button" data-n="4" style="--r:1.5" aria-label="Enlarge Sunny panel"><img src="/design/st/4.jpg" alt="Sticker mockup: sunny panel" loading="lazy"><span>Sunny panel</span></button><button type="button" data-n="3" style="--r:1.5" aria-label="Enlarge Painted wall"><img src="/design/st/3.jpg" alt="Sticker mockup: painted wall" loading="lazy"><span>Painted wall</span></button></div><div><button type="button" data-n="1" style="--r:1.25" aria-label="Enlarge Loose corner"><img src="/design/st/1.jpg" alt="Sticker mockup: loose corner" loading="lazy"><span>Loose corner</span></button><button type="button" data-n="6" style="--r:1.25" aria-label="Enlarge Marker wall"><img src="/design/st/6.jpg" alt="Sticker mockup: marker wall" loading="lazy"><span>Marker wall</span></button><button type="button" data-n="5" style="--r:1.25" aria-label="Enlarge Cracked panel"><img src="/design/st/5.jpg" alt="Sticker mockup: cracked panel" loading="lazy"><span>Cracked panel</span></button></div></div>
+  </section>
+
+<section class="band sand">
+    <div class="head"><h2>Handmade. <em>Street worn.</em></h2><p>The creases, scratches and curls come from the photos. We just kept them.</p></div>
+    <div class="close"><figure><img src="/design/st/d1.jpg" alt="Loose corner" loading="lazy"><figcaption><h3>Loose corner</h3><p>It curled up on the street. We left it that way.</p></figcaption></figure><figure><img src="/design/st/d2.jpg" alt="Round post" loading="lazy"><figcaption><h3>Round post</h3><p>Your design bends around the pole with the paper.</p></figcaption></figure><figure><img src="/design/st/d3.jpg" alt="Real scratches" loading="lazy"><figcaption><h3>Real scratches</h3><p>Keys, weather and bored people did this.</p></figcaption></figure><figure><img src="/design/st/d4.jpg" alt="Cracked panel" loading="lazy"><figcaption><h3>Cracked panel</h3><p>The cracks in the panel run on through the sticker.</p></figcaption></figure></div>
+  </section>
+
+<section class="band lime">
+    <div class="how"><h2>Open. Drop. <em>Done.</em></h2><ol>
+      <li><h3>Open</h3><p>Open a mockup in Affinity and find the layer that says your design goes inside.</p></li>
+      <li><h3>Drop</h3><p>Put your artwork in that layer. It takes the shape, light and creases of the sticker.</p></li>
+      <li><h3>Done</h3><p>Export the artboard. Want more or less wear? Change one layer’s opacity.</p></li>
+    </ol></div>
+  </section>
+
+<script>
+  import '../../scripts/street-stickers.js';
+</script>

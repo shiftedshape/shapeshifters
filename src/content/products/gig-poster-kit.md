@@ -27,5 +27,3 @@ order: 2
 ---
 
 Bold, print-ready poster layouts with bleed set up, built to take halftone textures.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

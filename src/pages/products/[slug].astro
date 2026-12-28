@@ -1,19 +1,18 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import BeforeAfter from '../../components/BeforeAfter.astro';
-import Thumb from '../../components/Thumb.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import JoinBlock from '../../components/JoinBlock.astro';
+import Card from '../../components/Card.astro';
 import PolarEmbed from '../../components/PolarEmbed.astro';
+import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
+import AcidSmudge from '../../components/packs/AcidSmudge.astro';
+import StreetStickers from '../../components/packs/StreetStickers.astro';
 import site from '../../data/site.json';
 import sharp from 'sharp';
 import path from 'node:path';
-import { categories, collectionsInfo, sections, tools, euro, getProducts, type Product, type SectionKey } from '../../lib/catalog';
+import { categories, sections, tools, euro, checkout, getProducts, priceLabel, type Product, type SectionKey } from '../../lib/catalog';
 
 export async function getStaticPaths() {
-  const products = await getProducts();
-  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+  return (await getProducts()).map((product) => ({ params: { slug: product.id }, props: { product } }));
 }
 
 interface Props {
@@ -24,678 +23,159 @@ const { product } = Astro.props;
 const d = product.data;
 const { Content } = await render(product);
 const cat = categories[d.category];
-const sec = sections[cat.section as SectionKey];
-const typeHref = `/${cat.section}/${d.category}/`;
-// "Works with" always leads the specs
-const specs = [{ label: 'Works with', value: d.tools.map((t) => tools[t]).join(', ') }, ...d.specs];
-const coll = d.collection !== 'none' ? collectionsInfo[d.collection] : null;
-const tutorial = d.tutorial ? await getEntry('tutorials', d.tutorial) : undefined;
+const section = cat.section as SectionKey;
 
-// All-access nudge under the buy button, on every product (free ones too)
-const allAccessLine = !site.allAccess?.live
-  ? 'Every pack, current and new. Coming soon: join the waitlist'
-  : d.free || d.comingSoon
-    ? 'Want every pack? Get them all, current and new'
-    : 'Also included, with every other pack';
+// Packs with something to play with get extra parts between the buy box and the details
+const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers }[product.id];
 
-// Gallery: uploaded images, or brand placeholders until real previews exist
-type View = { image?: string; before?: string; video?: string; demo?: string; alt: string; color: typeof d.color; motif: typeof d.motif };
-const placeholderColors = [d.color, d.color === 'lilac' ? 'lime' : 'lilac', 'white', 'ink'] as const;
-const placeholderMotifs = [d.motif, 'dots', 'shapes', 'lines'] as const;
-const imageViews: View[] = d.gallery.length
-  ? d.gallery.map((g) => ({ image: g.image, before: g.before, alt: g.alt, color: d.color, motif: d.motif }))
-  : d.cover
-    ? [{ image: d.cover, alt: d.title, color: d.color, motif: d.motif }]
-    : placeholderColors.map((color, i) => ({
-        alt: `${d.title} preview ${i + 1}`,
-        color,
-        motif: placeholderMotifs[i],
-      }));
-// A live demo goes first, so visitors can try the effect right away
-const demoView: View | null =
-  d.demoUrl && d.demoEmbed ? { demo: d.demoUrl, image: d.cover, alt: `${d.title} live demo`, color: d.color, motif: d.motif } : null;
-const views: View[] = demoView
-  ? [demoView, ...(d.gallery.length || d.cover ? imageViews : [])]
-  : d.coverVideo
-    ? [{ video: d.coverVideo, image: d.cover, alt: d.title, color: d.color, motif: d.motif }, ...(d.gallery.length ? imageViews : [])]
-    : imageViews;
-// One frame size for the whole gallery, so switching thumbnails never makes the page jump:
-// the live demo's shape when there is one, otherwise the first image's own proportions.
-// Images with a different shape are shown whole inside that frame.
-async function ratioOf(src?: string) {
-  if (!src || !src.startsWith('/') || /\.(mp4|webm|mov)$/i.test(src)) return null;
-  try {
-    const m = await sharp(path.join(process.cwd(), 'public', decodeURI(src))).metadata();
-    return m.width && m.height ? m.width / m.height : null;
-  } catch {
-    return null;
-  }
-}
-const [aw, ah] = d.demoAspect.split('/').map(Number);
-const stageRatio = demoView ? aw / ah : ((await ratioOf(views[0]?.image)) ?? 3 / 2);
-const viewFit = await Promise.all(
+const [firstWord, ...rest] = d.title.split(' ');
+const specs = [
+  ...(d.specs.some((s) => s.label === 'Works with') ? [] : [{ label: 'Works with', value: d.tools.map((t) => tools[t]).join(', ') }]),
+  ...d.specs.filter((s) => !/^\[/.test(s.value)),
+];
+const lesson = d.tutorial ? await getEntry('tutorials', d.tutorial) : undefined;
+const tutorial = lesson && !lesson.data.draft ? lesson : undefined;
+
+const views = d.gallery.length ? d.gallery : d.cover ? [{ image: d.cover, alt: d.title, before: undefined }] : [];
+// Overview sheets with captions are shown whole, photos fill the frame
+const whole = await Promise.all(
   views.map(async (v) => {
-    const r = await ratioOf(v.image);
-    return r && Math.abs(r - stageRatio) / stageRatio < 0.04 ? 'cover' : 'contain';
+    try {
+      const corner = await sharp(path.join(process.cwd(), 'public', decodeURI(v.image))).extract({ left: 0, top: 0, width: 16, height: 16 }).png().toBuffer();
+      const { channels } = await sharp(corner).stats();
+      return channels.slice(0, 3).every((c) => c.mean < 32 && c.stdev < 10) && !v.before;
+    } catch {
+      return false;
+    }
   }),
 );
-const stageAspect = `${stageRatio.toFixed(4)} / 1`;
 
-const toolNames = d.tools.map((t) => tools[t]);
-const isWeb = cat.section === 'web';
+const options = d.licenses.map((l) => ({ ...l, href: checkout(l.checkoutUrl) }));
+const first = options[0];
+const label = (l?: (typeof options)[number]) => (!l?.href ? 'Checkout coming soon' : d.free ? 'Get it free' : `Buy for ${euro(l.price)}`);
+const inBundle = ['glitch-halftone', 'halftone-spray', 'noise-grain', 'noise-gradients'].includes(product.id);
 
-const licenses = d.licenses.length
-  ? d.licenses
-  : [{ name: 'Standard', description: 'Personal and commercial use', price: null, checkoutUrl: '' }];
-const first = licenses[0];
-const buyLabel = (l: (typeof licenses)[number]) =>
-  l.checkoutUrl
-    ? d.free
-      ? 'Download free'
-      : `Buy ${l.name} · ${euro(l.price)}`
-    : 'Checkout coming soon';
-
-const related = (
-  await getProducts(
-    (p) =>
-      p.id !== product.id &&
-      (coll ? p.data.collection === d.collection : p.data.category === d.category),
-  )
-).slice(0, 3);
+const all = await getProducts((p) => p.id !== product.id && Boolean(p.data.cardImage) && !p.data.comingSoon);
+const related = [...all.filter((p) => p.data.category === d.category), ...all.filter((p) => p.data.category !== d.category)].slice(0, 3);
 ---
 
 <Base title={d.title} description={d.excerpt} image={d.cover}>
-  <nav aria-label="Breadcrumb" class="wrap crumbs">
-    <a href="/">Home</a><span aria-hidden="true">/</span>
-    <a href={`/${cat.section}/`}>{sec.label}</a><span aria-hidden="true">/</span>
-    <a href={typeHref}>{cat.nav}</a>
-    {
-      coll && (
-        <>
-          <span aria-hidden="true">/</span>
-          <a href={`/collections/${d.collection}/`}>{coll.name}</a>
-        </>
-      )
-    }
-    <span aria-hidden="true">/</span><span aria-current="page">{d.title}</span>
-  </nav>
-
-  <section class="wrap top">
-    <div class="gallery">
-      <div class="stage" data-stage>
-        {
-          views.map((v, i) => (
-            <div class="view" data-view={i} hidden={i !== 0}>
-              {v.demo ? (
-                <div class="demo" style={`aspect-ratio:${stageAspect}`}>
-                  <iframe src={v.demo} title={v.alt} loading={i === 0 ? 'eager' : 'lazy'} allow="fullscreen; autoplay" />
-                  <a class="btn btn-lime open-demo" href={d.previewUrl || d.demoUrl} target="_blank" rel="noopener">
-                    Open playground <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              ) : v.before && v.image ? (
-                <BeforeAfter after={v.image} before={v.before} alt={v.alt} label={v.alt.includes(' · ') ? v.alt.split(' · ')[0] : 'After'} eager={i === 0} />
-              ) : (
-                <Thumb color={v.color} motif={v.motif} image={v.image} video={v.video} alt={v.alt} ratio={stageAspect} fit={v.image ? viewFit[i] : 'cover'} radius="var(--radius-lg)" />
-              )}
-            </div>
-          ))
-        }
-      </div>
-      {
-        views.length > 1 && (
-          <div class="thumbs">
-            {views.map((v, i) => (
-              <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show ${v.alt}`}>
-                {v.demo && !v.image ? (
-                  <span class="demo-thumb">▶ Live</span>
-                ) : (
-                  <Thumb color={v.color} motif={v.motif} image={v.image} alt="" tag={v.demo ? 'Live' : undefined} />
-                )}
-              </button>
-            ))}
+  <section class="band product">
+    <div class="gal">
+      <div class="main">
+        {views.map((v, i) => (
+          <div class="view" data-view={i} hidden={i > 0}>
+            {v.before ? (
+              <div class="ba">
+                <img src={v.before} alt="The original photo" loading={i ? 'lazy' : 'eager'} />
+                <img class="a" src={v.image} alt={v.alt} loading={i ? 'lazy' : 'eager'} />
+                <i></i><span>Before</span><span>After</span>
+                <input type="range" min="0" max="100" value="38" aria-label="Compare before and after" />
+              </div>
+            ) : (
+              <img class:list={[{ whole: whole[i] }]} src={v.image} alt={v.alt} loading={i ? 'lazy' : 'eager'} />
+            )}
           </div>
-        )
-      }
-    </div>
-
-    <aside aria-label="Buy" class="buy">
-      <div class="badges">
-        {coll && <span class="pill pill-lilac">{coll.name} collection</span>}
-        {toolNames.map((t) => <span class="pill">{t}</span>)}
+        ))}
+        {!views.length && <div class="blank purple"><svg viewBox="0 0 730 730" fill="#bdf94f" aria-hidden="true"><use href="#s" /></svg></div>}
       </div>
-      <h1>{d.title}</h1>
-      <p class="excerpt">{d.excerpt}</p>
-
-      {
-        d.comingSoon ? (
-          <>
-            <p class="single">
-              <span class="pill pill-lilac">Coming soon</span>
-            </p>
-            <a href="#join" class="btn btn-lime btn-block buy-btn">Get notified when it drops</a>
-          </>
-        ) : (
-          <>
-        {
-          licenses.length > 1 ? (
-            <fieldset class="licenses">
+      {views.length > 1 && (
+        <div class:list={['thumbs', { many: views.length > 4 }]} role="group" aria-label="Product images">
+          {views.map((v, i) => <button type="button" data-show={i} aria-label={v.alt} aria-pressed={i === 0 ? 'true' : 'false'}><img src={v.image} alt="" /></button>)}
+        </div>
+      )}
+    </div>
+    <div class="buy">
+      <p class="crumb"><a href="/shop/">Shop</a> / <a href={`/${section}/`}>{sections[section].label}</a> / <a href={`/${section}/${d.category}/`}>{cat.nav}</a></p>
+      <h1>{firstWord} {rest.length > 0 && <em>{rest.join(' ')}</em>}</h1>
+      {d.tagline && <p class="tag">{d.tagline}</p>}
+      <p class="lead">{d.excerpt}</p>
+      {d.comingSoon ? (
+        <>
+          <div class="cost"><strong>Soon</strong><span>In the making. Join the list and you hear first.</span></div>
+          <a class="btn lime wide" href="#join" data-main>Tell me when it drops</a>
+        </>
+      ) : (
+        <>
+          {options.length > 1 ? (
+            <fieldset class="opts">
               <legend>Choose an option</legend>
-              {licenses.map((l, i) => (
-                <label>
-                  <input
-                    type="radio"
-                    name="license"
-                    value={i}
-                    checked={i === 0}
-                    data-href={l.checkoutUrl || ''}
-                    data-label={buyLabel(l)}
-                  />
-                  <span class="lic-text">
-                    <strong>{l.name}</strong>
-                    <span>{l.description}</span>
-                  </span>
-                  <span class="lic-price">{euro(l.price)}</span>
-                </label>
+              {options.map((l, i) => (
+                <label><input type="radio" name="option" checked={i === 0} data-href={l.href ?? ''} data-label={label(l)} /><span><b>{l.name}</b><small>{l.description}</small></span><strong>{euro(l.price)}</strong></label>
               ))}
             </fieldset>
           ) : (
-            <p class="single">
-              <strong>{d.free ? 'Free' : euro(first.price)}</strong> · {first.description}
-            </p>
-          )
-        }
-
-        <a
-          class="btn btn-lime btn-block buy-btn"
-          data-buy
-          href={first.checkoutUrl || undefined}
-          aria-disabled={first.checkoutUrl ? undefined : 'true'}
-          role={first.checkoutUrl ? undefined : 'link'}
-          data-polar-checkout={site.checkoutOverlay && first.checkoutUrl ? '' : undefined}
-          data-polar-checkout-theme="light"
-          data-overlay={site.checkoutOverlay ? 'on' : undefined}
-        >
-          {buyLabel(first)}
-        </a>
-          </>
-        )
-      }
-
-      {
-        /* no demo slide in the gallery: keep the preview as a quiet link here */
-        d.demoUrl && !demoView && (
-          <a href={d.previewUrl || d.demoUrl} class="side-link" target="_blank" rel="noopener">
-            Open the live preview <span aria-hidden="true">↗</span>
-          </a>
-        )
-      }
-
-      <a href="/#pricing" class="all-access">
-        <span class="aa-tag">All-access</span>
-        <span class="aa-text">{allAccessLine}</span>
-        <span class="aa-go" aria-hidden="true">→</span>
-      </a>
-
-      {!d.comingSoon && (
-      <ul class="trust">
-        {d.free ? (
-          <>
-            <li><span aria-hidden="true">↓</span>Instant download, just your email</li>
-            <li><span aria-hidden="true">✓</span>No card needed, nothing to cancel</li>
-          </>
-        ) : (
-          <>
-            <li><span aria-hidden="true">↓</span>Instant download after checkout</li>
-            <li><span aria-hidden="true">€</span>VAT and invoice handled at checkout</li>
-          </>
-        )}
-        <li><span aria-hidden="true">↻</span>Free updates to this {isWeb ? 'component' : 'pack'}</li>
-        {site.discordUrl && <li><span aria-hidden="true">#</span>Shapeshifters Discord role included</li>}
-      </ul>
+            <div class="cost"><strong>{d.free ? '€0' : euro(first?.price)}</strong><span>{d.free ? 'Just your email. Personal and commercial use.' : 'One payment. Personal and commercial use.'}</span></div>
+          )}
+          <a class="btn lime wide" data-main data-buy href={first?.href} role={first?.href ? undefined : 'link'} aria-disabled={first?.href ? undefined : 'true'} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>
+        </>
       )}
-    </aside>
-  </section>
-
-  <section class="wrap section about">
-    <div class="prose"><Content /></div>
-  </section>
-
-  {
-    d.inside.length > 0 && (
-      <section aria-label="What's inside" class="wrap section">
-        <h2 class="h2">What's inside</h2>
-        <div class="inside">
-          {d.inside.map((x, i) => (
-            <div class:list={['tile', i % 2 ? 'bg-white' : i % 4 === 0 ? 'bg-lime' : 'bg-lilac']}>
-              <span class="n">{x.count}</span>
-              <strong>{x.label}</strong>
-              <span>{x.text}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  <section aria-label="Details" class="wrap section details">
-    {
-      tutorial && (
-        <div class="tut">
-          <span class="pill pill-lime">Tutorial included</span>
-          <h2>{tutorial.data.title}</h2>
-          <p>{tutorial.data.excerpt}</p>
-          <a href={`/learn/${tutorial.id}/`} class="btn">
-            Watch the tutorial →
-          </a>
-        </div>
-      )
-    }
-    {
-      specs.length > 0 && (
-        <div class="specs">
-          <h2>Specs</h2>
-          <dl>
-            {specs.map((s) => (
-              <>
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </>
-            ))}
-          </dl>
-        </div>
-      )
-    }
-  </section>
-
-  <section aria-label="Share your work" class="wrap section">
-    <div class="share surface-light">
-      <div>
-        <h2>Made something with it?</h2>
-        <p>Tag it #shapeshifters{site.discordUrl ? ' or post it in the Discord' : ''}. We feature member work every month.</p>
-      </div>
-      {site.discordUrl && <a href={site.discordUrl} class="btn btn-ink">Open the Discord</a>}
+      <ul>
+        {d.inside.map((x) => <li><b>{x.count}</b> {x.label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</li>)}
+        {!d.comingSoon && <li><b>Free</b> updates to this pack</li>}
+      </ul>
+      {inBundle && <p class="also">Also in the <a href="/products/texture-bundle/">Texture Bundle</a>: all four packs for €20.</p>}
     </div>
   </section>
 
-  {
-    related.length > 0 && (
-      <section aria-label="Related" class="wrap section">
-        <div class="section-head">
-          <h2>{coll ? `More from ${coll.name}` : `More ${cat.nav.replace(/^(?!WebGL)\w/, (c) => c.toLowerCase())}`}</h2>
-          <a href={coll ? `/collections/${d.collection}/` : typeHref}>See all →</a>
-        </div>
-        <div class="grid" data-guides>
-          {related.map((p) => <ProductCard product={p} />)}
-        </div>
-      </section>
-    )
-  }
+  {Extra && <Extra />}
 
-  <JoinBlock />
+  {!Extra && d.inside.length > 0 && (
+    <section class="band lime">
+      <div class="inside">{d.inside.map((x) => <div><b>{x.count}</b><h3>{x.label}</h3><p>{x.text}</p></div>)}</div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="faq"><h2>What you <em class="nw">get</em></h2><div class="prose"><Content /></div></div>
+  </section>
+
+  <section class="band">
+    <div class="faq"><h2>The details</h2><dl>
+      {specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      <div><dt>Licence</dt><dd>Personal and commercial use, client work included. Just don’t resell the files or share them outside your team. <a href="/license/">Read the licence</a></dd></div>
+      {!d.free && !d.comingSoon && <div><dt>Payment</dt><dd>VAT and invoice are handled at checkout.</dd></div>}
+      {tutorial && <div><dt>Tutorial</dt><dd><a href={`/learn/${tutorial.id}/`}>{tutorial.data.title}</a></dd></div>}
+    </dl></div>
+  </section>
+
+  <section class="band sand">
+    <div class="head"><h2>Get your shift <em>together.</em></h2></div>
+    <div class="goods three">{related.map((p) => <Card product={p} />)}</div>
+  </section>
+
+  <div class="buybar lime" inert>
+    <b>{d.title}</b>
+    {d.comingSoon ? <a class="btn" href="#join">Tell me</a> : <a class="btn" data-buy href={first?.href} role={first?.href ? undefined : 'link'} aria-disabled={first?.href ? undefined : 'true'} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>}
+  </div>
   <PolarEmbed />
 </Base>
 
 <script>
-  // Gallery: thumbnail buttons swap the large preview
+  // gallery
   const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-show]');
   const views = document.querySelectorAll<HTMLElement>('[data-view]');
-  thumbs.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const i = btn.dataset.show;
-      views.forEach((v) => (v.hidden = v.dataset.view !== i));
-      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === btn)));
-    }),
-  );
+  thumbs.forEach((b) => b.addEventListener('click', () => {
+    views.forEach((v) => (v.hidden = v.dataset.view !== b.dataset.show));
+    thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+  }));
 
-  // License choice updates the buy button
-  const buy = document.querySelector<HTMLAnchorElement>('[data-buy]');
-  document.querySelectorAll<HTMLInputElement>('input[name="license"]').forEach((radio) =>
-    radio.addEventListener('change', () => {
-      if (!buy || !radio.checked) return;
-      const href = radio.dataset.href ?? '';
-      buy.textContent = radio.dataset.label ?? '';
-      if (href) {
-        buy.href = href;
-        buy.removeAttribute('aria-disabled');
-        buy.removeAttribute('role');
-        if (buy.dataset.overlay) buy.setAttribute('data-polar-checkout', '');
-      } else {
-        buy.removeAttribute('href');
-        buy.setAttribute('aria-disabled', 'true');
-        buy.setAttribute('role', 'link');
-        buy.removeAttribute('data-polar-checkout');
-      }
-    }),
-  );
+  // choosing an option updates both buy buttons
+  document.querySelectorAll<HTMLInputElement>('input[name="option"]').forEach((r) => r.addEventListener('change', () => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-buy]').forEach((buy) => {
+      const href = r.dataset.href;
+      buy.textContent = r.dataset.label ?? '';
+      buy.toggleAttribute('data-polar-checkout', Boolean(href && buy.dataset.overlay));
+      if (href) { buy.href = href; buy.removeAttribute('aria-disabled'); buy.removeAttribute('role'); }
+      else { buy.removeAttribute('href'); buy.setAttribute('aria-disabled', 'true'); buy.setAttribute('role', 'link'); }
+    });
+  }));
+
+  // the bar appears once the buy button has scrolled away
+  const bar = document.querySelector<HTMLElement>('.buybar')!;
+  new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+    bar.classList.toggle('show', on);
+    bar.inert = !on;
+  }).observe(document.querySelector('[data-main]')!);
 </script>
-
-<style>
-  .crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 8px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .crumbs a {
-    color: var(--muted);
-  }
-  .crumbs [aria-current] {
-    color: var(--text);
-  }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    align-items: flex-start;
-    padding-top: 24px;
-  }
-  .gallery {
-    flex: 1.4 1 560px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .stage :global(.thumb) {
-    border: 1.5px solid var(--text);
-  }
-  .demo {
-    position: relative;
-    width: 100%;
-    border: 1.5px solid var(--text);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: #151515;
-  }
-  .demo iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .demo .open-demo {
-    position: absolute;
-    right: 18px;
-    top: 14px;
-    min-height: 38px;
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-  .demo-thumb {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 3 / 2;
-    background: var(--ink);
-    color: var(--lime);
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .thumbs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .thumbs button {
-    padding: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    background: none;
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .thumbs button[aria-pressed='true'] {
-    outline: 2.5px solid var(--text);
-    outline-offset: -1px;
-  }
-  .buy {
-    flex: 1 1 380px;
-    min-width: 0;
-    background: var(--paper);
-    border: 1.5px solid var(--text);
-    border-radius: var(--radius-lg);
-    padding: clamp(24px, 3vw, 32px);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    position: sticky;
-    top: 20px;
-  }
-  @media (max-width: 960px) {
-    .buy {
-      position: static;
-    }
-  }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .buy h1 {
-    font-size: clamp(34px, 4vw, 44px);
-    letter-spacing: -0.03em;
-  }
-  .excerpt {
-    margin: 0;
-    color: var(--body);
-  }
-  .licenses {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  legend {
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 10px;
-    padding: 0;
-  }
-  .licenses label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    padding: 14px 16px;
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .licenses label:has(input:checked) {
-    border: 2px solid var(--text);
-    background: var(--lilac-tint);
-  }
-  .licenses input {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--text);
-  }
-  .lic-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .lic-text span {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .lic-price {
-    font-weight: 700;
-  }
-  .single {
-    margin: 0;
-  }
-  .buy-btn {
-    min-height: 52px;
-    font-size: 16px;
-  }
-  .side-link {
-    align-self: flex-start;
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .all-access {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1.5px dashed var(--text);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-size: 14px;
-    line-height: 1.35;
-    color: var(--text);
-  }
-  .all-access:hover {
-    color: var(--text);
-    background: var(--lilac-tint);
-  }
-  .aa-tag {
-    flex: none;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--lime);
-    font-weight: 700;
-    font-size: 12px;
-  }
-  .aa-text {
-    flex: 1;
-  }
-  .aa-go {
-    font-weight: 700;
-    transition: translate 0.15s;
-  }
-  .all-access:hover .aa-go {
-    translate: 3px 0;
-  }
-  .trust {
-    margin: 0;
-    padding: 18px 0 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--body);
-  }
-  .trust li {
-    display: flex;
-    gap: 10px;
-  }
-  .trust span {
-    font-weight: 700;
-    width: 14px;
-  }
-  .about {
-    padding-top: 64px;
-  }
-  .h2 {
-    font-size: 36px;
-    margin-bottom: 24px;
-  }
-  .inside {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-  }
-  .tile {
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .tile .n {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 40px;
-    letter-spacing: -0.03em;
-  }
-  .tile span:last-child {
-    font-size: 14px;
-    color: #3a3a3a;
-  }
-  .details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  .tut {
-    flex: 1 1 420px;
-    min-width: 0;
-    background: var(--ink);
-    color: #fff;
-    border-radius: var(--radius-lg);
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    min-height: 320px;
-    justify-content: space-between;
-  }
-  .tut .pill {
-    color: var(--ink);
-  }
-  .tut h2 {
-    font-size: 34px;
-    line-height: 1.1;
-  }
-  .tut p {
-    margin: 0;
-    color: #e6e6e6;
-  }
-  .specs {
-    flex: 1 1 420px;
-    min-width: 0;
-  }
-  .specs h2 {
-    font-size: 28px;
-    margin-bottom: 16px;
-  }
-  dl {
-    margin: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    font-size: 15px;
-  }
-  dt,
-  dd {
-    margin: 0;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  dt {
-    color: var(--muted);
-  }
-  dd {
-    font-weight: 500;
-  }
-  .share {
-    background: var(--lilac);
-    border: 1.5px solid var(--text);
-    border-radius: var(--radius-lg);
-    padding: 36px 40px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .share h2 {
-    font-size: 32px;
-  }
-  .share p {
-    margin: 8px 0 0;
-  }
-</style>

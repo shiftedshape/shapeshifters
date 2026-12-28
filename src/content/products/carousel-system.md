@@ -27,5 +27,3 @@ order: 1
 ---
 
 A 30-slide carousel built on symbols and styles, so slide 30 still matches slide 1.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.

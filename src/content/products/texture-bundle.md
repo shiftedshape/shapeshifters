@@ -48,9 +48,12 @@ specs:
     value: "845 MB, as 4 zips"
   - label: "You save"
     value: "\u20ac16 compared to buying the packs separately"
-featured: false
+featured: true
 comingSoon: false
 order: 0
+tagline: "All the noise. One price."
+cardImage: /images/cards/texture-bundle.jpg
+cardImageBig: /images/cards/bundle-large.jpg
 ---
 
 The Texture Bundle gets you every texture pack in the shop at once, for less than the price of three.

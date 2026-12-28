@@ -45,6 +45,8 @@ tutorial: riso-print-any-photo
 featured: true
 comingSoon: false
 order: 2
+tagline: "Dots with attitude."
+cardImage: /images/cards/halftone-spray.jpg
 ---
 
 Halftone & Spray mixes two things: big spray-paint strokes pushed through a coarse halftone screen, and soft two-colour fades that look like riso prints.

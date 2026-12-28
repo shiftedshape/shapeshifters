@@ -1,0 +1,43 @@
+---
+import { getProducts, sectionOf } from '../lib/catalog';
+const live = await getProducts((p) => !p.data.comingSoon);
+const packs = (n: number) => (n ? `${n} ${n === 1 ? 'pack' : 'packs'}` : 'Soon');
+const count = (c: string) => packs(live.filter((p) => p.data.category === c && !p.data.free && p.id !== 'texture-bundle').length);
+const path = Astro.url.pathname;
+const here = (h: string) => h.length > 1 && !h.includes('#') && path.startsWith(h);
+const menu = [
+  ['Home', '/'],
+  ['Shop', '/shop/', packs(live.length)],
+  ['Mockups', '/mockups/', packs(live.filter((p) => sectionOf(p) === 'mockups').length)],
+  ['Scripts', '/graphics/effects/', count('effects')],
+  ['Textures', '/graphics/textures/', count('textures')],
+  ['Brushes', '/graphics/brushes/', count('brushes')],
+  ['Pricing', '/#plans'],
+  ['About', '/about/'],
+  ['Free starter pack', '#join'],
+];
+---
+
+<aside id="rail" class="lime" aria-label="Sidebar">
+  <a class="s" href="/" aria-label="Shapeshifters home"><svg viewBox="0 0 730 730"><use href="#s"/></svg></a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 38 34" fill="#fff" stroke="#0c0c0d" stroke-width="2" stroke-linejoin="round"><path d="M3 3h27l5 5v7H8l-5-5z" fill="#0c0c0d"/><path d="M3 3h27v7H3z"/><path d="M3 19h27l5 5v7H8l-5-5z" fill="#0c0c0d"/><path d="M3 19h27v7H3z"/></svg>
+  </button>
+  <nav aria-label="Sections">
+    <a href="/mockups/" aria-label="Mockups" class:list={[{ on: here("/mockups/") }]}><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3z"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.500" cy="8.500" r="1.500"/></svg></a>
+    <a href="/graphics/effects/" aria-label="Scripts" class:list={[{ on: here("/graphics/effects/") }]}><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></a>
+    <a href="/shop/" aria-label="Shop" class:list={[{ on: here("/shop/") }]}><svg viewBox="0 0 24 24"><path d="M4 8h16l1.500 13h-19z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
+    <a href="/#plans" aria-label="Pricing" class:list={[{ on: here("/#plans") }]}><svg viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.500"/></svg></a>
+    <a href="/about/" aria-label="About" class:list={[{ on: here("/about/") }]}><svg viewBox="0 0 24 24"><path d="M12 2.500v19M2.500 12h19M5.300 5.300l13.400 13.400M18.700 5.300L5.300 18.700"/></svg></a>
+  </nav>
+  <button id="seek" aria-label="Search" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.200 15.200l6.300 6.300"/></svg></button>
+</aside>
+<div id="find" class="purple">
+  <form id="search" role="search" action="/shop/"><input id="q" name="q" type="search" placeholder="Search the supply" aria-label="Search the supply"><button aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+  <p>Try <button type="button">grain</button><button type="button">glass</button><button type="button">halftone</button></p>
+</div>
+<div id="peek" aria-hidden="true"><img alt="" /></div>
+<div id="tip" aria-hidden="true"></div>
+<nav id="drawer" class="purple" aria-label="Full menu">
+  {menu.map(([label, href, note]) => <a href={href}><b>{label}</b>{note && <small>{note}</small>}</a>)}
+</nav>

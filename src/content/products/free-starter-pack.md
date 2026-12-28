@@ -51,9 +51,11 @@ specs:
     value: 1 .afscript · 8 JPG · 1 PDF
   - label: Download size
     value: 62 MB
-featured: false
+featured: true
 comingSoon: false
 order: 0
+tagline: "Take it. Break it."
+cardImage: /images/cards/free-starter-pack.jpg
 ---
 Everything you need to see what Shapeshifters does, free.
 

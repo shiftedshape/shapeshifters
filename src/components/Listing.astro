@@ -1,0 +1,64 @@
+---
+/** A shop page: heading, tabs, products, then what is still in the works. */
+import Card from './Card.astro';
+import type { Product } from '../lib/catalog';
+interface Props {
+  title: string; // may contain <em>
+  intro: string;
+  products: Product[];
+  tabs?: { key: string; label: string; href: string; soon?: boolean }[];
+  active?: string;
+  search?: boolean;
+  lead?: string; // this product opens the list in large
+}
+const { title, intro, products, tabs = [], active, search, lead } = Astro.props;
+const hasPicture = (p: Product) => Boolean(p.data.cardImage || p.data.cover);
+const shown = products.filter((p) => !p.data.comingSoon || hasPicture(p)).sort((a, b) => Number(b.id === lead) - Number(a.id === lead));
+const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
+---
+
+<section class="band dark shophead">
+  <h1 set:html={title} />
+  <p>{intro}</p>
+</section>
+<section class="band" id="list">
+  {(tabs.length > 0 || search) && (
+    <div class="bar">
+      <nav class="filters tabs" aria-label="Kinds of packs">
+        {tabs.map((t) => t.soon ? <span>{t.label} <small>Soon</small></span> : <a href={t.href} aria-current={t.key === active ? 'page' : undefined}>{t.label}</a>)}
+      </nav>
+      {search && <p id="count" role="status"></p>}
+    </div>
+  )}
+  <div class="goods" id="goods" data-search={search ? '' : undefined}>
+    {shown.map((p) => <Card product={p} big={p.id === lead} />)}
+    {!shown.length && <p class="none-yet">Nothing on this shelf yet. The first packs are being made.</p>}
+    <a class="ask purple" href="mailto:hello@shapeshifters.supply?subject=Pack%20idea"><b>Missing something?</b><small>Tell us what to make next.</small></a>
+  </div>
+  {search && <p id="none" hidden>Nothing here by that name yet. Try “grain”, “glass” or “film”, or <a href="/shop/">show everything</a>.</p>}
+</section>
+{soon.length > 0 && (
+  <section class="band sand">
+    <div class="head"><h2>Still <em>taking shape</em></h2><p>These packs are coming. Join the list and you hear about each drop first.</p></div>
+    <p class="names soon">{soon.map((p, i) => <>{i > 0 && ' / '}<a href={`/products/${p.id}/`}>{p.data.title}</a></>)}</p>
+    <a class="btn" href="#join">Tell me when they drop</a>
+  </section>
+)}
+
+{search && (
+  <script>
+    // search from the menu lands here as /shop/?q=halftone
+    const term = (new URLSearchParams(location.search).get('q') ?? '').trim().toLowerCase();
+    if (term) {
+      const cards = [...document.querySelectorAll<HTMLElement>('#goods [data-search]')];
+      let n = 0;
+      for (const c of cards) { c.hidden = !c.dataset.search!.includes(term); if (!c.hidden) n++; c.classList.remove('big'); }
+      document.querySelector<HTMLElement>('#goods .ask')!.hidden = true;
+      document.getElementById('goods')!.hidden = !n;
+      document.getElementById('none')!.hidden = n > 0;
+      document.getElementById('count')!.textContent = `${n} ${n === 1 ? 'pack' : 'packs'} for “${term}”`;
+      (document.getElementById('q') as HTMLInputElement).value = term;
+      document.getElementById('list')!.scrollIntoView();
+    }
+  </script>
+)}

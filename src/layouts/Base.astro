@@ -1,79 +1,60 @@
 ---
-import '../styles/global.css';
-import Sidebar from '../components/Sidebar.astro';
+import '@fontsource/savate/400.css';
+import '@fontsource/savate/500.css';
+import '@fontsource/savate/700.css';
+import '@fontsource/savate/800.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/space-mono/700.css';
+import '../styles/site.css';
+import Shapes from '../components/Shapes.astro';
+import Rail from '../components/Rail.astro';
 import Footer from '../components/Footer.astro';
-import StudioDetails from '../components/StudioDetails.astro';
 import site from '../data/site.json';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.description, image } = Astro.props;
+const { title, description = site.description, image = '/design/og.jpg', noindex } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? new URL(image, Astro.site) : undefined;
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class:list={[(site as { studio?: { toolCursors?: boolean } }).studio?.toolCursors !== false && 'tool-cursors']}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/VendSans.ttf" as="font" type="font/ttf" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="theme-color" content="#5ef8b0" />
-    <script is:inline>
-      // Theme and pinned sidebar are set before the first paint, so nothing flashes on load.
-      // Theme: the visitor's choice from the sidebar switch, else their system setting.
-      try {
-        const d = document.documentElement;
-        const t = localStorage.getItem('ss-theme');
-        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (localStorage.getItem('ss-rail') === 'pinned') d.dataset.rail = 'pinned';
-      } catch (e) {}
-    </script>
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#bdf94f" />
   </head>
   <body>
-    <Sidebar />
-    {
-      site.announcement.show && site.announcement.text && (
-        <div class="announce surface-light">
-          <a href={site.announcement.link || '#'}>{site.announcement.text}</a>
-        </div>
-      )
-    }
-    <main id="main">
+    <a class="skip" href="#page">Skip to content</a>
+    <Shapes />
+    <Rail />
+    <main id="page" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    <StudioDetails />
+    <dialog id="zoom" aria-label="Enlarged image"><img alt="" /><button type="button" class="btn lime" autofocus>Close</button></dialog>
+    <script>
+      import '../scripts/site.js';
+    </script>
   </body>
 </html>
-
-<style>
-  .announce {
-    background: var(--lime);
-    padding: 10px var(--gutter);
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .announce a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .announce a:hover {
-    text-decoration: underline;
-  }
-</style>

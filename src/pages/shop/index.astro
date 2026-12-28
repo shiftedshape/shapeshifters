@@ -1,17 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ShopListing from '../../components/ShopListing.astro';
-import JoinBlock from '../../components/JoinBlock.astro';
-import { sections, liveSections, getProducts, type SectionKey } from '../../lib/catalog';
-
+import Listing from '../../components/Listing.astro';
+import { getProducts, shopTabs } from '../../lib/catalog';
 const products = await getProducts();
-const tabs = [
-  { key: 'all', label: 'Everything', href: '/shop/' },
-  ...liveSections.map((k) => ({ key: k, label: sections[k].label, href: `/${k}/` })),
-];
 ---
 
-<Base title="Shop" description="Every Shapeshifters pack: effects, textures, brushes, templates and web components.">
-  <ShopListing kicker="The supply" title="Everything in the shop" products={products} tabs={tabs} active="all" search />
-  <JoinBlock />
+<Base title="Shop" description="Every Shapeshifters pack for Affinity: mockups, scripts, textures and bundles. Buy a pack once, keep it forever.">
+  <Listing title="Pick a pack. <em>Shift shape.</em>" intro="Scripts, textures and bundles for Affinity. Buy a pack once, keep it forever." products={products} tabs={shopTabs} active="all" lead="texture-bundle" search />
 </Base>

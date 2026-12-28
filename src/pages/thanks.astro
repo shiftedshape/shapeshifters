@@ -2,29 +2,10 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Thanks">
-  <section class="wrap page">
-    <h1>Thanks, you're in.</h1>
-    <p>Check your inbox. If nothing arrives in a few minutes, look in your spam folder.</p>
-    <a href="/shop/" class="btn btn-ink">Browse the shop</a>
+<Base title="Thanks" noindex>
+  <section class="band lime abouthead">
+    <h1>You’re <em>in.</em></h1>
+    <p class="fine">Check your inbox. Nothing there in a few minutes? Look in your spam folder.</p>
+    <a class="btn more" href="/shop/">Browse the supply</a>
   </section>
 </Base>
-
-<style>
-  .page {
-    padding-top: 80px;
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  h1 {
-    font-size: clamp(40px, 6vw, 72px);
-  }
-  p {
-    margin: 0;
-    font-size: 18px;
-    color: var(--body);
-  }
-</style>

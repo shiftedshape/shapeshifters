@@ -50,6 +50,8 @@ specs:
 featured: false
 comingSoon: false
 order: 5
+tagline: "Lights off. Glow on."
+cardImage: /images/cards/glow-flow-fx.jpg
 ---
 
 Glow Flow FX adds light that comes from the photo itself: highlights bloom, haze drifts in and sparkles sit on the brightest points. Every glow lands as its own Screen layer, so you can lower it, mask it or delete it any time.

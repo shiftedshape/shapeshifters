@@ -47,9 +47,11 @@ specs:
     value: "1 .afscripts set + 6 single .afscript files"
   - label: "Output"
     value: "Your photo's size, up to 4000 px on the long side"
-featured: false
+featured: true
 comingSoon: false
 order: 8
+tagline: "New photo. Old soul."
+cardImage: /images/cards/vintage-film-fx.jpg
 ---
 
 Vintage Film FX gives digital photos the look of film, from the colour of old stock to the dust and burns on it. Every part lands as its own layer, so you can stack them for the full look.

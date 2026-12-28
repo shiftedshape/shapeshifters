@@ -49,9 +49,11 @@ specs:
     value: "1 .afscripts set + 7 single .afscript files"
   - label: "Output"
     value: "Your photo's size, up to 4000 px on the long side"
-featured: false
+featured: true
 comingSoon: false
 order: 3
+tagline: "Good photo. Great trip."
+cardImage: /images/cards/acid-smudge-fx.jpg
 ---
 
 Acid Smudge FX turns any photo into the smeared, acid-coloured and moody looks you see on posters, album covers and feeds. Pick a script, move the sliders while the preview updates, and press OK.

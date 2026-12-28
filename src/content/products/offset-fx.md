@@ -58,6 +58,8 @@ specs:
 featured: true
 comingSoon: false
 order: 2
+tagline: "Misprinted on purpose."
+cardImage: /images/cards/offset-fx.jpg
 ---
 
 Offset FX gives you the Offset look without the manual work. Select a layer, run a script from the Scripts panel, adjust the sliders while the preview updates, and press OK.

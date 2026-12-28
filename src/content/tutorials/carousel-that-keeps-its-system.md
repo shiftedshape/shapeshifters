@@ -5,6 +5,7 @@ excerpt: "Using symbols and styles so slide 30 matches slide 1."
 date: 2026-11-15
 video: ""
 color: lime
+draft: true
 ---
 
 Using symbols and styles so slide 30 matches slide 1.

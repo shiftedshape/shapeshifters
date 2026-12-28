@@ -23,5 +23,3 @@ order: 3
 ---
 
 Quote and testimonial posts in square and portrait formats.
-
-Replace this text with the full product description: what's in the pack, who it's for and how to use it.
