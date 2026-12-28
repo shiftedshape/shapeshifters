@@ -80,10 +80,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #find p{margin-top:14px;font-size:16px}
 #find p button{border:0;background:none;padding:4px 6px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-/* the background grid: five hard verticals running down every band */
-.band{position:relative;padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,8vw,120px) var(--left);border-bottom:var(--line)}
+.band{position:relative;padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,8vw,120px) var(--left)}
+/* two paper bands in a row share one gap */
+.band:is([class=band],.product)+.band[class=band]{padding-top:0}
 .band>*{position:relative}
-.band::before,#hero::before{content:"";position:absolute;inset:0 var(--pad) 0 var(--left);pointer-events:none;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px calc((100% - 1px)/4))}
 .head{display:grid;grid-template-columns:3fr 1fr;gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
 .head p{max-width:34ch}
 #scripts h2 em,.join h2 em,#try h2 em,#trip h2 em,.shophead h1 em{color:var(--lime)}
