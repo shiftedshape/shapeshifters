@@ -1,0 +1,74 @@
+---
+/** Extra parts on a mockup set's page: every scene (click to enlarge), four close-ups and how it works. */
+interface Props { id: string }
+const { id } = Astro.props;
+type Set = { title: string; intro: string; rows: [number, string, number][][]; near: string; nearIntro: string; close: [string, string][]; drop: string };
+const sets: Record<string, Set> = {
+  'raw-posters': {
+    title: 'Fourteen walls. <em class="nw">All yours.</em>',
+    intro: 'Brick, plaster, concrete and paint. Click one to see it large.',
+    rows: [
+      [[1, 'Glued and damaged', 0.66], [2, 'Pasted on plaster', 0.629], [3, 'Sunny street', 1.333]],
+      [[4, 'Painted wall', 0.75], [5, 'Subway pillar', 0.923], [6, 'Concrete', 0.8], [7, 'White wall and brick', 0.703]],
+      [[8, 'Four in a row', 1.333], [9, 'Torn white edge', 0.8]],
+      [[10, 'Over old posters', 0.8], [11, 'Yellow wall', 0.8], [12, 'Graffiti wall', 0.693]],
+      [[13, 'Three, taped', 1.5], [14, 'Weathered wall', 0.785]],
+    ],
+    near: 'Come closer. <em>It’s paper.</em>',
+    nearIntro: 'The creases, tape and tears come from photos of the real thing.',
+    close: [['Torn edge', 'White paper shows where the print gave up.'], ['Under film', 'The plastic shines and wrinkles over your design.'], ['Weathered', 'Sun and rain got there before you did.'], ['Loose side', 'One edge lets go and throws a shadow.']],
+    drop: 'It takes the creases, light and wear of the paper.',
+  },
+  'clean-posters': {
+    title: 'Eight scenes. <em class="nw">Zero noise.</em>',
+    intro: 'Frames, tiles and warm wood. Click one to see it large.',
+    rows: [
+      [[1, 'In hands', 1.497], [2, 'Pink tiles', 1.303]],
+      [[3, 'Plant', 0.769], [4, 'Pale concrete', 0.827], [5, 'Wooden slats', 1.5]],
+      [[6, 'Sunlight', 0.815], [7, 'Black board', 1.5]],
+      [[8, 'Passer-by', 1.5]],
+    ],
+    near: 'Quiet scenes. <em>Real light.</em>',
+    nearIntro: 'Clean, but never flat. The light and shadows come from the photo.',
+    close: [['In hands', 'Someone’s proud of your poster.'], ['Window light', 'The sun crosses the wall and stops at the frame.'], ['Passer-by', 'A blur of life beside two sharp posters.'], ['Soft edge', 'A light shadow lifts the paper off the wood.']],
+    drop: 'It takes the light and shadow of the scene.',
+  },
+  'city-ads': {
+    title: 'Six places. <em class="nw">Prime spots.</em>',
+    intro: 'Streets, a station and one rainy night. Click one to see it large.',
+    rows: [
+      [[1, 'Street sign', 1.503], [2, 'Subway panel', 0.734]],
+      [[3, 'Sunny street', 1.5], [4, 'Bikes and ivy', 1.5]],
+      [[5, 'Rainy night', 1.5], [6, 'Tiled wall billboard', 1.5]],
+    ],
+    near: 'Street level. <em>Every detail.</em>',
+    nearIntro: 'Dents, glass and leaves stay where the photo had them.',
+    close: [['Dents and all', 'The sign has had a life. Your design joins in.'], ['Night glow', 'Your colours shine softly in the glass.'], ['Vines in front', 'The leaves hang over the frame, as they should.'], ['Station light', 'The panel catches the light above it.']],
+    drop: 'It takes the perspective, light and dirt of the scene.',
+  },
+};
+const s = sets[id];
+const src = (n: number | string) => `/images/products/${id}/${n}.jpg`;
+---
+
+<section class="band" id="spots">
+  <div class="head"><h2 set:html={s.title} /><p>{s.intro}</p></div>
+  <div class="wall">
+    {s.rows.map((row) => (
+      <div>{row.map(([n, name, r]) => <button type="button" data-n={n} style={`--r:${r}`} aria-label={`Enlarge ${name}`}><img src={src(n)} alt={`Mockup: ${name.toLowerCase()}`} loading="lazy" /><span>{name}</span></button>)}</div>
+    ))}
+  </div>
+</section>
+
+<section class="band sand">
+  <div class="head"><h2 set:html={s.near} /><p>{s.nearIntro}</p></div>
+  <div class="close">{s.close.map(([name, text], i) => <figure><img src={src(`d${i + 1}`)} alt="" loading="lazy" /><figcaption><h3>{name}</h3><p>{text}</p></figcaption></figure>)}</div>
+</section>
+
+<section class="band lime">
+  <div class="how"><h2>Open. Drop. <em>Done.</em></h2><ol>
+    <li><h3>Open</h3><p>Open a mockup in Affinity and go to the artboard that says “edit here”.</p></li>
+    <li><h3>Drop</h3><p>Put your artwork inside the named layer. {s.drop}</p></li>
+    <li><h3>Done</h3><p>The scene is already up to date. Export the mockup artboard.</p></li>
+  </ol></div>
+</section>

@@ -30,11 +30,11 @@ gallery:
 licenses:
   - name: Scripts only
     description: All 10 Offset FX scripts, personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: ""
   - name: Scripts + Texture Bundle
     description: Offset FX plus all four texture packs (140 JPGs)
-    price: 25
+    price: 45
     checkoutUrl: ""
 inside:
   - count: "10"
@@ -83,7 +83,7 @@ Pixel effects are added as a new layer above your photo. Halftone and Film Grain
 
 ## Get the textures too
 
-Pick **Scripts + Texture Bundle** to get all four texture packs with it for €25, instead of €29 when you buy them separately. They are the perfect input for Texture Overlay.
+Pick **Scripts + Texture Bundle** to get all four texture packs with it for €45, instead of €51 when you buy them separately. They are the perfect input for Texture Overlay.
 
 ## Install
 

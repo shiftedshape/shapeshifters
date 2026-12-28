@@ -30,7 +30,7 @@ gallery:
 licenses:
   - name: Scripts
     description: All 7 Acid Smudge FX scripts, personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: ""
 inside:
   - count: "7"

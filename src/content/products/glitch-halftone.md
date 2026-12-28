@@ -23,7 +23,7 @@ motif: lines
 licenses:
   - name: Standard
     description: Personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_81PnJOGAT8kEYvRIXmGm46s9nNM7osBRbIjOX3RwaON/redirect
 inside:
   - count: "46"

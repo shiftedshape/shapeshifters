@@ -6,6 +6,7 @@ import PolarEmbed from '../../components/PolarEmbed.astro';
 import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
 import AcidSmudge from '../../components/packs/AcidSmudge.astro';
 import StreetStickers from '../../components/packs/StreetStickers.astro';
+import MockupSet from '../../components/packs/MockupSet.astro';
 import site from '../../data/site.json';
 import sharp from 'sharp';
 import path from 'node:path';
@@ -26,7 +27,7 @@ const cat = categories[d.category];
 const section = cat.section as SectionKey;
 
 // Packs with something to play with get extra parts between the buy box and the details
-const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers }[product.id];
+const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'city-ads': MockupSet }[product.id];
 
 const [firstWord, ...rest] = d.title.split(' ');
 const specs = [
@@ -40,6 +41,7 @@ const views = d.gallery.length ? d.gallery : d.cover ? [{ image: d.cover, alt: d
 // Overview sheets with captions are shown whole, photos fill the frame
 const whole = await Promise.all(
   views.map(async (v) => {
+    if (section === 'mockups') return false;
     try {
       const corner = await sharp(path.join(process.cwd(), 'public', decodeURI(v.image))).extract({ left: 0, top: 0, width: 16, height: 16 }).png().toBuffer();
       const { channels } = await sharp(corner).stats();
@@ -55,6 +57,7 @@ const first = options[0];
 const label = (l?: (typeof options)[number]) => (!l?.href ? 'Checkout coming soon' : d.free ? 'Get it free' : `Buy for ${euro(l.price)}`);
 const inBundle = ['glitch-halftone', 'halftone-spray', 'noise-grain', 'noise-gradients'].includes(product.id);
 
+const bundle = (await getProducts((p) => p.id === 'texture-bundle'))[0];
 const all = await getProducts((p) => p.id !== product.id && Boolean(p.data.cardImage) && !p.data.comingSoon);
 const related = [...all.filter((p) => p.data.category === d.category), ...all.filter((p) => p.data.category !== d.category)].slice(0, 3);
 ---
@@ -114,11 +117,11 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
         {d.inside.map((x) => <li><b>{x.count}</b> {x.label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</li>)}
         {!d.comingSoon && <li><b>Free</b> updates to this pack</li>}
       </ul>
-      {inBundle && <p class="also">Also in the <a href="/products/texture-bundle/">Texture Bundle</a>: all four packs for €20.</p>}
+      {inBundle && <p class="also">Also in the <a href="/products/texture-bundle/">Texture Bundle</a>: all four packs for {priceLabel(bundle)}.</p>}
     </div>
   </section>
 
-  {Extra && <Extra />}
+  {Extra && <Extra id={product.id} />}
 
   {!Extra && d.inside.length > 0 && (
     <section class="band lime">

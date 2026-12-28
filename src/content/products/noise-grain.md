@@ -22,7 +22,7 @@ gallery:
 licenses:
   - name: Standard
     description: Personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: ""
 inside:
   - count: "53"

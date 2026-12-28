@@ -28,7 +28,7 @@ gallery:
 licenses:
   - name: Scripts
     description: All 6 Vintage Film FX scripts, personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: ""
 inside:
   - count: "6"

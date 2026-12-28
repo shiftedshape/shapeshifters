@@ -26,8 +26,8 @@
     },
     {
       "name": "Single pack",
-      "price": "€9",
-      "per": "per pack, once",
+      "price": "€12",
+      "per": "per script or texture pack<br>€19 for a mockup pack",
       "style": "sand",
       "deal": "",
       "cta": "Pick a pack",
@@ -40,8 +40,8 @@
     },
     {
       "name": "Texture bundle",
-      "price": "€20",
-      "per": "once, instead of €36",
+      "price": "€39",
+      "per": "once, instead of €48",
       "style": "lime",
       "deal": "",
       "cta": "See the bundle",
@@ -72,7 +72,7 @@
   "faq": [
     {
       "q": "Do the files work in Affinity?",
-      "a": "Yes. The scripts run inside Affinity, and the textures are JPG files you can place in any document."
+      "a": "Yes. The mockups are Affinity files, the scripts run inside Affinity, and the textures are JPG files you can place in any document."
     },
     {
       "q": "How do the scripts work?",

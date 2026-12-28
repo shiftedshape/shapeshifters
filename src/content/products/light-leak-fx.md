@@ -24,7 +24,7 @@ gallery:
 licenses:
   - name: Scripts
     description: All 4 Light Leak FX scripts, personal and commercial use
-    price: 9
+    price: 12
     checkoutUrl: ""
 inside:
   - count: "4"

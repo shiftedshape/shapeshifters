@@ -21,7 +21,11 @@ gallery:
     alt: "Sticker mockup: loose corner"
   - image: /images/products/street-stickers/5.jpg
     alt: "Sticker mockup: cracked panel"
-licenses: []
+licenses:
+  - name: Standard
+    description: Personal and commercial use
+    price: 19
+    checkoutUrl: ""
 inside:
   - count: "8"
     label: "Mockups, up to 6000 px"
@@ -42,8 +46,8 @@ specs:
   - label: "You can change"
     value: "The design, the paper texture and the contrast. All on named layers."
 featured: false
-comingSoon: true
-order: 1
+comingSoon: false
+order: 3
 ---
 
 Eight real stickers, photographed where someone stuck them. Every mockup is made natively in Affinity, with no plugins needed. Open the file, put your artwork in the design layer and export.

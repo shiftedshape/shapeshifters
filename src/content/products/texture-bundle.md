@@ -24,7 +24,7 @@ gallery:
 licenses:
   - name: Standard
     description: Personal and commercial use
-    price: 20
+    price: 39
     checkoutUrl: ""
 inside:
   - count: "46"
@@ -47,7 +47,7 @@ specs:
   - label: "Download size"
     value: "845 MB, as 4 zips"
   - label: "You save"
-    value: "\u20ac16 compared to buying the packs separately"
+    value: "€9 compared to buying the packs separately"
 featured: true
 comingSoon: false
 order: 0
@@ -56,7 +56,7 @@ cardImage: /images/cards/texture-bundle.jpg
 cardImageBig: /images/cards/bundle-large.jpg
 ---
 
-The Texture Bundle gets you every texture pack in the shop at once, for less than the price of three.
+The Texture Bundle gets you every texture pack in the shop at once, for less than buying them one by one.
 
 ## What you get
 

@@ -27,7 +27,7 @@ export const sections = {
     all: 'All mockups',
     search: 'Search devices, posters, packaging, stickers…',
     title: 'Show the work in context',
-    intro: 'Native Affinity mockups: drop your design onto a smart layer and it lands on the screen, the poster wall, the bag or the feed.',
+    intro: 'Native Affinity mockups: drop your design in and it lands on the wall, the street or the billboard.',
   },
   web: {
     label: 'Web',
