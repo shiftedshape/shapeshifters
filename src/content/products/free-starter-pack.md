@@ -1,16 +1,22 @@
 ---
 title: Free Starter Pack
 category: effects
+tools:
+  - affinity
 collection: none
 summary: Free · 1 FX script + 8 textures
-excerpt: One full Affinity script from Light Leak FX, eight hi-res textures and
-  a one-page quick start. Try the quality before you buy a set.
+excerpt: >-
+  One full Affinity script from Light Leak FX, eight hi-res textures and a
+  one-page quick start. Try the quality before you buy a set.
 free: true
 cover: /images/products/free-starter-pack/01.webp
+demoEmbed: true
+demoAspect: 16/9
 gallery:
   - image: /images/products/free-starter-pack/01.webp
-    alt: "Before and after: a cobbled street with a peach-coloured house, with a red
-      film glow bleeding over the facade and around the bright edges"
+    alt: >-
+      Before and after: a cobbled street with a peach-coloured house, with a red
+      film glow bleeding over the facade and around the bright edges
   - image: /images/products/free-starter-pack/02.webp
     alt: Cyan and green glitch texture
   - image: /images/products/free-starter-pack/03.webp
@@ -29,8 +35,9 @@ licenses:
 inside:
   - count: "1"
     label: FX script
-    text: "Halation from Light Leak FX: a warm film glow around bright highlights,
-      with live preview."
+    text: >-
+      Halation from Light Leak FX: a warm film glow around bright highlights,
+      with live preview.
   - count: "8"
     label: Hi-res textures
     text: Two from each of the four texture packs, up to 4500 px wide.
