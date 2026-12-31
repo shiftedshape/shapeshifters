@@ -21,7 +21,7 @@ gallery:
     alt: "Light Leak on a kayaker on a mountain lake"
   - image: /images/products/light-leak-fx/05.webp
     alt: "Prism Leak on a old Venetian facades"
-controls: [Style, Colours, From, Light position, Size, Brightness, Haze, Opacity, Blend mode, Shuffle]
+controls: [Style, Colours, Light position, Size, Brightness, Haze, Opacity, Blend mode, Shuffle]
 examples:
   - image: /images/products/light-leak-fx/02.webp
     alt: "Halation on a neon street at night"
