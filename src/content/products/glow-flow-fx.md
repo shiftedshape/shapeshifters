@@ -25,6 +25,11 @@ gallery:
     alt: "Sparkle Glow on a fishing boat on a tidal beach"
   - image: /images/products/glow-flow-fx/07.webp
     alt: "Sun Haze on a carousel horse in a misty field"
+settings:
+  - image: /images/script-settings/glow-flow-fx--sparkle-glow.png
+    alt: The settings window of Sparkle Glow in Affinity
+  - image: /images/script-settings/glow-flow-fx--bloom.png
+    alt: The settings window of Bloom in Affinity
 controls: [Colour, Highlights only, Spread, Brightness, Star, Number of sparkles, Size, Glow, Opacity, Blend mode]
 licenses:
   - name: Scripts

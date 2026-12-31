@@ -401,7 +401,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 /* script pages: what you can adjust on the left, a moving grid on the right */
 .adjust{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,72px);align-items:center}
 .adjust h2 em{color:var(--purple)}
-.says .big{margin-top:28px;max-width:27em;font-size:clamp(20px,1.7vw,28px);line-height:1.35}
+.says .big{text-wrap:pretty;margin-top:28px;max-width:27em;font-size:clamp(20px,1.7vw,28px);line-height:1.35}
 .says h3{margin:40px 0 14px}
 .says ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:clamp(17px,1.25vw,20px)}
 .says li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--ink)}
@@ -413,9 +413,10 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 .tile img{width:100%;height:109%;object-fit:cover}
 .tile:nth-child(3n+2){--shape:1.15}.tile:nth-child(3n){--shape:1}
 .col+.col .tile:nth-child(3n+1){--shape:1.1}.col+.col .tile:nth-child(3n+2){--shape:.78}
-.tile.panel{aspect-ratio:auto;padding:clamp(10px,1.4vw,24px);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.tile.panel{display:grid;justify-items:center;aspect-ratio:auto;border:0;cursor:zoom-in;padding:clamp(10px,1.4vw,24px);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
 .col+.col .tile.panel{background-color:var(--lime)}
-.tile.panel img{height:auto;aspect-ratio:auto;border-radius:8px}
+.tile.panel img{width:100%;max-width:299px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.3,1)}.tile.panel:hover img{transform:scale(1.03)}
+.tile.panel:focus-visible{outline-offset:-5px;outline-color:var(--ink)}
 
 /* mockup page */
 #own .stage{min-height:0;aspect-ratio:1.5;max-height:max(340px,calc(100svh - 300px));width:100%}#own .lab{align-items:start}

@@ -21,6 +21,11 @@ gallery:
     alt: "Light Leak on a kayaker on a mountain lake"
   - image: /images/products/light-leak-fx/05.webp
     alt: "Prism Leak on a old Venetian facades"
+settings:
+  - image: /images/script-settings/light-leak-fx--light-leak.png
+    alt: The settings window of Light Leak in Affinity
+  - image: /images/script-settings/light-leak-fx--lens-flare.png
+    alt: The settings window of Lens Flare in Affinity
 controls: [Style, Colours, Light position, Size, Brightness, Haze, Opacity, Blend mode, Shuffle]
 examples:
   - image: /images/products/light-leak-fx/02.webp

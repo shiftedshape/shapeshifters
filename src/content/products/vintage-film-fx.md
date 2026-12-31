@@ -25,6 +25,11 @@ gallery:
     alt: "Film Stock on a fishing boat on a tidal beach"
   - image: /images/products/vintage-film-fx/07.webp
     alt: "Glossy Print on a cove with turquoise water"
+settings:
+  - image: /images/script-settings/vintage-film-fx--film-burn.png
+    alt: The settings window of Film Burn in Affinity
+  - image: /images/script-settings/vintage-film-fx--film-stock.png
+    alt: The settings window of Film Stock in Affinity
 controls: [Look, Extra fade, Warmth, Vignette, Style, Colours, Size, Roughness, Heat, Strength, Blend mode, Shuffle]
 examples:
   - image: /images/products/vintage-film-fx/02.webp

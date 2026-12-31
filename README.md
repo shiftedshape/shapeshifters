@@ -118,11 +118,11 @@ The FX sets use the shared photos in `public/images/fx-photos/`.
 
 ## Script pages
 
-Every paid product of type Effects & scripts shows **You pull the sliders**: what you can adjust, next to a grid that
+Every paid product of type Effects & scripts shows **Make it yours**: what you can adjust, next to a grid that
 moves while you scroll (`src/components/packs/ScriptGrid.astro`). Fill it in Pages CMS:
 
 - **What you can adjust**: the settings, as a short list.
-- **Settings screenshots**: real screenshots of the settings windows. They are never cropped and sit between the examples.
+- **Settings screenshots**: real screenshots of the settings windows. They are never cropped, sit between the examples and open large on a click.
 - **Example pictures**: empty = the gallery pictures except the first. The grid hides the name tag at the bottom.
 
 Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmudge.astro`). To change a photo, put

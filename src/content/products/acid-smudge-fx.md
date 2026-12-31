@@ -27,6 +27,15 @@ gallery:
     alt: "Noise Smudge on a old Venetian facades"
   - image: /images/products/acid-smudge-fx/08.webp
     alt: "Pixel Stretch on a apartment block with blue windows"
+settings:
+  - image: /images/script-settings/acid-smudge-fx--acid-smudge.png
+    alt: The settings window of Acid Smudge in Affinity
+  - image: /images/script-settings/acid-smudge-fx--neon-sun.png
+    alt: The settings window of Neon Sun in Affinity
+  - image: /images/script-settings/acid-smudge-fx--echo-ghost.png
+    alt: The settings window of Echo Ghost in Affinity
+  - image: /images/script-settings/acid-smudge-fx--pixel-stretch.png
+    alt: The settings window of Pixel Stretch in Affinity
 controls: [Colours, Contrast, Smear, Direction, Banding, Grain, Scan lines, Poster steps, Vignette, Glitch bars, Strength, Blend mode]
 examples:
   - image: /design/fx/c-1-70.jpg

@@ -27,6 +27,11 @@ gallery:
     alt: "90s Print on a kayaker on a mountain lake"
   - image: /images/products/offset-fx/08.webp
     alt: "Broken Copier on an apartment block with blue windows"
+settings:
+  - image: /images/script-settings/offset-fx--riso-duotone.png
+    alt: The settings window of Riso Duotone in Affinity
+  - image: /images/script-settings/offset-fx--halftone.png
+    alt: The settings window of Halftone in Affinity
 controls: [Preset, Shadows ink, Midtones ink, Misregistration, Ink grain, Contrast, Dot, Dot size, Angle, Strength]
 examples:
   - image: /design/fx/o-riso-duotone.jpg
