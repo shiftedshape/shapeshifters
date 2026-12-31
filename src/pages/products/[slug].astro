@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
+import CardCompare from '../../components/CardCompare.astro';
 import PolarEmbed from '../../components/PolarEmbed.astro';
 import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
 import AcidSmudge from '../../components/packs/AcidSmudge.astro';
@@ -152,6 +153,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
 
   <section class="band sand">
     <div class="head"><h2>Get your shift <em>together.</em></h2></div>
+    <CardCompare />
     <div class="goods three">{related.map((p) => <Card product={p} />)}</div>
   </section>
 

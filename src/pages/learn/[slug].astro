@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
+import CardCompare from '../../components/CardCompare.astro';
 import { getProducts } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -44,6 +45,7 @@ const usedIn = await getProducts((p) => p.data.tutorial === lesson.id);
   {usedIn.length > 0 && (
     <section class="band sand">
       <div class="head"><h2>Used in <em>this one</em></h2></div>
+      <CardCompare />
       <div class="goods three">{usedIn.map((p) => <Card product={p} />)}</div>
     </section>
   )}

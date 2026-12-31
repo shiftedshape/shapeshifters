@@ -1,6 +1,7 @@
 ---
 /** A shop page: heading, tabs, products, then what is still in the works. */
 import Card from './Card.astro';
+import CardCompare from './CardCompare.astro';
 import type { Product } from '../lib/catalog';
 interface Props {
   title: string; // may contain <em>
@@ -30,6 +31,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
       {search && <p id="count" role="status"></p>}
     </div>
   )}
+  <CardCompare />
   <div class="goods" id="goods" data-search={search ? '' : undefined}>
     {shown.map((p) => <Card product={p} big={p.id === lead} />)}
     {!shown.length && <p class="none-yet">Nothing on this shelf yet. The first packs are being made.</p>}

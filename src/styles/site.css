@@ -556,3 +556,40 @@ body{min-height:100vh}
 .fine{margin-top:22px;font-size:15px}
 @media(max-width:1000px){.tools{grid-template-columns:1fr 1fr}.thumbs.many{grid-template-columns:repeat(4,1fr)}.filters.tabs{flex-wrap:wrap;gap:8px}.filters.tabs>*,.filters.tabs>:is(a,span):is(:first-child,:last-child){border-radius:99px;padding:0 18px;margin:0}}
 @media(max-width:600px){.tools{grid-template-columns:1fr}.filters.tabs{display:flex}.inside div+div{padding-left:0;border-left:0;border-top:var(--line);margin-top:22px}}
+
+/* product cards: looks to choose from, previews only (CardCompare.astro). Remove what isn't chosen. */
+.cardcompare{display:flex;flex-wrap:wrap;gap:0 32px;margin-bottom:14px}
+.cardcompare .compare{align-items:center}
+.cardcompare span{font-size:15px;margin-right:4px}
+.goods :is(.kind,.go){display:none}
+:root[data-hover] .goods .btn{display:none}
+:root[data-hover=button] .goods .btn{display:inline-flex}
+:root:is([data-cards=a],[data-cards=b],[data-cards=c],[data-cards=d]){
+  & .goods{--r:0px;gap:clamp(30px,3vw,48px) clamp(14px,1.6vw,26px);border:0}
+  & .goods a{border:0;background:none}
+  & .goods .ph{border:0;border-radius:var(--r);isolation:isolate}
+  & .goods div{padding:14px 0 0;gap:3px 12px}
+  & .goods small{display:none}
+  & .goods .ask{padding:clamp(18px,2vw,30px);border-radius:var(--r);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+  & .goods .ask small{display:block}
+  & .goods a:hover img{transform:scale(1.03)}
+  & .goods a:focus-visible{outline-offset:4px;border-radius:var(--r)}
+}
+:root[data-cards=a] .goods a:not(.soon,.gratis) strong{display:none}
+:root:is([data-cards=b],[data-cards=c],[data-cards=d]) .goods{--r:20px}
+:root[data-cards=d]{
+  & .goods{gap:clamp(12px,1.3vw,20px)}
+  & .goods a:not(.ask){padding:10px;border-radius:28px;background:#fffefa}
+  & .goods div{padding:14px 8px 8px}
+  & .goods a:focus-visible{border-radius:28px}
+  & .goods .ask{border-radius:28px}
+}
+:root:is([data-cards=c],[data-cards=d]) .goods .kind{position:absolute;left:12px;top:12px;display:flex;align-items:center;justify-content:center;background:var(--lime);color:var(--ink);border-radius:99px}
+:root[data-cards=c] .goods .kind{width:44px;height:44px}
+.goods .kind svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+:root[data-cards=c] .goods .kind span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-cards=d] .goods .kind{padding:6px 13px 7px;font:600 15px/1.2 var(--body)}
+:root[data-cards=d] .goods .kind svg{display:none}
+:root[data-hover=arrow] .goods .go{position:absolute;right:12px;top:12px;display:block;width:44px;height:44px;padding:11px;border-radius:99px;background:var(--ink);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.7);transition:transform .2s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
+:root[data-hover=arrow] .goods a:is(:hover,:focus-visible) .go{opacity:1;transform:none}
+@media(hover:none){:root[data-hover] .goods :is(.btn,.go){display:none}}

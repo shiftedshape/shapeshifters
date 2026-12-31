@@ -42,6 +42,15 @@ export function euro(n: number | null | undefined) {
 
 export const sectionOf = (p: Product) => categories[p.data.category].section as SectionKey;
 
+/** One word for what a product is, for the badge on its card. */
+export function kindOf(p: Product) {
+  if (p.data.free || p.id === 'texture-bundle') return 'Bundle';
+  if (p.data.category === 'effects') return 'Script';
+  if (p.data.category === 'textures') return 'Texture';
+  if (p.data.category === 'brushes') return 'Brush';
+  return { graphics: 'Template', templates: 'Template', mockups: 'Mockup', web: 'Web' }[sectionOf(p)];
+}
+
 /** How many products each type has; the menu marks empty types as "Soon". */
 export async function typeCounts() {
   const counts = {} as Record<CategoryKey, number>;

@@ -5,6 +5,7 @@ import '@fontsource/monoton/400.css';
 import '@fontsource/chango/400.css';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import CardCompare from '../components/CardCompare.astro';
 import site from '../data/site.json';
 import { getProducts, priceLabel } from '../lib/catalog';
 
@@ -61,6 +62,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 
   <section class="band" id="fresh">
     <div class="head"><h2>Shaped to <em>stand out.</em></h2><p>Buy a pack once and keep it. Updates to that pack are free.</p></div>
+    <CardCompare />
     <div class="goods">{top.map((p) => <Card product={p} />)}</div>
     <a class="btn line more" href="/shop/">See all {live.length} packs</a>
   </section>
