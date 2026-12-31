@@ -132,8 +132,8 @@ Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmud
 
 ## Design options on previews
 
-Preview builds show a small panel to compare design options (`src/components/PreviewSwitch.astro`); the live site never does.
-`src/layouts/Base.astro` sets which options exist and which one the live site uses. Links can carry a choice, e.g. `?font=vend&info=b`.
+Preview builds can show a small panel to compare design options (`src/components/PreviewSwitch.astro`); the live site never does.
+`src/layouts/Base.astro` lists the options (`tryouts`, empty now). Links can carry a choice, e.g. `?cards=b`.
 After a choice is made, remove the group and the CSS of the options that were dropped.
 
 ## Selling with Polar
