@@ -1,0 +1,162 @@
+---
+/**
+ * The full menu that slides out of the green rail.
+ * Three layouts to choose from. The live site shows `live`; previews get a switch to compare them,
+ * also with ?nav=a|b|c and &colour=green|cream in the address.
+ */
+import { getCollection } from 'astro:content';
+import { getProducts, sectionOf, learn, lessonKinds, type LessonKind, type Product } from '../lib/catalog';
+
+const live = 'a';
+const branch = process.env.CF_PAGES_BRANCH ?? process.env.BRANCH;
+const compare = import.meta.env.DEV || (branch !== undefined && branch !== 'main');
+const layouts = compare ? ['a', 'b', 'c'] : [live];
+const titles: Record<string, string> = { a: 'A. Fold out', b: 'B. All in view', c: 'C. Side by side' };
+const colours: Record<string, string> = { a: 'green', b: 'cream', c: 'green' };
+
+interface Item { label: string; href: string; img?: string; soon?: boolean }
+interface Group { label: string; href: string; all?: string; soon?: boolean; items: Item[] }
+
+const packs = await getProducts((p) => !p.data.comingSoon && !p.data.free);
+const list = (has: (p: Product) => boolean): Item[] =>
+  packs.filter(has).map((p) => ({ label: p.data.title, href: `/products/${p.id}/`, img: p.data.cover && `/menu/${p.id}.webp` }));
+const lessons = await getCollection('tutorials', (l) => !l.data.draft);
+const kinds = Object.keys(lessonKinds) as LessonKind[];
+
+const group = (label: string, href: string, has: (p: Product) => boolean): Group => {
+  const items = list(has);
+  return { label, href, all: `All ${label.toLowerCase()}`, soon: !items.length, items };
+};
+const groups: Group[] = [
+  group('Mockups', '/mockups/', (p) => sectionOf(p) === 'mockups'),
+  group('Scripts', '/graphics/effects/', (p) => p.data.category === 'effects'),
+  group('Textures', '/graphics/textures/', (p) => p.data.category === 'textures'),
+  group('Brushes', '/graphics/brushes/', (p) => p.data.category === 'brushes'),
+  {
+    label: learn.nav,
+    href: learn.href,
+    items: [
+      ...kinds.map((k) => ({ label: lessonKinds[k].nav, href: lessonKinds[k].href, soon: !lessons.some((l) => l.data.kind === k) })),
+      { label: 'Tools we use', href: '/learn/tools/' },
+    ],
+  },
+];
+const shop: Item = { label: 'Shop', href: '/shop/' };
+const more: Item[] = [
+  { label: 'Pricing', href: '/#plans' },
+  { label: 'About', href: '/about/' },
+  { label: 'Free starter pack', href: '#join' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === path ? 'page' : undefined);
+const inside = (g: Group) => path.startsWith(g.href) || g.items.some((i) => i.href === path);
+const subs = (g: Group): Item[] => [...(g.all ? [{ label: g.all, href: g.href }] : []), ...g.items];
+---
+
+<nav id="drawer" aria-label="Full menu" data-colour={colours[live]}>
+  {layouts.map((l) => (
+    <div class={`nav nav-${l}`} data-nav={l} data-default={colours[l]} hidden={l !== live}>
+      {l === 'a' && (
+        <Fragment>
+          <a class="top" href={shop.href} aria-current={current(shop.href)}>{shop.label}</a>
+          {groups.map((g) => g.items.length ? (
+            <details name="menu" open={inside(g)}>
+              <summary class="top">{g.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+              <div>{subs(g).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}</div>
+            </details>
+          ) : <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}{g.soon && <small>Soon</small>}</a>)}
+        </Fragment>
+      )}
+      {l === 'b' && (
+        <div class="cols">
+          {groups.filter((g) => g.items.length).map((g) => (
+            <div>
+              <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}</a>
+              {g.items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}
+            </div>
+          ))}
+        </div>
+      )}
+      {l === 'c' && (
+        <Fragment>
+          <a class="top" href={shop.href} aria-current={current(shop.href)}>{shop.label}</a>
+          {groups.map((g, n) => g.items.length ? (
+            <div class="step">
+              <button type="button" class="top" aria-expanded="false" aria-controls={`sub-${n}`}>{g.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+              <div class="subs" id={`sub-${n}`} hidden>
+                <button type="button" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button>
+                <a class="top" href={g.href} aria-current={current(g.href)}>{g.all ?? g.label}</a>
+                {g.items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.img && <img src={i.img} alt="" loading="lazy" width="64" height="48" />}{i.label}{i.soon && <small>Soon</small>}</a>)}
+              </div>
+            </div>
+          ) : <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}{g.soon && <small>Soon</small>}</a>)}
+        </Fragment>
+      )}
+      <div class="more">
+        {(l === 'b' ? [{ ...shop, label: 'Everything in the shop' }, ...groups.filter((g) => !g.items.length), ...more] : more).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}
+      </div>
+    </div>
+  ))}
+  {compare && (
+    <div class="try" role="group" aria-label="Compare menus">
+      {layouts.map((l) => <button type="button" data-pick={l} aria-pressed={String(l === live)}>{titles[l]}</button>)}
+      <span>
+        <button type="button" data-paint="green" aria-pressed={String(colours[live] === 'green')}>Green</button>
+        <button type="button" data-paint="cream" aria-pressed={String(colours[live] === 'cream')}>Cream</button>
+      </span>
+    </div>
+  )}
+</nav>
+
+<script>
+  const drawer = document.getElementById('drawer')!;
+
+  // C: the second level opens beside the first (on phones: over it)
+  const steps = [...drawer.querySelectorAll<HTMLButtonElement>('.step>button')];
+  const panel = (b: HTMLButtonElement) => b.nextElementSibling as HTMLElement;
+  const step = (on?: HTMLButtonElement) => steps.forEach((b) => {
+    b.setAttribute('aria-expanded', String(b === on));
+    panel(b).hidden = b !== on;
+  });
+  const narrow = matchMedia('(max-width:800px)');
+  let wait: ReturnType<typeof setTimeout>;
+  for (const b of steps) {
+    b.addEventListener('click', () => {
+      clearTimeout(wait);
+      step(b);
+      if (narrow.matches) panel(b).querySelector<HTMLElement>('.back')!.focus();
+    });
+    // a short wait, so moving diagonally to the second level doesn't switch it
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !narrow.matches) wait = setTimeout(() => step(b), 110); });
+    b.addEventListener('pointerleave', () => clearTimeout(wait));
+    panel(b).querySelector('.back')!.addEventListener('click', () => { step(); b.focus(); });
+  }
+
+  // previews only: compare the menus. The choice stays while you click through the site.
+  const picks = drawer.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  if (picks.length) {
+    const paints = drawer.querySelectorAll<HTMLButtonElement>('[data-paint]');
+    const paint = (c: string) => {
+      drawer.dataset.colour = c;
+      paints.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.paint === c)));
+      sessionStorage.setItem('colour', c);
+    };
+    const pick = (l: string, c?: string | null) => {
+      const to = drawer.querySelector<HTMLElement>(`[data-nav="${l}"]`);
+      if (!to) return;
+      drawer.querySelectorAll<HTMLElement>('[data-nav]').forEach((n) => (n.hidden = n !== to));
+      picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === l)));
+      sessionStorage.setItem('nav', l);
+      step();
+      paint(c === 'green' || c === 'cream' ? c : to.dataset.default!);
+    };
+    picks.forEach((p) => p.addEventListener('click', () => pick(p.dataset.pick!)));
+    paints.forEach((p) => p.addEventListener('click', () => paint(p.dataset.paint!)));
+    const ask = new URLSearchParams(location.search);
+    if (/^[abc]$/.test(ask.get('nav') ?? '')) {
+      pick(ask.get('nav')!, ask.get('colour'));
+      addEventListener('load', () => { if (!drawer.classList.contains('open')) document.getElementById('menu')!.click(); });
+    } else if (sessionStorage.getItem('nav')) pick(sessionStorage.getItem('nav')!, sessionStorage.getItem('colour'));
+  }
+</script>

@@ -114,7 +114,10 @@ export const collectionsInfo = {
 export type CollectionKey = keyof typeof collectionsInfo;
 export const collectionKeys = Object.keys(collectionsInfo) as [CollectionKey, ...CollectionKey[]];
 
-/** Learn: the kinds of lessons, each with its own page. */
+/** Learn: tutorials, cheat sheets and tips. Change `nav` to rename the category in the menu. */
+export const learn = { nav: 'Learn', href: '/learn/' } as const;
+
+/** The kinds of lessons, each with its own page. */
 export const lessonKinds = {
   tutorial: { nav: 'Tutorials', title: 'Tutorials', href: '/learn/tutorials/' },
   cheatsheet: { nav: 'Cheat sheets', title: 'Cheat sheets', href: '/learn/cheat-sheets/' },
