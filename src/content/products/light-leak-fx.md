@@ -15,27 +15,22 @@ gallery:
     alt: "Light Leak FX: all 4 effects, each on a different photo"
   - image: /images/products/light-leak-fx/02.webp
     alt: "Halation on a neon street at night"
+    name: "Halation"
   - image: /images/products/light-leak-fx/03.webp
     alt: "Lens Flare on a rowing boat on a sandy beach"
+    name: "Lens Flare"
   - image: /images/products/light-leak-fx/04.webp
     alt: "Light Leak on a kayaker on a mountain lake"
+    name: "Light Leak"
   - image: /images/products/light-leak-fx/05.webp
-    alt: "Prism Leak on a old Venetian facades"
+    alt: "Prism Leak on old Venetian facades"
+    name: "Prism Leak"
 settings:
   - image: /images/script-settings/light-leak-fx--light-leak.png
     alt: The settings window of Light Leak in Affinity
   - image: /images/script-settings/light-leak-fx--lens-flare.png
     alt: The settings window of Lens Flare in Affinity
 controls: [Style, Colours, Light position, Size, Brightness, Haze, Opacity, Blend mode, Shuffle]
-examples:
-  - image: /images/products/light-leak-fx/02.webp
-    alt: "Halation on a neon street at night"
-  - image: /images/products/light-leak-fx/03.webp
-    alt: "Lens Flare on a rowing boat on a sandy beach"
-  - image: /images/products/light-leak-fx/04.webp
-    alt: "Light Leak on a kayaker on a mountain lake"
-  - image: /images/products/light-leak-fx/05.webp
-    alt: "Prism Leak on a old Venetian facades"
 licenses:
   - name: Scripts
     description: All 4 Light Leak FX scripts, personal and commercial use

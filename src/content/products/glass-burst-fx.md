@@ -14,19 +14,26 @@ gallery:
   - image: /images/products/glass-burst-fx/01.webp
     alt: "Glass Burst FX: all 7 effects, each on a different photo"
   - image: /images/products/glass-burst-fx/02.webp
-    alt: "Dot Glass on a orange lilies by the sea"
+    alt: "Dot Glass on orange lilies by the sea"
+    name: "Dot Glass"
   - image: /images/products/glass-burst-fx/03.webp
     alt: "Fluted Glass on a cove with turquoise water"
+    name: "Fluted Glass"
   - image: /images/products/glass-burst-fx/04.webp
     alt: "Liquid Glass on a kayaker on a mountain lake"
+    name: "Liquid Glass"
   - image: /images/products/glass-burst-fx/05.webp
     alt: "Refracted Glass on a neon street at night"
+    name: "Refracted Glass"
   - image: /images/products/glass-burst-fx/06.webp
-    alt: "Scratched Glass on a orange bicycle by a shop window"
+    alt: "Scratched Glass on an orange bicycle by a shop window"
+    name: "Scratched Glass"
   - image: /images/products/glass-burst-fx/07.webp
-    alt: "Tile Glass on a apartment block with blue windows"
+    alt: "Tile Glass on an apartment block with blue windows"
+    name: "Tile Glass"
   - image: /images/products/glass-burst-fx/08.webp
     alt: "Wave Glass on a fishing boat on a tidal beach"
+    name: "Wave Glass"
 settings:
   - image: /images/script-settings/glass-burst-fx--fluted-glass.png
     alt: The settings window of Fluted Glass in Affinity

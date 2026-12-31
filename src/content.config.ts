@@ -38,13 +38,11 @@ const products = defineCollection({
     demoEmbed: z.boolean().default(true),
     demoAspect: z.enum(['16/9', '3/2', '4/3', '1/1', '4/5']).default('16/9'),
     gallery: z
-      .array(z.object({ image: z.string(), alt: z.string(), before: z.string().optional() }))
+      .array(z.object({ image: z.string(), alt: z.string(), name: z.string().optional(), before: z.string().optional() }))
       .default([]),
-    // Script pages: what you can adjust, screenshots of the settings windows and example pictures for the grid.
-    // Without examples the grid uses the gallery, except its first picture.
+    // Script pages: what you can adjust, with screenshots of the settings windows
     controls: z.array(z.string()).default([]),
     settings: z.array(z.object({ image: z.string(), alt: z.string() })).default([]),
-    examples: z.array(z.object({ image: z.string(), alt: z.string() })).default([]),
     licenses: z
       .array(
         z.object({

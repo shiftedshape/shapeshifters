@@ -267,22 +267,20 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+"}details[open] summary::after{content:"–"}
 details p{padding:0 0 24px;max-width:62ch}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.join .mo{--h:clamp(84px,10vw,164px)}
-.join form{display:flex;border:var(--line);border-radius:99px 0 0 99px;overflow:hidden;margin:28px 0 12px;background:#fff;color:var(--ink)}
+.seal{justify-self:center;width:min(100%,clamp(220px,27vw,430px));color:var(--lime);transform:rotate(-11deg)}
+.join form{display:flex;border:var(--line);border-radius:99px;overflow:hidden;margin:28px 0 12px;background:#fff;color:var(--ink)}
 .join input{flex:1;border:0;background:none;padding:0 18px 0 28px;height:62px;font-size:17px}
 .join form .btn{border-radius:0;border-left:var(--line);min-height:62px;transform:none}
 .join form .btn::before{border:0}
-/* inside the field the halftone sits on the face itself */
-.join form .btn::after{z-index:-1;inset:50% 0 0;--dot:var(--ink);transform:none;opacity:.35;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)}
+.join form .btn::after{display:none}
 .join h2{margin-bottom:20px}
 .join p{max-width:44ch}
 
 footer{position:relative;padding:48px var(--pad) 24px var(--left);overflow:hidden}
-footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px}
 footer .cols p{font-size:16px}
 footer a{display:block;padding:7px 0;text-decoration:none}
 footer a:hover{color:var(--lime)}
-footer .giant{font:700 clamp(48px,14.2vw,250px)/.8 var(--display);letter-spacing:-.03em;margin:64px 0 .24em -.04em;color:transparent;-webkit-text-stroke:1.5px var(--lime);white-space:nowrap}
 
 /* about */
 .abouthead{padding-top:clamp(40px,6vw,90px)}
@@ -329,9 +327,7 @@ footer .giant{font:700 clamp(48px,14.2vw,250px)/.8 var(--display);letter-spacing
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .thumbs button,.pick button,.sheet button{border:0;padding:0;background:none;cursor:pointer;position:relative}
 .thumbs img,.pick img{width:100%;aspect-ratio:1.5;object-fit:cover}
-/* the same selection frame as in the hero */
-:is(.thumbs,.pick) button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--purple);background:
- linear-gradient(#fff,#fff) 0 0/9px 9px no-repeat,linear-gradient(#fff,#fff) 100% 0/9px 9px no-repeat,linear-gradient(#fff,#fff) 0 100%/9px 9px no-repeat,linear-gradient(#fff,#fff) 100% 100%/9px 9px no-repeat}
+:is(.thumbs,.pick) button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--purple)}
 .dark .pick button[aria-pressed=true]::after{border-color:var(--lime)}
 .buy .crumb{font-size:16px;margin-bottom:22px}
 .buy h1{font-size:clamp(46px,5.3vw,96px);text-wrap:balance}
@@ -398,20 +394,51 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 .told{min-height:14.5em}
 .cantap{display:none}
 
-/* script pages: what you can adjust, above a full-width grid where every picture is whole */
+/* script pages: every effect at the top, in three layouts */
+.fx img{position:absolute;inset:0;width:100%;height:112%;max-width:none;object-fit:cover}
+.fx figure,.fx button{position:relative;overflow:hidden;margin:0}
+.fx button{display:block;width:100%;min-width:0;border:0;padding:0;background:none;cursor:pointer}
+.fx button:focus-visible{outline-offset:-3px}
+.fx :is(figcaption,span){position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:var(--lime);color:var(--ink);font:600 15px/1.2 var(--body);white-space:nowrap}
+/* A: large picture with small thumbs beside it */
+.fx-a:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;aspect-ratio:1.42}
+.fx-a .fxmain{order:2;min-height:0}.fx-a figure{height:100%}
+.fx-a .fxall{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-flow:column;gap:8px;min-height:0}
+.fx-a button{width:clamp(56px,6vw,92px);height:100%}
+.fx-a .odd button:last-child{grid-row:span 2}
+.fx-a button span{display:none}
+.fx-a button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--purple)}
+/* B: one large, all others around it */
+.fx-b .fxall{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-flow:dense;gap:8px}
+.fx-b button{aspect-ratio:1.08}
+.fx-b button[aria-pressed=true]{grid-area:1/1/span var(--high)/span var(--wide);aspect-ratio:auto;cursor:default}
+.fx-b button:not([aria-pressed=true]) span{left:6px;bottom:6px;padding:3px 8px;font-size:12px;opacity:0;transition:opacity .15s}
+.fx-b button:is(:hover,:focus-visible) span{opacity:1!important}
+/* C: tall slices, the chosen one opens */
+.fx-c .fxall{display:flex;gap:6px;aspect-ratio:1.42}
+.fx-c button{flex:1 1 0;transition:flex-grow .45s cubic-bezier(.2,.8,.3,1)}
+.fx-c button[aria-pressed=true]{flex-grow:calc(var(--n)*1.15)}
+.fx-c button:not([aria-pressed=true]) span{opacity:0}
+.fx-c span{transition:opacity .2s .15s}
+.compare{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.compare button{padding:8px clamp(9px,1vw,14px);border:var(--line);border-radius:99px;background:none;font:600 15px/1.2 var(--body);cursor:pointer}
+.compare button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* script pages: what you can adjust, beside the settings windows */
 #adjust h2 em{color:var(--purple)}
 #adjust .head p{font-size:clamp(17px,1.35vw,21px);line-height:1.4;text-wrap:pretty}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(28px,5vw,88px);align-items:start}
 .knobs h3{margin-bottom:16px}
-.knobs ul{list-style:none;margin:0 0 clamp(32px,4vw,56px);padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px;font-size:clamp(17px,1.25vw,20px)}
+.knobs ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink);font-size:clamp(17px,1.25vw,20px)}
 .knobs li{padding:9px 0;border-top:1px solid var(--ink)}
-.mosaic,.mosaic>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.mosaic>div>div{display:grid;gap:12px}
-.tile{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
-.tile img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
-.tile:hover img{transform:scale(1.03)}
-.tile.panel{display:grid;justify-items:center;padding:6%;background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
-.mosaic>div+div .tile.panel{background-color:var(--lime)}
-.tile.panel img{max-width:360px}
+.windows{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px,3.4vw,56px)}
+.windows>div{flex:0 1 340px;min-width:0;display:grid;gap:clamp(20px,2.4vw,36px)}
+.windows.four{gap:clamp(12px,1.4vw,22px)}
+.windows.four>div:nth-child(3){margin-top:clamp(30px,4vw,64px)}
+.tileicon{width:clamp(84px,9vw,132px);justify-self:end}
+.tile{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.tile img{width:100%;height:auto;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.tile:hover img{transform:translateY(-6px)}
 
 /* mockup page */
 #own .stage{min-height:0;aspect-ratio:1.5;max-height:max(340px,calc(100svh - 300px));width:100%}#own .lab{align-items:start}
@@ -434,7 +461,6 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 .close figcaption{padding:16px 16px 22px}.close h3{margin-bottom:8px}
 #zoom img{max-height:90svh;width:auto;max-width:100%;margin:auto}
 
-footer .giant{-webkit-text-stroke:0;color:var(--lime)}
 .mo .r:last-child b{font-size:clamp(28px,4.2vw,66px)}
 #supply .r:last-child span{display:none}
 
@@ -445,7 +471,7 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   h1{font-size:clamp(50px,11.5vw,120px)}
   .hero{margin:0;padding-top:clamp(36px,7vw,72px);}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:26px 0 0}
   .goods,.rules,.plans,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
-  .product,.lab,.how{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.mosaic>div{grid-template-columns:1fr}.knobs ul{grid-template-columns:1fr 1fr}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
+  .product,.lab,.how{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.windows.four{display:grid;grid-template-columns:1fr 1fr}.windows.four>div:nth-child(3){margin-top:0}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
   .rules div:nth-child(3){padding-left:0;border-left:0}.rules div:nth-child(n+3){border-top:var(--line);margin-top:24px}
   .plans>div{min-height:0}.plans>div:nth-child(3){border-left:0}.plans>div:nth-child(n+3){border-top:var(--line)}
   .head{grid-template-columns:1fr}
@@ -467,7 +493,7 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   .bar{flex-direction:column;align-items:stretch}.filters button,.filters button:is(:first-child,:last-child){padding:0 6px;font-size:16px;white-space:nowrap}
   .how ol{grid-template-columns:1fr}.how li+li{padding-left:0;border-left:0;border-top:var(--line);margin-top:18px}
   dl div{grid-template-columns:1fr;gap:4px}
-  .thumbs.seven{grid-template-columns:repeat(4,1fr)}.mosaic,.mosaic>div,.mosaic>div>div{gap:8px}#trip .lab{grid-template-columns:1fr}#trip .shot{aspect-ratio:1.9}
+  .thumbs.seven{grid-template-columns:repeat(4,1fr)}.panels{grid-template-columns:1fr}.windows:not(.four){flex-direction:column;align-items:center}.windows:not(.four)>div{flex:none;width:min(100%,300px)}.fx-a:not([hidden]){aspect-ratio:.98;gap:8px}.fx-a .fxall{gap:6px}.fx-a button{width:44px}.fx-c .fxall{flex-direction:column;aspect-ratio:.72}.fx-c button{width:100%}.fx-b button:not([aria-pressed=true]) span{display:none}.seal{width:210px;justify-self:start}#trip .lab{grid-template-columns:1fr}#trip .shot{aspect-ratio:1.9}
   .stage{min-height:78vw}.stage,.ctrl{min-width:0}
   .buybar b{font-size:19px}.buybar .btn{padding:4px 16px;font-size:16px;white-space:nowrap}
   .ba{aspect-ratio:1.1}
@@ -479,7 +505,7 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   .duo>div,.duo.flip>div{padding-left:var(--left)}
   .yesno>div+div{padding-left:var(--left);border-left:0;border-top:var(--line)}
   .duo>img,.duo.flip>img{order:0;border:0;border-top:var(--line);border-radius:0;min-height:260px}
-  .join form{flex-direction:column;border-radius:28px 28px 0 0}.join form .btn{border-left:0;border-top:var(--line)}
+  .join form{flex-direction:column;border-radius:31px}.join form .btn{border-left:0;border-top:var(--line)}
   .join input{flex:none}
 }
 /* no hover on touch screens, so show the colour and the button right away */

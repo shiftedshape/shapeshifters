@@ -15,18 +15,25 @@ gallery:
     alt: "Acid Smudge FX: all 7 effects, each on a different photo"
   - image: /images/products/acid-smudge-fx/02.webp
     alt: "Acid Map on a cove with turquoise water"
+    name: "Acid Map"
   - image: /images/products/acid-smudge-fx/03.webp
     alt: "Acid Smudge on a kayaker on a mountain lake"
+    name: "Acid Smudge"
   - image: /images/products/acid-smudge-fx/04.webp
-    alt: "Echo Ghost on a orange bicycle by a shop window"
+    alt: "Echo Ghost on an orange bicycle by a shop window"
+    name: "Echo Ghost"
   - image: /images/products/acid-smudge-fx/05.webp
     alt: "Gloom on a carousel horse in a misty field"
+    name: "Gloom"
   - image: /images/products/acid-smudge-fx/06.webp
     alt: "Neon Sun on a neon street at night"
+    name: "Neon Sun"
   - image: /images/products/acid-smudge-fx/07.webp
-    alt: "Noise Smudge on a old Venetian facades"
+    alt: "Noise Smudge on old Venetian facades"
+    name: "Noise Smudge"
   - image: /images/products/acid-smudge-fx/08.webp
-    alt: "Pixel Stretch on a apartment block with blue windows"
+    alt: "Pixel Stretch on an apartment block with blue windows"
+    name: "Pixel Stretch"
 settings:
   - image: /images/script-settings/acid-smudge-fx--acid-smudge.png
     alt: The settings window of Acid Smudge in Affinity
@@ -37,27 +44,6 @@ settings:
   - image: /images/script-settings/acid-smudge-fx--pixel-stretch.png
     alt: The settings window of Pixel Stretch in Affinity
 controls: [Colours, Contrast, Smear, Direction, Banding, Grain, Scan lines, Poster steps, Vignette, Glitch bars, Strength, Blend mode]
-examples:
-  - image: /design/fx/c-1-70.jpg
-    alt: "Acid Smudge on a kayaker, in yellow and violet"
-  - image: /design/fx/g-neon-sun.jpg
-    alt: "Neon Sun on a neon street at night"
-  - image: /design/fx/c-2-140.jpg
-    alt: "Acid Smudge on a kayaker, in electric blue with a long smear"
-  - image: /design/fx/g-pixel-stretch.jpg
-    alt: "Pixel Stretch on an apartment block"
-  - image: /design/fx/l-horse-acid-map.jpg
-    alt: "Acid Map on a carousel horse"
-  - image: /design/fx/g-noise-smudge.jpg
-    alt: "Noise Smudge on old Venetian facades"
-  - image: /design/fx/c-5-0.jpg
-    alt: "Acid Smudge on a kayaker, in red ink without smear"
-  - image: /design/fx/g-echo-ghost.jpg
-    alt: "Echo Ghost on a bicycle by a shop window"
-  - image: /design/fx/c-4-200.jpg
-    alt: "Acid Smudge on a kayaker, in green with the longest smear"
-  - image: /design/fx/g-gloom.jpg
-    alt: "Gloom on a carousel horse in a misty field"
 licenses:
   - name: Scripts
     description: All 7 Acid Smudge FX scripts, personal and commercial use

@@ -118,13 +118,14 @@ The FX sets use the shared photos in `public/images/fx-photos/`.
 
 ## Script pages
 
-Every paid product of type Effects & scripts shows **Make it yours**: what you can adjust, above a
-full-width grid (`src/components/packs/ScriptGrid.astro`). Fill it in Pages CMS:
+The top of the page shows every gallery picture that has an **Effect name**, so give each effect in the pack one
+(`src/components/packs/ScriptHero.astro`). The bottom 11% of a picture is hidden, because the current ones have a name tag there.
+
+Below that, every paid product of type Effects & scripts shows **Make it yours**
+(`src/components/packs/ScriptGrid.astro`). Fill it in Pages CMS:
 
 - **What you can adjust**: the settings, as a short list.
-- **Settings screenshots**: real screenshots of the settings windows. They sit between the examples.
-- **Example pictures**: empty = the gallery pictures except the first. The
-  grid never crops: every picture and settings window is shown whole and opens large on a click.
+- **Settings screenshots**: real screenshots of the settings windows, with transparent corners. Two or four work best.
 
 Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmudge.astro`). To change a photo, put
 `l-<name>.jpg` and `l-<name>-<effect>.jpg` for all seven effects in `public/design/fx/` and change its name in that file.

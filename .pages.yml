@@ -171,6 +171,10 @@ content:
           - name: alt
             label: Alt text
             type: string
+          - name: name
+            label: Effect name (scripts)
+            type: string
+            description: On a script page, every picture with an effect name appears at the top of the page.
           - name: before
             label: Before image (optional)
             type: image
@@ -184,19 +188,7 @@ content:
         label: Settings screenshots (scripts)
         type: object
         list: true
-        description: Screenshots of the settings windows in Affinity. They appear between the examples in the grid.
-        fields:
-          - name: image
-            label: Image
-            type: image
-          - name: alt
-            label: Alt text
-            type: string
-      - name: examples
-        label: Example pictures (scripts)
-        type: object
-        list: true
-        description: Pictures for the grid. Empty = the gallery pictures except the first.
+        description: Screenshots of the settings windows in Affinity. They appear next to the list of what you can adjust.
         fields:
           - name: image
             label: Image
