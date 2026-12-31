@@ -27,6 +27,21 @@ gallery:
     alt: "90s Print on a kayaker on a mountain lake"
   - image: /images/products/offset-fx/08.webp
     alt: "Broken Copier on an apartment block with blue windows"
+examples:
+  - image: /design/fx/o-riso-duotone.jpg
+    alt: "Riso Duotone on a kitten photo"
+  - image: /images/products/offset-fx/07.webp
+    alt: "90s Print on a kayaker on a mountain lake"
+  - image: /design/fx/o-halftone.jpg
+    alt: "Halftone on a kitten photo"
+  - image: /design/fx/o-glitch-slices.jpg
+    alt: "Glitch Slices on a kitten photo"
+  - image: /images/products/offset-fx/08.webp
+    alt: "Broken Copier on an apartment block with blue windows"
+  - image: /design/fx/o-photocopy.jpg
+    alt: "Photocopy on a kitten photo"
+  - image: /design/fx/o-texture-overlay.jpg
+    alt: "Texture Overlay on a kitten photo"
 licenses:
   - name: Scripts only
     description: All 10 Offset FX scripts, personal and commercial use

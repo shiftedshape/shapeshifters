@@ -175,6 +175,41 @@ content:
             label: Before image (optional)
             type: image
             description: The same photo without the effect. Turns this image into a before/after slider.
+      - name: controls
+        label: What you can adjust (scripts)
+        type: string
+        list: true
+        description: Settings listed on a script page, e.g. Grain or Direction.
+      - name: settings
+        label: Settings screenshots (scripts)
+        type: object
+        list: true
+        description: Screenshots of the settings windows in Affinity. They appear between the examples in the moving grid.
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: alt
+            label: Alt text
+            type: string
+      - name: examples
+        label: Example pictures (scripts)
+        type: object
+        list: true
+        description: Pictures for the moving grid. Empty = the gallery pictures except the first.
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: alt
+            label: Alt text
+            type: string
+          - name: focus
+            label: Keep in view
+            type: select
+            description: The grid crops the sides. Pick the side that has to stay visible.
+            options:
+              values: [left, center, right]
       - name: color
         label: Placeholder colour
         type: select

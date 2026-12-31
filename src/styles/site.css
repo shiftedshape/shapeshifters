@@ -11,6 +11,7 @@
   --ink:#0c0c0d;
   --navy:#17182b;
   --rail:80px;
+  --foot:var(--rail); /* search button and buy bar share this height, so their top lines meet */
   --top:20px;
   --w:1.5px;
   --line:var(--w) solid var(--ink);
@@ -50,7 +51,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #rail{position:fixed;z-index:21;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;border-right:var(--line)}
 #rail .s,#rail button{flex:none;display:grid;place-items:center;width:100%;height:var(--rail);padding:0;border:0;background:none;cursor:pointer}
 #rail .s,#menu{border-bottom:var(--line)}
-#rail #seek{border-top:var(--line)}
+#rail #seek{height:var(--foot);border-top:var(--line)}
 #rail .s svg{width:62%;fill:var(--navy)}
 #menu svg{width:36px}
 #rail nav{flex:1;display:flex;flex-direction:column;padding:14px 0;overflow:hidden auto;scrollbar-width:none}
@@ -220,7 +221,7 @@ a.r:hover>.p{border-radius:0}
 .goods strong{font:700 16px/1.4 var(--mono)}
 .goods small{font-size:15px;grid-column:1/-1}
 .goods i{grid-column:1/-1;font:italic 400 23px/1.15 "Instrument Serif",serif;color:var(--purple)}.goods .big i{font-size:clamp(26px,2.4vw,36px)}
-.buy .tag{font:italic 400 clamp(26px,2.2vw,34px)/1.1 "Instrument Serif",serif;margin-top:22px}.buy .tag+.lead{margin-top:10px}
+.buy .tag{font:italic 400 clamp(26px,2.2vw,34px)/1.1 "Instrument Serif",serif;color:var(--purple);margin-top:22px}.buy .tag+.lead{margin-top:10px}
 .goods .ph{position:relative;overflow:hidden;border-bottom:var(--line);display:block;padding:0}
 .goods .ph img{border:0;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .goods .btn{position:absolute;left:50%;bottom:22px;margin-left:-82px;width:164px;min-height:50px;padding:8px 12px;--bg:var(--lime);color:var(--ink);opacity:0;transform:translateY(16px);transition:transform .22s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
@@ -333,8 +334,7 @@ footer .giant{font:700 clamp(48px,14.2vw,250px)/.8 var(--display);letter-spacing
  linear-gradient(#fff,#fff) 0 0/9px 9px no-repeat,linear-gradient(#fff,#fff) 100% 0/9px 9px no-repeat,linear-gradient(#fff,#fff) 0 100%/9px 9px no-repeat,linear-gradient(#fff,#fff) 100% 100%/9px 9px no-repeat}
 .dark .pick button[aria-pressed=true]::after{border-color:var(--lime)}
 .buy .crumb{font-size:16px;margin-bottom:22px}
-.buy h1{font-size:clamp(46px,5.3vw,96px)}
-.buy h1 em{margin-left:0}
+.buy h1{font-size:clamp(46px,5.3vw,96px);text-wrap:balance}
 .buy .lead{font-size:clamp(17px,1.35vw,20px);margin:22px 0 26px;max-width:42ch}
 .cost{display:flex;align-items:center;gap:18px;margin-bottom:20px}
 .cost strong{padding-right:.05em;font:700 clamp(58px,5.4vw,92px)/.85 var(--display);letter-spacing:-.025em}
@@ -373,10 +373,10 @@ dl{margin:0;border-top:var(--line)}
 dl div{display:grid;grid-template-columns:1fr 2.4fr;gap:20px;padding:17px 0;border-bottom:var(--line)}
 dt{font-weight:700}dd{margin:0}
 mark{background:var(--lime);color:inherit;padding:2px 7px}
-.buybar{position:fixed;z-index:12;left:var(--rail);right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--pad) 14px;border-top:var(--line);transform:translateY(110%);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+.buybar{position:fixed;z-index:12;left:var(--rail);right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--foot);padding:0 var(--pad) 3px;border-top:var(--line);transform:translateY(110%);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
 .buybar.show{transform:none}
 .buybar b{font:600 24px/1 var(--display);letter-spacing:0}
-.buybar .btn{min-height:50px}
+.buybar .btn{min-height:min(50px,calc(var(--foot) - 16px));padding-block:4px}
 
 /* script page */
 .gal .ba{aspect-ratio:1.36}.gal .ba:focus-within{outline-color:var(--purple)}
@@ -385,22 +385,37 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 .trips button{border:0;border-top:1px solid var(--hair);background:none;padding:8px 0 9px;text-align:left;font:700 clamp(25px,2.25vw,40px)/1.05 var(--display);letter-spacing:0;color:#96938b;cursor:pointer;transition:color .12s,padding .2s}
 .trips button:first-child{border-top:0;padding-top:0}
 .trips button:hover{color:var(--paper)}
-.trips button[aria-pressed=true]{color:var(--lime);padding-left:14px}
-#trip .stage{aspect-ratio:1.5;width:100%;min-height:0;max-height:max(340px,calc(100svh - 400px))}#trip .lab{align-items:start}
-#orig{position:absolute;right:20px;bottom:22px;--dot:var(--ink);min-height:50px}
-.about{display:grid;grid-template-columns:2.2fr 1fr;gap:clamp(20px,2.6vw,40px);margin-top:24px}
-#tripwhat{font:400 clamp(21px,1.9vw,30px)/1.3 var(--body);letter-spacing:0;max-width:34em}
-#tripknobs b{display:block;color:var(--lime)}
-.mood img{width:100%;aspect-ratio:2.1;max-height:max(300px,calc(100svh - 440px));object-fit:cover}
-.swatches{display:grid;grid-template-columns:repeat(10,1fr);margin-top:10px;gap:8px}
-.swatches button{display:flex;flex-direction:column;border:0;padding:0;background:none;text-align:left;cursor:pointer;font-size:15px;line-height:1.2}
-.swatches i{display:block;width:100%;height:clamp(56px,5vw,84px);margin-bottom:8px;transition:transform .18s cubic-bezier(.3,.7,.4,1.4)}
-.swatches button:hover i{transform:translateY(-5px)}
-.swatches button[aria-pressed=true] i{outline:3px solid var(--purple);outline-offset:2px}
-.swatches button[aria-pressed=true] span{font-weight:700}
-.smear{display:grid;grid-template-columns:auto 1fr 3.2em;gap:22px;align-items:center;margin-top:26px;font:600 clamp(20px,1.7vw,27px)/1 var(--body)}
-.smear input{width:100%;height:34px;margin:0;accent-color:var(--purple);cursor:ew-resize}
-.smear output{text-align:right}
+.trips button.on{color:var(--lime);padding-left:14px}
+.trips button[aria-pressed=true]::after{content:"";float:right;width:.42em;height:.42em;margin:.36em .2em 0 0;background:var(--lime)}
+/* two photos above each other that fit the window together, names on the right */
+.pair{display:grid;gap:10px}
+.shot{position:relative;overflow:hidden;aspect-ratio:1.5;width:100%;max-height:max(230px,calc((100svh - var(--foot) - 70px)/2))}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .fx{opacity:0;transition:opacity .22s}.shot.on .fx{opacity:1}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.told h3{margin:24px 0 8px;color:var(--lime);font-size:clamp(24px,1.9vw,32px)}
+.told p{font-size:clamp(18px,1.4vw,22px);line-height:1.35}
+.told{min-height:14.5em}
+.cantap{display:none}
+
+/* script pages: what you can adjust on the left, a moving grid on the right */
+.adjust{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,72px);align-items:center}
+.adjust h2 em{color:var(--purple)}
+.says .big{margin-top:28px;max-width:27em;font-size:clamp(20px,1.7vw,28px);line-height:1.35}
+.says h3{margin:40px 0 14px}
+.says ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:clamp(17px,1.25vw,20px)}
+.says li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--ink)}
+.drift{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;overflow:hidden;max-height:clamp(520px,calc(100svh - var(--foot) - 60px),900px)}
+.drift .col{display:grid;gap:12px;will-change:transform}
+.tile{overflow:hidden}
+/* most example pictures carry a name tag at the bottom: the extra height pushes it out of view */
+.tile{aspect-ratio:var(--shape,.8)}
+.tile img{width:100%;height:109%;object-fit:cover}
+.tile:nth-child(3n+2){--shape:1.15}.tile:nth-child(3n){--shape:1}
+.col+.col .tile:nth-child(3n+1){--shape:1.1}.col+.col .tile:nth-child(3n+2){--shape:.78}
+.tile.panel{aspect-ratio:auto;padding:clamp(10px,1.4vw,24px);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.col+.col .tile.panel{background-color:var(--lime)}
+.tile.panel img{height:auto;aspect-ratio:auto;border-radius:8px}
 
 /* mockup page */
 #own .stage{min-height:0;aspect-ratio:1.5;max-height:max(340px,calc(100svh - 300px));width:100%}#own .lab{align-items:start}
@@ -434,7 +449,7 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   h1{font-size:clamp(50px,11.5vw,120px)}
   .hero{margin:0;padding-top:clamp(36px,7vw,72px);}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:26px 0 0}
   .goods,.rules,.plans,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
-  .product,.lab,.how,.about{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(5,1fr)}
+  .product,.lab,.how,.adjust{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.drift{max-height:min(130vw,80svh)}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
   .rules div:nth-child(3){padding-left:0;border-left:0}.rules div:nth-child(n+3){border-top:var(--line);margin-top:24px}
   .plans>div{min-height:0}.plans>div:nth-child(3){border-left:0}.plans>div:nth-child(n+3){border-top:var(--line)}
   .head{grid-template-columns:1fr}
@@ -443,7 +458,7 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   .close{grid-template-columns:1fr 1fr}.close figure:nth-child(3){border-left:0}.close figure:nth-child(n+3){border-top:var(--line)}
 }
 @media(max-width:600px){
-  :root{--rail:50px;--top:10px}
+  :root{--rail:50px;--foot:60px;--top:10px}
   body{font-size:16px}
   #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer a{min-height:58px;padding:0 18px}#drawer b{font-size:25px}#find{padding:14px}
   #word{font-size:17px;max-width:9em}.pill{flex:none}
@@ -456,9 +471,9 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   .bar{flex-direction:column;align-items:stretch}.filters button,.filters button:is(:first-child,:last-child){padding:0 6px;font-size:16px;white-space:nowrap}
   .how ol{grid-template-columns:1fr}.how li+li{padding-left:0;border-left:0;border-top:var(--line);margin-top:18px}
   dl div{grid-template-columns:1fr;gap:4px}
-  .thumbs.seven{grid-template-columns:repeat(4,1fr)}#orig{right:12px;bottom:14px;min-height:44px;font-size:16px}.swatches{gap:6px}.swatches button{font-size:13px}.smear{gap:12px}
+  .thumbs.seven{grid-template-columns:repeat(4,1fr)}.drift,.drift .col{gap:8px}#trip .lab{grid-template-columns:1fr}#trip .shot{aspect-ratio:1.9}
   .stage{min-height:78vw}.stage,.ctrl{min-width:0}
-  .buybar b{font-size:19px}.buybar .btn{padding:10px 18px}
+  .buybar b{font-size:19px}.buybar .btn{padding:4px 16px;font-size:16px;white-space:nowrap}
   .ba{aspect-ratio:1.1}
   .mo .opt{display:none}
   .filters{display:grid;grid-template-columns:1fr 1fr;padding-right:2px}.filters button:first-child{grid-column:1/-1;border-radius:26px 26px 0 0}.filters button:last-child{border-radius:0 0 26px 0}.filters button:nth-child(4){border-radius:0 0 0 26px}.filters button:nth-child(n+2){margin-top:calc(var(--w)*-1)}
@@ -472,8 +487,8 @@ footer .giant{-webkit-text-stroke:0;color:var(--lime)}
   .join input{flex:none}
 }
 /* no hover on touch screens, so show the colour and the button right away */
-@media(hover:none){#supply img{filter:none}.goods .btn{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(hover:none){.canhover{display:none}.cantap{display:inline}#supply img{filter:none}.goods .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.drift{max-height:none}}
 
 
 /* shop build: pieces the static design did not have */

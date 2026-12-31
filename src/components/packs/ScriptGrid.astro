@@ -1,0 +1,53 @@
+---
+/** On every script page: what you can adjust, next to a grid of examples and settings screenshots that moves as you scroll. */
+import sharp from 'sharp';
+import path from 'node:path';
+import type { Product } from '../../lib/catalog';
+
+interface Props { product: Product }
+const { product } = Astro.props;
+const d = product.data;
+
+const examples = d.examples.length ? d.examples : d.gallery.slice(1);
+// Screenshots keep their own shape, so nothing in the settings window is cut off
+const shots = await Promise.all(d.settings.map(async (s) => {
+  const { width, height } = await sharp(path.join(process.cwd(), 'public', decodeURI(s.image))).metadata();
+  return { ...s, width, height, panel: true };
+}));
+
+// Spread the screenshots evenly between the examples, then deal everything over two columns
+const tiles: { image: string; alt: string; focus?: string; width?: number; height?: number; panel?: boolean }[] = [...examples];
+const step = tiles.length / (shots.length || 1);
+shots.forEach((s, i) => tiles.splice(Math.round(i * step) + i + 1, 0, s));
+const columns = [0, 1].map((c) => tiles.filter((_, i) => i % 2 === c));
+---
+
+<section class="band" id="adjust">
+  <div class="adjust">
+    <div class="says">
+      <h2>You pull <em>the sliders.</em></h2>
+      <p class="big">Every effect opens its own settings window. Move a slider and watch your photo change, then press OK.</p>
+      {d.controls.length > 0 && (
+        <>
+          <h3>What you can adjust</h3>
+          <ul>{d.controls.map((c) => <li>{c}</li>)}</ul>
+        </>
+      )}
+    </div>
+    <div class="drift">
+      {columns.map((col) => (
+        <div class="col">
+          {col.map((t) => (
+            <div class:list={['tile', { panel: t.panel }]}>
+              <img style={t.focus && t.focus !== 'center' ? `object-position:${t.focus}` : undefined} src={t.image} alt={t.alt} width={t.width} height={t.height} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/drift.js';
+</script>

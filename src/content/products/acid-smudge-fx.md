@@ -27,6 +27,28 @@ gallery:
     alt: "Noise Smudge on a old Venetian facades"
   - image: /images/products/acid-smudge-fx/08.webp
     alt: "Pixel Stretch on a apartment block with blue windows"
+controls: [Colours, Contrast, Smear, Direction, Banding, Grain, Scan lines, Poster steps, Vignette, Glitch bars, Strength, Blend mode]
+examples:
+  - image: /design/fx/c-1-70.jpg
+    alt: "Acid Smudge on a kayaker, in yellow and violet"
+  - image: /design/fx/g-neon-sun.jpg
+    alt: "Neon Sun on a neon street at night"
+  - image: /design/fx/c-2-140.jpg
+    alt: "Acid Smudge on a kayaker, in electric blue with a long smear"
+  - image: /design/fx/g-pixel-stretch.jpg
+    alt: "Pixel Stretch on an apartment block"
+  - image: /design/fx/l-horse-acid-map.jpg
+    alt: "Acid Map on a carousel horse"
+  - image: /design/fx/g-noise-smudge.jpg
+    alt: "Noise Smudge on old Venetian facades"
+  - image: /design/fx/c-5-0.jpg
+    alt: "Acid Smudge on a kayaker, in red ink without smear"
+  - image: /design/fx/g-echo-ghost.jpg
+    alt: "Echo Ghost on a bicycle by a shop window"
+  - image: /design/fx/c-4-200.jpg
+    alt: "Acid Smudge on a kayaker, in green with the longest smear"
+  - image: /design/fx/g-gloom.jpg
+    alt: "Gloom on a carousel horse in a misty field"
 licenses:
   - name: Scripts
     description: All 7 Acid Smudge FX scripts, personal and commercial use

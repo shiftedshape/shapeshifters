@@ -6,6 +6,7 @@ import PolarEmbed from '../../components/PolarEmbed.astro';
 import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
 import AcidSmudge from '../../components/packs/AcidSmudge.astro';
 import StreetStickers from '../../components/packs/StreetStickers.astro';
+import ScriptGrid from '../../components/packs/ScriptGrid.astro';
 import MockupSet from '../../components/packs/MockupSet.astro';
 import site from '../../data/site.json';
 import sharp from 'sharp';
@@ -29,7 +30,8 @@ const section = cat.section as SectionKey;
 // Packs with something to play with get extra parts between the buy box and the details
 const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'city-ads': MockupSet }[product.id];
 
-const [firstWord, ...rest] = d.title.split(' ');
+// Script sets show what you can adjust; the free pack has one script and mostly textures
+const isScripts = d.category === 'effects' && !d.free;
 const specs = [
   ...(d.specs.some((s) => s.label === 'Works with') ? [] : [{ label: 'Works with', value: d.tools.map((t) => tools[t]).join(', ') }]),
   ...d.specs.filter((s) => !/^\[/.test(s.value)),
@@ -90,7 +92,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
     </div>
     <div class="buy">
       <p class="crumb"><a href="/shop/">Shop</a> / <a href={`/${section}/`}>{sections[section].label}</a> / <a href={`/${section}/${d.category}/`}>{cat.nav}</a></p>
-      <h1>{firstWord} {rest.length > 0 && <em>{rest.join(' ')}</em>}</h1>
+      <h1>{d.title}</h1>
       {d.tagline && <p class="tag">{d.tagline}</p>}
       <p class="lead">{d.excerpt}</p>
       {d.comingSoon ? (
@@ -121,7 +123,9 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
     </div>
   </section>
 
-  {Extra && <Extra id={product.id} />}
+  {Extra && <Extra id={product.id} product={product} />}
+
+  {!Extra && isScripts && <ScriptGrid product={product} />}
 
   {!Extra && d.inside.length > 0 && (
     <section class="band lime">

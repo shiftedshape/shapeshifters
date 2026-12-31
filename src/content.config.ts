@@ -40,6 +40,11 @@ const products = defineCollection({
     gallery: z
       .array(z.object({ image: z.string(), alt: z.string(), before: z.string().optional() }))
       .default([]),
+    // Script pages: what you can adjust, screenshots of the settings windows and example pictures for the moving grid.
+    // Without examples the grid uses the gallery, except its first picture.
+    controls: z.array(z.string()).default([]),
+    settings: z.array(z.object({ image: z.string(), alt: z.string() })).default([]),
+    examples: z.array(z.object({ image: z.string(), alt: z.string(), focus: z.enum(['left', 'center', 'right']).default('center') })).default([]),
     licenses: z
       .array(
         z.object({

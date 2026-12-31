@@ -25,6 +25,20 @@ gallery:
     alt: "Film Stock on a fishing boat on a tidal beach"
   - image: /images/products/vintage-film-fx/07.webp
     alt: "Glossy Print on a cove with turquoise water"
+examples:
+  - image: /images/products/vintage-film-fx/02.webp
+    alt: "Cinematic Light on a old Venetian facades"
+  - image: /images/products/vintage-film-fx/03.webp
+    alt: "Dust & Scratches on a orange bicycle by a shop window"
+  - image: /images/products/vintage-film-fx/04.webp
+    alt: "Dusty Cinema on a orange lilies by the sea"
+  - image: /images/products/vintage-film-fx/05.webp
+    alt: "Film Burn on a carousel horse in a misty field"
+    focus: left
+  - image: /images/products/vintage-film-fx/06.webp
+    alt: "Film Stock on a fishing boat on a tidal beach"
+  - image: /images/products/vintage-film-fx/07.webp
+    alt: "Glossy Print on a cove with turquoise water"
 licenses:
   - name: Scripts
     description: All 6 Vintage Film FX scripts, personal and commercial use

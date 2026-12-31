@@ -116,6 +116,18 @@ product page then shows that slide as a before/after slider (drag, or hover with
 label on the right is the part of the alt text before " · " (e.g. `Halation · neon street`).
 The FX sets use the shared photos in `public/images/fx-photos/`.
 
+## Script pages
+
+Every paid product of type Effects & scripts shows **You pull the sliders**: what you can adjust, next to a grid that
+moves while you scroll (`src/components/packs/ScriptGrid.astro`). Fill it in Pages CMS:
+
+- **What you can adjust**: the settings, as a short list.
+- **Settings screenshots**: real screenshots of the settings windows. They are never cropped and sit between the examples.
+- **Example pictures**: empty = the gallery pictures except the first. The grid hides the name tag at the bottom.
+
+Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmudge.astro`). To change a photo, put
+`l-<name>.jpg` and `l-<name>-<effect>.jpg` for all seven effects in `public/design/fx/` and change its name in that file.
+
 ## Selling with Polar
 
 Each product has one or more **licenses** (e.g. Personal and Commercial). For each license:
