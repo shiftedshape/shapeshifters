@@ -21,15 +21,18 @@ const { title, description = site.description, image = '/design/og.jpg', noindex
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-// Design options. The live site uses the last word on each line, previews start with the try-out.
-const font = isPreview ? 'special' : 'vend';
-const info = 'a';
+// The opened menu on the live site: layout a, b or c (Menu.astro), green or cream.
 const nav = 'a';
 const tint = 'green';
+// Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
+const tryouts: { key: string; label: string; options: [string, string][] }[] = [
+  { key: 'nav', label: 'Menu', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
+  { key: 'tint', label: 'Menu colour', options: [['green', 'Green'], ['cream', 'Cream']] },
+];
 ---
 
 <!doctype html>
-<html lang="en" data-font={font} data-info={info} data-nav={nav} data-tint={tint}>
+<html lang="en" data-nav={nav} data-tint={tint}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +42,7 @@ const tint = 'green';
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/SpecialGothicExpandedOne.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/VendSans-square.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -56,12 +60,7 @@ const tint = 'green';
       <slot />
     </main>
     <Footer />
-    {isPreview && <PreviewSwitch groups={[
-      { key: 'font', label: 'Headings', options: [['special', 'Special Gothic'], ['vend', 'Vend Sans']] },
-      { key: 'info', label: 'Green part', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
-      { key: 'nav', label: 'Menu', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
-      { key: 'tint', label: 'Menu colour', options: [['green', 'Green'], ['cream', 'Cream']] },
-    ]} />}
+    {isPreview && tryouts.length > 0 && <PreviewSwitch groups={tryouts} />}
     <dialog id="zoom" aria-label="Enlarged image"><img alt="" /><button type="button" class="btn lime" autofocus>Close</button></dialog>
     <script>
       import '../scripts/site.js';

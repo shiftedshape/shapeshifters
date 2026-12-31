@@ -21,6 +21,7 @@
   --hair:rgba(12,12,13,.16);
   /* Vend Sans everywhere, with its square n, u, m and r (ss02, built into the font file). Savate stays only in the big home page title. */
   --display:"Vend Sans","Helvetica Neue",sans-serif;
+  --heading:"Special Gothic Expanded","Vend Sans",sans-serif; /* one weight: always font-weight 400 */
   --serif:"Instrument Serif",Georgia,serif;
   --body:"Vend Sans","Helvetica Neue",sans-serif;
   --mono:"Space Mono",ui-monospace,monospace;
@@ -36,8 +37,8 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1}h3{letter-spacing:.002em}
-[data-font=special] :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price){font-family:"Special Gothic Expanded",var(--display);font-weight:400;letter-spacing:-.015em}
-[data-font=special] :is(h1:not(.hero h1),h2){line-height:.92}
+:root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
+:root :is(h1:not(.hero h1),h2){line-height:.92}
 h2{font-size:clamp(38px,5.6vw,84px)}
 h3{font-size:24px;line-height:1.1}
 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
@@ -79,7 +80,7 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek),[data-tint=green] body:has(#dra
 #drawer :is(a,summary,button){text-decoration:none;text-align:left;cursor:pointer;transition:color .14s}
 .nav{position:relative;flex:1 0 auto;display:flex;flex-direction:column;width:380px;max-width:100%;padding:calc(var(--rail)/2 - 26px) 32px 28px}
 .nav :is(a,summary,button){display:flex;align-items:center;gap:10px;min-height:36px;padding:0;border:0;background:none;font:500 18px/1.2 var(--body)}
-.nav .top{min-height:52px;font:600 32px/1 var(--display);letter-spacing:-.005em}
+.nav .top{min-height:52px;font:400 32px/1 var(--heading);letter-spacing:-.015em}
 .nav :is(a,summary,button):is(:hover,[aria-current],[aria-expanded=true]){color:var(--purple)}
 .nav small{font:500 14px/1 var(--body);opacity:.7}
 .nav .top small{margin-top:8px}
@@ -103,7 +104,6 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek),[data-tint=green] body:has(#dra
 .nav-c .subs img{width:64px;height:48px;object-fit:cover}
 .nav-c .back{display:none}
 [data-nav=a] .nav:not(.nav-a),[data-nav=b] .nav:not(.nav-b),[data-nav=c] .nav:not(.nav-c){display:none}
-[data-font=special] .nav .top{font-family:"Special Gothic Expanded",var(--display);font-weight:400;letter-spacing:-.015em}
 @media(max-width:800px){
   .nav-c:has(.subs:not([hidden])){width:310px;padding-right:32px;visibility:hidden}
   .nav-c .subs{width:100%;visibility:visible}#drawer:not(.open) .subs{visibility:hidden}
@@ -494,7 +494,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:600px){
   :root{--rail:50px;--foot:60px;--top:10px}
   body{font-size:16px}
-  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail))}.nav,.nav-c:has(.subs:not([hidden])){width:100%;padding:8px 22px 22px}.nav-c .subs{padding:8px 22px 22px}.nav .top{font-size:29px}.nav-b .cols{grid-template-columns:1fr;gap:18px}.nav :is(a,summary,button){min-height:44px}.nav .more{display:grid}body:has(#compare) .nav{padding-bottom:170px}#find{padding:14px}
+  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail))}.nav,.nav-c:has(.subs:not([hidden])){width:100%;padding:8px 22px 22px}.nav-c .subs{padding:8px 22px 22px}.nav .top{font-size:29px}.nav-b .cols{grid-template-columns:1fr;gap:18px}.nav :is(a,summary,button){min-height:44px}.nav .more{display:grid}body:has(#compare) .nav{padding-bottom:110px}#find{padding:14px}
   #word{font-size:17px;max-width:9em}.pill{flex:none}
   .pill{min-height:46px;padding:0 16px 0 13px;font-size:15px}.pill .long{display:none}
   .stamp{display:none}.faq svg{width:130px;margin-top:18px}
@@ -557,14 +557,9 @@ body{min-height:100vh}
 .inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:36px clamp(24px,3vw,48px)}
 .inside b{display:block;font:700 clamp(54px,6vw,96px)/.9 var(--display);letter-spacing:-.025em;margin-bottom:14px}
 .inside h3{margin-bottom:8px}
-/* what is in a pack, or how it works in three steps. A: one rounded green block, B: loose cards, C: no colour field */
+/* what is in a pack, or how it works in three steps.: one rounded green block, loose from the sidebar */
 .info{padding-block:0}.sand+.info{padding-top:clamp(56px,8vw,120px)}
-[data-info=a] .info>div{padding:clamp(28px,4vw,64px);border-radius:clamp(22px,2.4vw,36px);background:var(--lime) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
-[data-info=b] .info :is(.inside,ol){gap:12px}
-[data-info=b] .info :is(.inside>div,li){padding:clamp(22px,2.2vw,34px);border-radius:clamp(20px,2vw,30px);background:var(--c) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply;--c:var(--lime)}
-[data-info=b] .info :is(.inside>div,li):nth-child(3n+2){--c:var(--violet);color:#fff}
-[data-info=b] .info :is(.inside>div,li):nth-child(3n){--c:var(--sand)}
-[data-info=c] .info :is(.inside b,.how em){color:var(--purple)}
+.info>div{padding:clamp(28px,4vw,64px);border-radius:clamp(22px,2.4vw,36px);background:var(--lime) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
 /* previews only: compare design options */
 #compare{position:fixed;z-index:30;right:12px;bottom:calc(var(--foot) + 12px);display:grid;gap:4px;padding:8px 10px;border-radius:14px;background:var(--ink);color:#fff;font:600 13px/1.2 var(--body)}
 #compare p{display:flex;align-items:center;gap:4px}#compare b{min-width:78px}
