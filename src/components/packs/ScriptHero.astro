@@ -2,16 +2,13 @@
 /** The top of a script page: one large picture, with a small thumb beside it for every effect in the pack. */
 interface Props { effects: { image: string; alt: string; name?: string }[] }
 const { effects } = Astro.props;
-const n = effects.length;
-// One column of thumbs, or two for a big pack
-const rows = n > 7 ? Math.ceil(n / 2) : n;
 ---
 
-<div class="fx" style={`--rows:${rows}`}>
+<div class="fx">
   <div class="fxmain">
     {effects.map((e, i) => <figure hidden={i > 0}><img src={e.image} alt={e.alt} loading={i ? 'lazy' : 'eager'} /><figcaption>{e.name}</figcaption></figure>)}
   </div>
-  <div class:list={['fxall', { odd: n > rows && n % 2 }]} role="group" aria-label="All effects in this pack">
+  <div class="fxall" role="group" aria-label="All effects in this pack">
     {effects.map((e, i) => <button type="button" aria-label={e.name} aria-pressed={i === 0 ? 'true' : 'false'}><img src={e.image} alt="" /></button>)}
   </div>
 </div>
@@ -27,4 +24,15 @@ const rows = n > 7 ? Math.ceil(n / 2) : n;
     b.addEventListener('click', () => show(i));
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
   });
+
+  // fade the column where there is more to scroll to
+  const column = document.querySelector<HTMLElement>('.fxall');
+  if (column) {
+    const fade = () => {
+      column.classList.toggle('up', column.scrollTop > 4);
+      column.classList.toggle('down', column.scrollTop + column.clientHeight < column.scrollHeight - 4);
+    };
+    column.addEventListener('scroll', fade, { passive: true });
+    new ResizeObserver(fade).observe(column);
+  }
 </script>
