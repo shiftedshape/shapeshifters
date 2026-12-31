@@ -132,7 +132,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
   {!Extra && isScripts && <ScriptGrid product={product} />}
 
   {!Extra && d.inside.length > 0 && (
-    <section class="band lime">
+    <section class="band info">
       <div class="inside">{d.inside.map((x) => <div><b>{x.count}</b><h3>{x.label}</h3><p>{x.text}</p></div>)}</div>
     </section>
   )}
