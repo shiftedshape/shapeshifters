@@ -39,5 +39,5 @@ for(const b of document.querySelectorAll('.ba')){const i=b.querySelector('input'
 
 // enlarge: any button with data-zoom inside
 const zoom=$('zoom');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!b.closest('.sheet,.wall,.drift'))return;const g=b.querySelector('img'),z=zoom.firstElementChild;z.src=g.src;z.alt=g.alt||b.getAttribute('aria-label').replace('Enlarge ','');zoom.showModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!b.closest('.sheet,.wall,.mosaic'))return;const g=b.querySelector('img'),z=zoom.firstElementChild;z.src=g.src;z.alt=g.alt||b.getAttribute('aria-label').replace('Enlarge ','');zoom.showModal()});
 zoom.onclick=()=>zoom.close();

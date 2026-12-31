@@ -40,7 +40,6 @@ examples:
     alt: "Dusty Cinema on a orange lilies by the sea"
   - image: /images/products/vintage-film-fx/05.webp
     alt: "Film Burn on a carousel horse in a misty field"
-    focus: left
   - image: /images/products/vintage-film-fx/06.webp
     alt: "Film Stock on a fishing boat on a tidal beach"
   - image: /images/products/vintage-film-fx/07.webp

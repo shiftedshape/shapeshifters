@@ -1,5 +1,5 @@
 ---
-/** On every script page: what you can adjust, next to a grid of examples and settings screenshots that moves as you scroll. */
+/** On every script page: what you can adjust, above a full-width grid of examples and settings windows, all shown whole. */
 import sharp from 'sharp';
 import path from 'node:path';
 import type { Product } from '../../lib/catalog';
@@ -8,49 +8,51 @@ interface Props { product: Product }
 const { product } = Astro.props;
 const d = product.data;
 
-const examples = d.examples.length ? d.examples : d.gallery.slice(1);
-// Screenshots keep their own shape, so nothing in the settings window is cut off
-const shots = await Promise.all(d.settings.map(async (s) => {
-  const { width, height } = await sharp(path.join(process.cwd(), 'public', decodeURI(s.image))).metadata();
-  return { ...s, width, height, panel: true };
-}));
+const measure = async (t: { image: string; alt: string }, panel: boolean) => {
+  const { width = 3, height = 2 } = await sharp(path.join(process.cwd(), 'public', decodeURI(t.image))).metadata();
+  // Height compared to the column width; a settings window has a coloured edge around it
+  return { ...t, width, height, panel, tall: panel ? (height / width) * 0.88 + 0.12 : height / width };
+};
+const settings = await Promise.all(d.settings.map((t) => measure(t, true)));
+const photos = await Promise.all((d.examples.length ? d.examples : d.gallery.slice(1)).map((t) => measure(t, false)));
 
-// Deal the examples over two columns, then slide the screenshots in between: first right, then left, and so on
-type Tile = { image: string; alt: string; focus?: string; width?: number; height?: number; panel?: boolean };
-const columns: Tile[][] = [0, 1].map((c) => examples.filter((_, i) => i % 2 === c));
-shots.forEach((s, i) => (i % 2 ? columns[0].splice(2 + 3 * ((i - 1) / 2), 0, s) : columns[1].splice(1 + 3 * (i / 2), 0, s)));
+// Settings windows first, tallest on top, then every picture goes to the shortest column, so the columns end close together
+const columns = [0, 1, 2, 3].map(() => ({ tiles: [] as typeof photos, tall: 0 }));
+for (const t of [...settings.sort((a, b) => b.tall - a.tall), ...photos.sort((a, b) => b.tall - a.tall)]) {
+  const c = columns.reduce((a, b) => (b.tall < a.tall ? b : a));
+  c.tiles.push(t);
+  c.tall += t.tall + 0.04;
+}
+// In every other column the settings window comes after the first picture
+for (const c of [columns[1], columns[3]]) if (c.tiles[0]?.panel && c.tiles[1]) c.tiles.splice(0, 2, c.tiles[1], c.tiles[0]);
+// Two pairs: next to each other on a wide screen, each pair becomes one column on a small one
+const pairs = [[columns[0], columns[3]], [columns[1], columns[2]]];
 ---
 
 <section class="band" id="adjust">
-  <div class="adjust">
-    <div class="says">
-      <h2>Make it <em>yours.</em></h2>
-      <p class="big">Every effect opens its own settings window. Change a setting, watch your photo change with it, then press OK.</p>
-      {d.controls.length > 0 && (
-        <>
-          <h3>What you can adjust</h3>
-          <ul>{d.controls.map((c) => <li>{c}</li>)}</ul>
-        </>
-      )}
+  <div class="head">
+    <h2>Make it <em>yours.</em></h2>
+    <p>Every effect opens its own settings window. Change a setting, watch your photo change with it, then press OK.</p>
+  </div>
+  {d.controls.length > 0 && (
+    <div class="knobs">
+      <h3>What you can adjust</h3>
+      <ul>{d.controls.map((c) => <li>{c}</li>)}</ul>
     </div>
-    <div class="drift">
-      {columns.map((col) => (
-        <div class="col">
-          {col.map((t) => (t.panel ? (
-            <button type="button" class="tile panel" data-n aria-label={`Enlarge ${t.alt}`}>
-              <img src={t.image} alt={t.alt} width={t.width} height={t.height} loading="lazy" />
-            </button>
-          ) : (
-            <div class="tile">
-              <img style={t.focus && t.focus !== 'center' ? `object-position:${t.focus}` : undefined} src={t.image} alt={t.alt} loading="lazy" />
-            </div>
-          )))}
-        </div>
-      ))}
-    </div>
+  )}
+  <div class="mosaic">
+    {pairs.map((pair) => (
+      <div>
+        {pair.map((c) => (
+          <div>
+            {c.tiles.map((t) => (
+              <button type="button" class:list={['tile', { panel: t.panel }]} data-n aria-label={`Enlarge ${t.alt}`}>
+                <img src={t.image} alt={t.alt} width={t.width} height={t.height} loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
 </section>
-
-<script>
-  import '../../scripts/drift.js';
-</script>

@@ -32,12 +32,10 @@ examples:
     alt: "Halation on a neon street at night"
   - image: /images/products/light-leak-fx/03.webp
     alt: "Lens Flare on a rowing boat on a sandy beach"
-    focus: left
   - image: /images/products/light-leak-fx/04.webp
     alt: "Light Leak on a kayaker on a mountain lake"
   - image: /images/products/light-leak-fx/05.webp
     alt: "Prism Leak on a old Venetian facades"
-    focus: left
 licenses:
   - name: Scripts
     description: All 4 Light Leak FX scripts, personal and commercial use

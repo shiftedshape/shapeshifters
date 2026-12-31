@@ -184,7 +184,7 @@ content:
         label: Settings screenshots (scripts)
         type: object
         list: true
-        description: Screenshots of the settings windows in Affinity. They appear between the examples in the moving grid.
+        description: Screenshots of the settings windows in Affinity. They appear between the examples in the grid.
         fields:
           - name: image
             label: Image
@@ -196,7 +196,7 @@ content:
         label: Example pictures (scripts)
         type: object
         list: true
-        description: Pictures for the moving grid. Empty = the gallery pictures except the first.
+        description: Pictures for the grid. Empty = the gallery pictures except the first.
         fields:
           - name: image
             label: Image
@@ -204,12 +204,6 @@ content:
           - name: alt
             label: Alt text
             type: string
-          - name: focus
-            label: Keep in view
-            type: select
-            description: The grid crops the sides. Pick the side that has to stay visible.
-            options:
-              values: [left, center, right]
       - name: color
         label: Placeholder colour
         type: select
