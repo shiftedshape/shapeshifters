@@ -1,7 +1,7 @@
 ---
 /** One product in a grid. */
 import { priceLabel, searchText, kindOf, type Product } from '../lib/catalog';
-import { comparing } from '../lib/preview';
+import { isPreview } from '../lib/preview';
 interface Props { product: Product; big?: boolean }
 const { product, big } = Astro.props;
 const d = product.data;
@@ -20,7 +20,7 @@ const icons: Record<string, string> = {
 
 <a class:list={[{ big, soon: d.comingSoon, gratis: d.free }]} href={`/products/${product.id}/`} data-search={searchText(product)}>
   <span class="ph"><img src={image} alt="" loading="lazy" /><span class="btn">{d.comingSoon ? 'Have a look' : 'Check it out'}</span>
-    {comparing && <><span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[kind]} /><span>{kind}</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></>}
+    {isPreview && <><span class="kind"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[kind]} /><span>{kind}</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></>}
   </span>
   <div><b>{d.title}</b><strong>{priceLabel(product)}</strong>{d.tagline && <i>{d.tagline}</i>}<small>{d.summary.replace(/^[^·]*· /, '').replace(/^./, (c) => c.toUpperCase())}</small></div>
 </a>

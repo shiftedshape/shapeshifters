@@ -1,68 +1,30 @@
 ---
-/**
- * The top of a script page: one picture for every effect in the pack.
- * Three layouts to choose from. The live site shows `live`; previews get a switch to compare them.
- */
+/** The top of a script page: one large picture, with a small thumb beside it for every effect in the pack. */
 interface Props { effects: { image: string; alt: string; name?: string }[] }
 const { effects } = Astro.props;
 const n = effects.length;
-
-const live = 'a';
-const branch = process.env.CF_PAGES_BRANCH ?? process.env.BRANCH;
-const compare = import.meta.env.DEV || (branch !== undefined && branch !== 'main');
-const layouts = compare ? ['a', 'b', 'c'] : [live];
-const titles: Record<string, string> = { a: 'A. Side thumbs', b: 'B. Mosaic', c: 'C. Slices' };
-
-// Mosaic: columns, and how many of them (and rows) the large picture takes, so the others close the rectangle
-const [cols, wide, high] = ({ 4: [4, 3, 3], 5: [4, 4, 3], 6: [3, 2, 2], 7: [4, 3, 2], 8: [4, 3, 3], 9: [5, 4, 3], 10: [5, 3, 2] } as Record<number, number[]>)[n] ?? [4, 4, 3];
-// Side thumbs: one column, or two for a big pack
+// One column of thumbs, or two for a big pack
 const rows = n > 7 ? Math.ceil(n / 2) : n;
 ---
 
-{compare && (
-  <div class="compare" role="group" aria-label="Compare layouts">
-    {layouts.map((l) => <button type="button" data-layout={l} aria-pressed={l === live ? 'true' : 'false'}>{titles[l]}</button>)}
+<div class="fx" style={`--rows:${rows}`}>
+  <div class="fxmain">
+    {effects.map((e, i) => <figure hidden={i > 0}><img src={e.image} alt={e.alt} loading={i ? 'lazy' : 'eager'} /><figcaption>{e.name}</figcaption></figure>)}
   </div>
-)}
-{layouts.map((l) => (
-  <div class={`fx fx-${l}`} data-fx={l} hidden={l !== live} style={`--cols:${cols};--wide:${wide};--high:${high};--rows:${rows};--n:${n}`}>
-    {l === 'a' && (
-      <div class="fxmain">
-        {effects.map((e, i) => <figure hidden={i > 0}><img src={e.image} alt={e.alt} loading={i ? 'lazy' : 'eager'} /><figcaption>{e.name}</figcaption></figure>)}
-      </div>
-    )}
-    <div class:list={['fxall', { odd: n > rows && n % 2 }]} role="group" aria-label="All effects in this pack">
-      {effects.map((e, i) => (
-        <button type="button" aria-label={e.name} aria-pressed={i === 0 ? 'true' : 'false'}>
-          <img src={e.image} alt={l === 'a' ? '' : e.alt} loading={l === live ? 'eager' : 'lazy'} /><span aria-hidden="true">{e.name}</span>
-        </button>
-      ))}
-    </div>
+  <div class:list={['fxall', { odd: n > rows && n % 2 }]} role="group" aria-label="All effects in this pack">
+    {effects.map((e, i) => <button type="button" aria-label={e.name} aria-pressed={i === 0 ? 'true' : 'false'}><img src={e.image} alt="" /></button>)}
   </div>
-))}
+</div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-fx]').forEach((box) => {
-    const all = [...box.querySelectorAll<HTMLButtonElement>('.fxall button')];
-    const big = [...box.querySelectorAll<HTMLElement>('.fxmain figure')];
-    const show = (at: number) => {
-      all.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
-      big.forEach((f, i) => (f.hidden = i !== at));
-    };
-    all.forEach((b, i) => {
-      b.addEventListener('click', () => show(i));
-      // The mosaic would shuffle under the pointer, so there only a click counts
-      if (box.dataset.fx !== 'b') b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
-    });
-  });
-
-  // previews only: compare the layouts, also with ?hero=b in the address
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-layout]');
-  const pick = (l?: string | null) => {
-    if (![...tabs].some((t) => t.dataset.layout === l)) return;
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.layout === l)));
-    document.querySelectorAll<HTMLElement>('[data-fx]').forEach((b) => (b.hidden = b.dataset.fx !== l));
+  const all = [...document.querySelectorAll<HTMLButtonElement>('.fxall button')];
+  const big = [...document.querySelectorAll<HTMLElement>('.fxmain figure')];
+  const show = (at: number) => {
+    all.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
+    big.forEach((f, i) => (f.hidden = i !== at));
   };
-  tabs.forEach((t) => t.addEventListener('click', () => { pick(t.dataset.layout); history.replaceState(null, '', `?hero=${t.dataset.layout}`); }));
-  pick(new URLSearchParams(location.search).get('hero'));
+  all.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+  });
 </script>
