@@ -1,15 +1,7 @@
 ---
-/**
- * The full menu that slides out of the green rail. Three layouts to choose from:
- * previews hold all three and switch with data-nav and data-tint on <html> (see Base.astro), the live site only `live`.
- */
+/** The full menu that slides out of the green rail: names, with their packs folding out in place. */
 import { getCollection } from 'astro:content';
 import { getProducts, sectionOf, learn, lessonKinds, type LessonKind, type Product } from '../lib/catalog';
-import { isPreview } from '../lib/preview';
-
-interface Props { live: string }
-const { live } = Astro.props;
-const layouts = isPreview ? ['a', 'b', 'c'] : [live];
 
 interface Item { label: string; href: string; img?: string; soon?: boolean }
 interface Group { label: string; href: string; all?: string; soon?: boolean; items: Item[] }
@@ -51,78 +43,20 @@ const inside = (g: Group) => path.startsWith(g.href) || g.items.some((i) => i.hr
 const subs = (g: Group): Item[] => [...(g.all ? [{ label: g.all, href: g.href }] : []), ...g.items];
 ---
 
-<nav id="drawer" aria-label="Full menu">
-  {layouts.map((l) => (
-    <div class={`nav nav-${l}`}>
-      {l === 'a' && (
-        <Fragment>
-          <a class="top" href={shop.href} aria-current={current(shop.href)}>{shop.label}</a>
-          {groups.map((g) => g.items.length ? (
-            <details name="menu" open={inside(g)}>
-              <summary class="top">{g.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
-              <div>{subs(g).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}</div>
-            </details>
-          ) : <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}{g.soon && <small>Soon</small>}</a>)}
-        </Fragment>
-      )}
-      {l === 'b' && (
-        <div class="cols">
-          {groups.filter((g) => g.items.length).map((g) => (
-            <div>
-              <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}</a>
-              {g.items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}
-            </div>
-          ))}
-        </div>
-      )}
-      {l === 'c' && (
-        <Fragment>
-          <a class="top" href={shop.href} aria-current={current(shop.href)}>{shop.label}</a>
-          {groups.map((g, n) => g.items.length ? (
-            <div class="step">
-              <button type="button" class="top" aria-expanded="false" aria-controls={`sub-${n}`}>{g.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-              <div class="subs" id={`sub-${n}`} hidden>
-                <button type="button" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button>
-                <a class="top" href={g.href} aria-current={current(g.href)}>{g.all ?? g.label}</a>
-                {g.items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.img && <img src={i.img} alt="" loading="lazy" width="64" height="48" />}{i.label}{i.soon && <small>Soon</small>}</a>)}
-              </div>
-            </div>
-          ) : <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}{g.soon && <small>Soon</small>}</a>)}
-        </Fragment>
-      )}
-      <div class="more">
-        {(l === 'b' ? [{ ...shop, label: 'Everything in the shop' }, ...groups.filter((g) => !g.items.length), ...more] : more).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}
-      </div>
-    </div>
-  ))}
+<nav id="drawer" class="lime" aria-label="Full menu">
+  <a class="top" href={shop.href} aria-current={current(shop.href)}>{shop.label}</a>
+  {groups.map((g) => g.items.length ? (
+    <details name="menu" open={inside(g)}>
+      <summary class="top">{g.label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+      <div>{subs(g).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.img && <img src={i.img} alt="" loading="lazy" width="64" height="48" />}{i.label}{i.soon && <small>Soon</small>}</a>)}</div>
+    </details>
+  ) : <a class="top" href={g.href} aria-current={current(g.href)}>{g.label}{g.soon && <small>Soon</small>}</a>)}
+  <div class="more">{more.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}</a>)}</div>
 </nav>
 
 <script>
-  const drawer = document.getElementById('drawer')!;
-
-  // C: the second level opens beside the first (on phones: over it)
-  const steps = [...drawer.querySelectorAll<HTMLButtonElement>('.step>button')];
-  const panel = (b: HTMLButtonElement) => b.nextElementSibling as HTMLElement;
-  const step = (on?: HTMLButtonElement) => steps.forEach((b) => {
-    b.setAttribute('aria-expanded', String(b === on));
-    panel(b).hidden = b !== on;
-  });
-  const narrow = matchMedia('(max-width:800px)');
-  let wait: ReturnType<typeof setTimeout>;
-  for (const b of steps) {
-    b.addEventListener('click', () => {
-      clearTimeout(wait);
-      step(b);
-      if (narrow.matches) panel(b).querySelector<HTMLElement>('.back')!.focus();
-    });
-    // a short wait, so moving diagonally to the second level doesn't switch it
-    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !narrow.matches) wait = setTimeout(() => step(b), 110); });
-    b.addEventListener('pointerleave', () => clearTimeout(wait));
-    panel(b).querySelector('.back')!.addEventListener('click', () => { step(); b.focus(); });
-  }
-
-  // previews only: a link with ?nav=b opens the menu right away
-  if (document.getElementById('compare') && new URLSearchParams(location.search).has('nav')) {
-    addEventListener('load', () => { if (!drawer.classList.contains('open')) document.getElementById('menu')!.click(); });
+  // previews only: a link with ?thumb=circle opens the menu right away
+  if (document.getElementById('compare') && new URLSearchParams(location.search).has('thumb')) {
+    addEventListener('load', () => { if (!document.getElementById('drawer')!.classList.contains('open')) document.getElementById('menu')!.click(); });
   }
 </script>

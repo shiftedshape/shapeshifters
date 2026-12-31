@@ -21,18 +21,16 @@ const { title, description = site.description, image = '/design/og.jpg', noindex
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-// The opened menu on the live site: layout a, b or c (Menu.astro), green or cream.
-const nav = 'a';
-const tint = 'green';
+// Pictures in the opened menu on the live site: round (rounded corners) or circle.
+const thumb = 'round';
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'nav', label: 'Menu', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
-  { key: 'tint', label: 'Menu colour', options: [['green', 'Green'], ['cream', 'Cream']] },
+  { key: 'thumb', label: 'Menu pictures', options: [['round', 'Rounded'], ['circle', 'Circles']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-nav={nav} data-tint={tint}>
+<html lang="en" data-thumb={thumb}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,7 +53,7 @@ const tryouts: { key: string; label: string; options: [string, string][] }[] = [
   <body>
     <a class="skip" href="#page">Skip to content</a>
     <Shapes />
-    <Rail nav={nav} />
+    <Rail />
     <main id="page" tabindex="-1">
       <slot />
     </main>
