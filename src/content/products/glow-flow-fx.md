@@ -25,6 +25,7 @@ gallery:
     alt: "Sparkle Glow on a fishing boat on a tidal beach"
   - image: /images/products/glow-flow-fx/07.webp
     alt: "Sun Haze on a carousel horse in a misty field"
+controls: [Colour, Highlights only, Spread, Brightness, Star, Number of sparkles, Size, Glow, Opacity, Blend mode]
 licenses:
   - name: Scripts
     description: All 6 Glow Flow FX scripts, personal and commercial use

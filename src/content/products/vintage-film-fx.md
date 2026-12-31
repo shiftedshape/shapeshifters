@@ -25,6 +25,7 @@ gallery:
     alt: "Film Stock on a fishing boat on a tidal beach"
   - image: /images/products/vintage-film-fx/07.webp
     alt: "Glossy Print on a cove with turquoise water"
+controls: [Look, Extra fade, Warmth, Vignette, Style, Colours, Size, Roughness, Heat, Strength, Blend mode, Shuffle]
 examples:
   - image: /images/products/vintage-film-fx/02.webp
     alt: "Cinematic Light on a old Venetian facades"

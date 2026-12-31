@@ -27,6 +27,7 @@ gallery:
     alt: "Tile Glass on a apartment block with blue windows"
   - image: /images/products/glass-burst-fx/08.webp
     alt: "Wave Glass on a fishing boat on a tidal beach"
+controls: [Direction, Rib width, Bend, Frost, Shape, Corner roundness, Thickness, Rainbow edge, Shine, Shadow, Strength, Blend mode]
 licenses:
   - name: Scripts
     description: All 7 Glass Burst FX scripts, personal and commercial use

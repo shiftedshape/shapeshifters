@@ -27,6 +27,7 @@ gallery:
     alt: "90s Print on a kayaker on a mountain lake"
   - image: /images/products/offset-fx/08.webp
     alt: "Broken Copier on an apartment block with blue windows"
+controls: [Preset, Shadows ink, Midtones ink, Misregistration, Ink grain, Contrast, Dot, Dot size, Angle, Strength]
 examples:
   - image: /design/fx/o-riso-duotone.jpg
     alt: "Riso Duotone on a kitten photo"
