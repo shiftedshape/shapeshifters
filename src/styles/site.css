@@ -72,10 +72,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #drawer,#find{position:fixed;z-index:20;left:var(--rail);border-right:var(--line);visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1),visibility 0s .32s}
 #drawer.open,#find.open{visibility:visible;clip-path:inset(0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1)}
 #drawer{--level:var(--lime);--next:var(--sand);top:0;bottom:0;display:flex;flex-direction:column;max-width:calc(100vw - var(--rail));overflow:hidden auto;scrollbar-width:thin;background:var(--level) url(/design/paper.jpg) calc(-1*var(--rail)) 0/910px;background-blend-mode:multiply}
-#drawer[data-colour=cream]{--level:var(--sand);--next:var(--lime)}
+[data-tint=cream] #drawer{--level:var(--sand);--next:var(--lime)}
 /* no lines in the rail while the menu is open; a green menu and the rail are one surface */
 #rail,#rail .s,#rail button{transition:border-color .2s}
-body:has(#drawer.open) :is(#rail .s,#menu,#seek),body:has(#drawer.open[data-colour=green]) #rail{border-color:transparent}
+body:has(#drawer.open) :is(#rail .s,#menu,#seek),[data-tint=green] body:has(#drawer.open) #rail{border-color:transparent}
 #drawer :is(a,summary,button){text-decoration:none;text-align:left;cursor:pointer;transition:color .14s}
 .nav{position:relative;flex:1 0 auto;display:flex;flex-direction:column;width:380px;max-width:100%;padding:calc(var(--rail)/2 - 26px) 32px 28px}
 .nav :is(a,summary,button){display:flex;align-items:center;gap:10px;min-height:36px;padding:0;border:0;background:none;font:500 18px/1.2 var(--body)}
@@ -102,11 +102,8 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek),body:has(#drawer.open[data-colo
 .nav-c .subs a:not(:has(img),.top){min-height:46px}
 .nav-c .subs img{width:64px;height:48px;object-fit:cover}
 .nav-c .back{display:none}
-/* previews only: compare the menus */
-.try{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:6px;padding:12px 32px;background:var(--ink);width:0;min-width:100%}
-.try span{display:flex;gap:6px}
-.try button{padding:6px 11px;border:1px solid #fff;border-radius:99px;background:none;color:#fff;font:600 13px/1.2 var(--body)}
-.try button[aria-pressed=true]{background:#fff;color:var(--ink)}
+[data-nav=a] .nav:not(.nav-a),[data-nav=b] .nav:not(.nav-b),[data-nav=c] .nav:not(.nav-c){display:none}
+[data-font=special] .nav .top{font-family:"Special Gothic Expanded",var(--display);font-weight:400;letter-spacing:-.015em}
 @media(max-width:800px){
   .nav-c:has(.subs:not([hidden])){width:310px;padding-right:32px;visibility:hidden}
   .nav-c .subs{width:100%;visibility:visible}#drawer:not(.open) .subs{visibility:hidden}
@@ -497,7 +494,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:600px){
   :root{--rail:50px;--foot:60px;--top:10px}
   body{font-size:16px}
-  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail))}.nav,.nav-c:has(.subs:not([hidden])){width:100%;padding:8px 22px 22px}.nav-c .subs{padding:8px 22px 22px}.nav .top{font-size:29px}.nav-b .cols{grid-template-columns:1fr;gap:18px}.nav :is(a,summary,button){min-height:44px}.nav .more{display:grid}.try{padding:10px 22px}#find{padding:14px}
+  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail))}.nav,.nav-c:has(.subs:not([hidden])){width:100%;padding:8px 22px 22px}.nav-c .subs{padding:8px 22px 22px}.nav .top{font-size:29px}.nav-b .cols{grid-template-columns:1fr;gap:18px}.nav :is(a,summary,button){min-height:44px}.nav .more{display:grid}body:has(#compare) .nav{padding-bottom:170px}#find{padding:14px}
   #word{font-size:17px;max-width:9em}.pill{flex:none}
   .pill{min-height:46px;padding:0 16px 0 13px;font-size:15px}.pill .long{display:none}
   .stamp{display:none}.faq svg{width:130px;margin-top:18px}

@@ -24,10 +24,12 @@ const ogImage = new URL(image, Astro.site);
 // Design options. The live site uses the last word on each line, previews start with the try-out.
 const font = isPreview ? 'special' : 'vend';
 const info = 'a';
+const nav = 'a';
+const tint = 'green';
 ---
 
 <!doctype html>
-<html lang="en" data-font={font} data-info={info}>
+<html lang="en" data-font={font} data-info={info} data-nav={nav} data-tint={tint}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,7 +51,7 @@ const info = 'a';
   <body>
     <a class="skip" href="#page">Skip to content</a>
     <Shapes />
-    <Rail />
+    <Rail nav={nav} />
     <main id="page" tabindex="-1">
       <slot />
     </main>
@@ -57,6 +59,8 @@ const info = 'a';
     {isPreview && <PreviewSwitch groups={[
       { key: 'font', label: 'Headings', options: [['special', 'Special Gothic'], ['vend', 'Vend Sans']] },
       { key: 'info', label: 'Green part', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
+      { key: 'nav', label: 'Menu', options: [['a', 'A'], ['b', 'B'], ['c', 'C']] },
+      { key: 'tint', label: 'Menu colour', options: [['green', 'Green'], ['cream', 'Cream']] },
     ]} />}
     <dialog id="zoom" aria-label="Enlarged image"><img alt="" /><button type="button" class="btn lime" autofocus>Close</button></dialog>
     <script>

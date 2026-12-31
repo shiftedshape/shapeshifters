@@ -1,5 +1,7 @@
 ---
 import Menu from './Menu.astro';
+interface Props { nav: string }
+const { nav } = Astro.props;
 const path = Astro.url.pathname;
 const here = (h: string) => h.length > 1 && !h.includes('#') && path.startsWith(h);
 ---
@@ -24,4 +26,4 @@ const here = (h: string) => h.length > 1 && !h.includes('#') && path.startsWith(
 </div>
 <div id="peek" aria-hidden="true"><img alt="" /></div>
 <div id="tip" aria-hidden="true"></div>
-<Menu />
+<Menu live={nav} />
