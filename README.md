@@ -130,6 +130,12 @@ Below that, every paid product of type Effects & scripts shows **Make it yours**
 Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmudge.astro`). To change a photo, put
 `l-<name>.jpg` and `l-<name>-<effect>.jpg` for all seven effects in `public/design/fx/` and change its name in that file.
 
+## Design options on previews
+
+Preview builds show a small panel to compare design options (`src/components/PreviewSwitch.astro`); the live site never does.
+`src/layouts/Base.astro` sets which options exist and which one the live site uses. Links can carry a choice, e.g. `?font=vend&info=b`.
+After a choice is made, remove the group and the CSS of the options that were dropped.
+
 ## Selling with Polar
 
 Each product has one or more **licenses** (e.g. Personal and Commercial). For each license:
