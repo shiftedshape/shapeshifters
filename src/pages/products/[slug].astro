@@ -29,7 +29,7 @@ const cat = categories[d.category];
 const section = cat.section as SectionKey;
 
 // Packs with something to play with get extra parts between the buy box and the details
-const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'city-ads': MockupSet }[product.id];
+const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'outdoor-ads': MockupSet }[product.id];
 
 // Script sets show what you can adjust; the free pack has one script and mostly textures
 const isScripts = d.category === 'effects' && !d.free;
