@@ -14,6 +14,34 @@ const { groups } = Astro.props;
   ))}
 </div>
 
+<style is:inline>
+  @font-face{font-family:"Stack Sans Notch";src:url(/fonts/try/stack-sans-notch.woff2) format("woff2");font-weight:200 700;font-display:swap;size-adjust:98%}
+  [data-font=notch]{--sans:"Stack Sans Notch","Vend Sans",sans-serif}
+  @font-face{font-family:"Hubot Sans";src:url(/fonts/try/hubot-sans.woff2) format("woff2");font-weight:200 900;font-display:swap;size-adjust:97%}
+  [data-font=hubot]{--sans:"Hubot Sans","Vend Sans",sans-serif}
+  @font-face{font-family:"Funnel Display";src:url(/fonts/try/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap;size-adjust:104%}
+  [data-font=funnel]{--sans:"Funnel Display","Vend Sans",sans-serif}
+  @font-face{font-family:"Parkinsans";src:url(/fonts/try/parkinsans.woff2) format("woff2");font-weight:300 800;font-display:swap;size-adjust:95%}
+  [data-font=park]{--sans:"Parkinsans","Vend Sans",sans-serif}
+  @font-face{font-family:"Sono";src:url(/fonts/try/sono.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:108%}
+  [data-font=sono]{--sans:"Sono","Vend Sans",sans-serif}
+  @font-face{font-family:"Azeret Mono";src:url(/fonts/try/azeret-mono.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:87%}
+  [data-font=azeret]{--sans:"Azeret Mono","Vend Sans",sans-serif;--mono:var(--sans)}
+  @font-face{font-family:"Martian Mono";src:url(/fonts/try/martian-mono.woff2) format("woff2");font-weight:100 800;font-display:swap;size-adjust:78%}
+  [data-font=martian]{--sans:"Martian Mono","Vend Sans",sans-serif;--mono:var(--sans)}
+  @font-face{font-family:"SUSE Mono";src:url(/fonts/try/suse-mono.woff2) format("woff2");font-weight:100 800;font-display:swap;size-adjust:92%}
+  [data-font=suse]{--sans:"SUSE Mono","Vend Sans",sans-serif;--mono:var(--sans)}
+  [data-font=sono] *{font-variation-settings:"MONO" 0!important}
+  /* mono letters stand wide, so the big lines close up a little */
+  :is([data-font=azeret],[data-font=martian],[data-font=suse]) :is(#word,.say,.goods b,.why p.big,.names,summary,.trips button,.btn){letter-spacing:-.055em}
+  :is([data-font=azeret],[data-font=martian],[data-font=suse]) body{letter-spacing:-.03em}
+  [data-paper=old]{--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px}
+  [data-paper=old] .dark{background:#111 url(/design/dark.jpg) 0 0/910px;background-blend-mode:normal}
+  #compare{max-width:min(560px,calc(100vw - var(--rail) - 24px));letter-spacing:0;font-family:system-ui,sans-serif}
+  #compare p{flex-wrap:wrap}#compare b{min-width:58px}#compare button{letter-spacing:0;font-family:inherit;white-space:nowrap;flex:none}
+  @media(max-width:760px){#compare p{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#compare b{position:sticky;left:0;background:var(--ink)}}
+</style>
+
 <script>
   const root = document.documentElement;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#compare button')];

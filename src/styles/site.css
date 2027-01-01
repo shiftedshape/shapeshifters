@@ -4,6 +4,11 @@
 /* Shapeshifters – design tokens. Change these first. */
 :root{
   color-scheme:light;
+  /* the paper sheet with its scratches (Texturelabs Paper, free for commercial use in a site). It repeats downwards without a seam.
+     The dark fields use the same file, turned around with a blend mode, so there is only one picture to load. */
+  --sheet:url(/design/sheet.webp);
+  --sheet-w:max(1750px,106vw);
+  --sheet-x:calc(73vw - var(--sheet-w)*.664); /* puts the right-hand scratch in the gap before the small text column, not through the text */
   --lime:#bdf94f;
   --purple:#5b2eff;
   --violet:#7a50f4;
@@ -22,17 +27,19 @@
   --dots:radial-gradient(circle,var(--dot,var(--ink)) 1.15px,transparent 1.55px) 0 0/4px 4px;
   --hair:rgba(12,12,13,.16);
   /* Vend Sans everywhere, with its square n, u, m and r (ss02, built into the font file). Savate stays only in the big home page title. */
-  --display:"Vend Sans","Helvetica Neue",sans-serif;
-  --heading:"Special Gothic Expanded","Vend Sans",sans-serif; /* one weight: always font-weight 400 */
+  --display:var(--sans);
+  --heading:"Special Gothic Expanded",var(--sans); /* one weight: always font-weight 400 */
   --serif:"Instrument Serif",Georgia,serif;
-  --body:"Vend Sans","Helvetica Neue",sans-serif;
+  --sans:"Vend Sans","Helvetica Neue",sans-serif;
+  --body:var(--sans);
   --mono:"Space Mono",ui-monospace,monospace;
   --pad:clamp(16px,3.4vw,56px);
   --left:calc(var(--rail) + var(--pad));
 }
+@media(max-width:760px){:root{--sheet:url(/design/sheet-m.webp);--sheet-w:1100px;--sheet-x:-262px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color:var(--ink);background:var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply;font:400 17px/1.5 var(--body);overflow-x:clip}
+body{margin:0;color:var(--ink);background:var(--paper) var(--sheet) var(--sheet-x) 0/var(--sheet-w);background-blend-mode:multiply;font:400 17px/1.5 var(--body);overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -45,16 +52,17 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-h
 :root :is(h1:not(.hero h1),h2,h3) em{font-size:.79em;letter-spacing:-.01em}
 h2{font-size:clamp(38px,5.6vw,84px)}
 h3{font-size:24px;line-height:1.1}
+svg [font-family="Vend Sans"]{font-family:var(--sans)}
 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
 .mono{font:700 14px/1.4 var(--mono)}
 [hidden]{display:none!important}
 
 /* textured fields */
-.lime,.purple,.sand{background-image:url(/design/paper.jpg);background-size:910px;background-blend-mode:multiply}
+.lime,.purple,.sand{background-image:var(--sheet);background-size:var(--sheet-w);background-position:var(--sheet-x) -420px;background-blend-mode:multiply}
 .lime{background-color:var(--lime)}
 .purple{background-color:var(--violet);color:#fff}
 .sand{background-color:var(--sand)}
-.dark{background:#111 url(/design/dark.jpg) 0 0/910px;color:var(--paper);--hair:rgba(255,255,255,.16)}
+.dark{background:linear-gradient(rgba(17,17,17,.25),rgba(17,17,17,.25)),#fff var(--sheet) var(--sheet-x) -760px/var(--sheet-w);background-blend-mode:normal,difference;color:var(--paper);--hair:rgba(255,255,255,.16)}
 
 /* left rail: fixed against the edge, full height. The full menu slides out of it (Menu.astro). */
 #rail{position:fixed;z-index:21;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;border-right:var(--line)}
@@ -197,7 +205,7 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .calm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,12px) 12px;margin-inline:calc(var(--in)*-1);--in:clamp(10px,1vw,16px)}
 .calm a{--hue:var(--lime);grid-column:1/-1;display:grid;grid-template-columns:clamp(150px,19vw,310px) 1fr minmax(0,24ch);align-items:center;gap:clamp(18px,3vw,52px);padding:var(--in);padding-right:clamp(18px,3vw,48px);border-radius:clamp(18px,1.8vw,28px);text-decoration:none;transition:background-color .2s,color .2s}
 .calm a:nth-child(even){--hue:var(--violet)}
-.calm a:is(:hover,:focus-visible){background:var(--hue) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.calm a:is(:hover,:focus-visible){background:var(--hue) var(--sheet) 0 0/var(--sheet-w);background-blend-mode:multiply}
 .calm a:nth-child(even):is(:hover,:focus-visible){color:#fff}
 .calm img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:var(--round)}
 .calm b{font:400 clamp(30px,4.6vw,76px)/1 var(--heading);letter-spacing:-.015em}
@@ -331,7 +339,7 @@ footer a:hover{color:var(--lime)}
 .goods .big{grid-column:span 2;grid-row:span 2}
 .goods .big .ph{flex:1}.goods .big .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .goods .big div{flex:none}.goods .big b{font-size:clamp(30px,2.9vw,46px)}.goods .big strong{font-size:22px}
-.goods .ask{grid-column:1/-1;min-height:clamp(170px,15vw,240px);justify-content:flex-end;gap:8px;padding:clamp(18px,2vw,30px);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply;color:#fff}
+.goods .ask{grid-column:1/-1;min-height:clamp(170px,15vw,240px);justify-content:flex-end;gap:8px;padding:clamp(18px,2vw,30px);background:var(--violet) var(--sheet) 0 0/var(--sheet-w);background-blend-mode:multiply;color:#fff}
 .goods .ask small{font-size:15px}
 .goods .ask b{font-size:clamp(28px,2.8vw,44px);line-height:1}
 .goods .ask:hover{background-color:var(--purple)}
@@ -551,7 +559,7 @@ body{min-height:100vh}
 .inside h3{margin-bottom:8px}
 /* what is in a pack, or how it works in three steps.: one rounded green block, loose from the sidebar */
 .info{padding-block:0}.sand+.info{padding-top:clamp(56px,8vw,120px)}
-.info>div{padding:clamp(28px,4vw,64px);border-radius:clamp(22px,2.4vw,36px);background:var(--lime) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.info>div{padding:clamp(28px,4vw,64px);border-radius:clamp(22px,2.4vw,36px);background:var(--lime) var(--sheet) 0 0/var(--sheet-w);background-blend-mode:multiply}
 /* previews only: compare design options */
 #compare{position:fixed;z-index:30;right:12px;bottom:calc(var(--foot) + 12px);display:grid;gap:4px;padding:8px 10px;border-radius:14px;background:var(--ink);color:#fff;font:600 13px/1.2 var(--body)}
 #compare p{display:flex;align-items:center;gap:4px}#compare b{min-width:78px}
