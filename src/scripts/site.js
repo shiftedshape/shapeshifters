@@ -56,7 +56,7 @@ const joinTexts={
 const joinParts=[$('jointitle'),$('jointext'),$('joinbtn')],joinStart=[joinParts[0].innerHTML,joinParts[1].textContent,joinParts[2].textContent,$('interest').value];
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#join"]');if(!a)return;
-  const kind=a.dataset.join,pack=a.dataset.pack,t=joinTexts[kind]?joinTexts[kind](pack):joinStart;
+  const kind=a.dataset.join,pack=a.dataset.pack,pay=a.closest('.plans')?`, ${document.querySelector('[name=pay]:checked').value}`:'',t=joinTexts[kind]?joinTexts[kind](pack):joinStart;
   joinParts[0].innerHTML=t[0];joinParts[1].textContent=t[1];joinParts[2].textContent=t[2];
-  $('interest').value=joinTexts[kind]?{waitlist:`Waitlist: ${pack||'All-access'}`,soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]:joinStart[3];
+  $('interest').value=joinTexts[kind]?{waitlist:`Waitlist: ${pack||'All-access'}${pay}`,soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]:joinStart[3];
 });

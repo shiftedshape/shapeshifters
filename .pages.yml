@@ -425,22 +425,38 @@ content:
           - name: name
             label: Name
             type: string
-          - name: price
-            label: Big price
-            type: string
-          - name: per
-            label: Beside the price
-            type: string
-          - name: bill
-            label: Yearly total
-            type: string
+          - name: yearly
+            label: Paying yearly
+            type: object
+            fields:
+              - name: price
+                label: Price per month
+                type: string
+              - name: bill
+                label: How it is billed
+                type: string
+              - name: who
+                label: For whom
+                type: string
+              - name: deal
+                label: Lime box (optional)
+                type: text
           - name: monthly
-            label: Month by month price
-            type: string
-          - name: deal
-            label: Offer box
-            type: text
-            description: Optional. A lime box under the price.
+            label: Paying monthly
+            type: object
+            fields:
+              - name: price
+                label: Price per month
+                type: string
+              - name: bill
+                label: How it is billed
+                type: string
+              - name: who
+                label: For whom
+                type: string
+              - name: deal
+                label: Lime box (optional)
+                type: text
           - name: cta
             label: Button text
             type: string
