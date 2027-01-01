@@ -1,5 +1,5 @@
 ---
-title: "City Ads"
+title: "Outdoor Ads"
 category: posters
 tools:
   - affinity
@@ -10,16 +10,16 @@ free: false
 color: ink
 motif: shapes
 tagline: "Out there. Lit up."
-cardImage: /images/cards/city-ads.jpg
-cover: /images/products/city-ads/g1.jpg
+cardImage: /images/cards/outdoor-ads.jpg
+cover: /images/products/outdoor-ads/g1.jpg
 gallery:
-  - image: /images/products/city-ads/g1.jpg
+  - image: /images/products/outdoor-ads/g1.jpg
     alt: "Lit city light screen beside parked bikes"
-  - image: /images/products/city-ads/g2.jpg
+  - image: /images/products/outdoor-ads/g2.jpg
     alt: "Street sign with dents and stickers"
-  - image: /images/products/city-ads/g3.jpg
+  - image: /images/products/outdoor-ads/g3.jpg
     alt: "Lit poster in a tram shelter on a rainy night"
-  - image: /images/products/city-ads/g4.jpg
+  - image: /images/products/outdoor-ads/g4.jpg
     alt: "Wide billboard on a tiled wall with vines"
 licenses:
   - name: Standard
