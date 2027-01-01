@@ -1,4 +1,5 @@
 ---
+import Details from '../components/Details.astro';
 import '@fontsource/pixelify-sans/700.css';
 import '@fontsource/unifrakturcook/700.css';
 import '@fontsource/monoton/400.css';
@@ -49,6 +50,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   <section class="band" id="supply">
     <div class="head"><h2>One supply.<br><em>Zero filler.</em></h2><p>Every file is made by a designer, in Affinity, for work that refuses to whisper.</p></div>
     <div class="calm">{rows.map((c) => <a href={c.href} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>
+    <Details marks={[['reg', 57, 'head'], ['crop', 88, 'gap']]} />
   </section>
 
   <section class="band dark" id="scripts">
@@ -66,6 +68,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     <div class="head"><h2>Shaped to <em>stand out.</em></h2><p>Buy a pack once and keep it. Updates to that pack are free.</p></div>
     <div class="goods">{top.map((p) => <Card product={p} />)}</div>
     <a class="btn line more" href="/shop/">See all {live.length} packs</a>
+    <Details marks={[['strip', 58, 'gap']]} />
   </section>
 
   <section class="band lime why" id="why">
@@ -95,6 +98,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
         ))
       }
     </div>
+    <Details marks={[['star', 33, 'gap']]} />
   </section>
 
   <section class="band sand">

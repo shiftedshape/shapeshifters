@@ -1,0 +1,11 @@
+/* Loose print marks on the paper, see src/components/Details.astro */
+.band>.marks{--gap:clamp(56px,8vw,120px);position:absolute;inset:0 var(--pad) 0 var(--left);pointer-events:none}
+.marks svg{--size:clamp(30px,3.6vw,44px);--tall:var(--size);position:absolute;left:min(var(--x),calc(100% - var(--size)));width:var(--size);height:var(--tall);margin:0;fill:none;stroke:var(--ink);stroke-width:2.5}
+.marks .ink{fill:var(--ink);stroke:none}
+.marks .crop{--size:min(72px,calc(var(--gap)*.64));stroke-width:2.8}
+.marks .strip{--size:clamp(118px,13vw,168px);--tall:calc(var(--size)/6)}
+.marks .gap{bottom:calc((var(--gap) - var(--tall))/2)}
+.marks .head{top:clamp(8px,1.6vw,26px)}
+.marks .side{bottom:calc(var(--gap)*1.6)}
+@media(max-width:1000px){.marks :is(.head,.side){display:none}}
+@media(max-width:600px){.marks svg{stroke-width:3.2}.marks .crop{stroke-width:4}}

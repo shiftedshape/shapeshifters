@@ -1,0 +1,31 @@
+---
+/**
+ * A few loose print marks on the beige paper, in the rough ink of the marks around the question mark (#rough in Shapes.astro).
+ * Put it last in a paper section, never in a green or black one. Each mark: [kind, place from the left in %, spot].
+ * Spots keep clear of text: 'gap' = the empty space under a section, 'head' = between the heading and its text,
+ * 'side' = the empty column next to long text. The last two only show on wide screens. Decoration, hidden from screen readers.
+ */
+import '../styles/details.css';
+interface Props { marks: ['crop' | 'reg' | 'star' | 'strip', number, 'gap' | 'head' | 'side'][] }
+const { marks } = Astro.props;
+// colour bar: brand inks, black in steps, then a dot and a line target
+const inks = ['#bdf94f', '#7a50f4', '#5b2eff', '#0c0c0d', '#55544f', '#8f8d85'];
+const P = 20;
+---
+
+<div class="marks" aria-hidden="true">
+  {marks.map(([kind, x, spot]) => (
+    <svg class:list={['rough', kind, spot]} style={`--x:${x}%`} viewBox={kind === 'strip' ? `-4 -4 ${P * 8 + 8} ${P + 8}` : kind === 'crop' ? '0 0 80 80' : '0 0 44 44'}>
+      {kind === 'crop' && <path d="M22 4v11M4 22h11M58 4v11M76 22H65M22 76V65M4 58h11M58 76V65M76 58H65" />}
+      {kind === 'reg' && <path d="M22 5v34M5 22h34M22 12a10 10 0 1 0 .1 0" />}
+      {kind === 'star' && <><circle cx="22" cy="22" r="17" />{Array.from({ length: 10 }, (_, i) => <path class="ink" d="M22 22L19.200 7H24.800Z" transform={`rotate(${i * 36} 22 22)`} />)}</>}
+      {kind === 'strip' && <>
+        <defs>
+          <pattern id="pdot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="ink" cx="2.500" cy="2.500" r="1.700" /></pattern>
+          <pattern id="pline" width="4" height="4" patternUnits="userSpaceOnUse"><path class="ink" d="M0 0h2v4H0z" /></pattern>
+        </defs>
+        {[...inks, 'url(#pdot)', 'url(#pline)'].map((c, i) => <rect x={i * P} width={P} height={P} style={`fill:${c};stroke:none`} />)}
+      </>}
+    </svg>
+  ))}
+</div>

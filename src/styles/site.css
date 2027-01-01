@@ -516,7 +516,7 @@ body{min-height:100vh}
 .info>div{padding:clamp(28px,4vw,64px);border-radius:clamp(22px,2.4vw,36px);background:var(--lime) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
 /* previews only: compare design options */
 #compare{position:fixed;z-index:30;right:12px;bottom:calc(var(--foot) + 12px);display:grid;gap:4px;padding:8px 10px;border-radius:14px;background:var(--ink);color:#fff;font:600 13px/1.2 var(--body)}
-#compare p{display:flex;align-items:center;gap:4px}#compare b{min-width:78px}
+#compare{max-width:calc(100vw - var(--rail) - 24px)}#compare p{display:flex;flex-wrap:wrap;align-items:center;gap:4px}#compare b{min-width:78px}
 #compare button{border:0;border-radius:99px;padding:5px 10px;background:none;color:inherit;cursor:pointer}
 #compare button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
 .tools{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--line);border-left:var(--line)}
