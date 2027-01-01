@@ -23,13 +23,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'font', label: 'Font', options: [['vend', 'Vend Sans (now)'], ['anybody', '10 Anybody'], ['oxanium', '13 Oxanium'], ['tight', '17 Anybody Shifted'], ['chakra', '18 Chakra Petch'], ['tomorrow', '19 Tomorrow'], ['saira', '20 Saira'], ['pathway', '21 Pathway Extreme'], ['mozilla', '22 Mozilla Headline'], ['blinker', '23 Blinker'], ['tektur', '24 Tektur']] },
   { key: 'paper', label: 'Texture', options: [['soft', 'A Softer lines'], ['small', 'B Softer + smaller'], ['cream', 'C Softer + cream'], ['first', 'Round 1'], ['old', 'Old paper (live)']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-font="vend" data-paper="soft">
+<html lang="en" data-paper="soft">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +39,8 @@ const tryouts: { key: string; label: string; options: [string, string][] }[] = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/fonts/SpecialGothicExpandedOne.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/VendSans-square.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ChakraPetch-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ChakraPetch-600.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
