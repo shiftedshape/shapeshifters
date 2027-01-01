@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Mockups · 6 billboard and street ad mockups"
-excerpt: "Show the campaign before anyone books the billboard. Six outdoor mockups for Affinity, from a rainy night in the city to a tiled subway wall."
+excerpt: "Show the campaign before anyone books the billboard. Six outdoor mockups for Affinity, from a rainy night in the city to a tiled wall with vines."
 free: false
 color: ink
 motif: shapes

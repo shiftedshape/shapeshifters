@@ -445,6 +445,25 @@ content:
           - name: features
             type: string
             list: true
+      - name: team
+        label: Team plan
+        type: object
+        description: The dark block under the pricing plans.
+        fields:
+          - name: name
+            type: string
+          - name: price
+            type: string
+          - name: per
+            type: string
+          - name: text
+            type: text
+          - name: cta
+            label: Button text
+            type: string
+          - name: more
+            label: Line under the button
+            type: text
       - name: faq
         label: FAQ
         type: object

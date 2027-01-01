@@ -49,7 +49,7 @@ zoom.onclick=()=>zoom.close();
 // Mark the button with data-join (waitlist, soon or open) and, for one pack, data-pack="Its name".
 // The choice goes to Kit in the custom field "interest".
 const joinTexts={
-  waitlist:()=>['Save me a <em>seat.</em>','We’ll email you when All-access opens. You also get the free Starter Pack to play with until then, and news about new drops.','Save my seat'],
+  waitlist:n=>['Save me a <em>seat.</em>',`We’ll email you when ${n||'All-access'} opens. You also get the free Starter Pack to play with until then, and news about new drops.`,'Save my seat'],
   soon:n=>['You’ll hear it <em>first.</em>',`We’ll email you when ${n||'the next packs'} ${n?'drops':'drop'}. You also get the free Starter Pack, and news about other new drops.`,'Keep me posted'],
   open:n=>['You’ll hear it <em>first.</em>',`We’ll email you when the shop opens and you can get ${n}. You also get the free Starter Pack, and news about new drops.`,'Tell me when it opens'],
 };
@@ -58,5 +58,5 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#join"]');if(!a)return;
   const kind=a.dataset.join,pack=a.dataset.pack,t=joinTexts[kind]?joinTexts[kind](pack):joinStart;
   joinParts[0].innerHTML=t[0];joinParts[1].textContent=t[1];joinParts[2].textContent=t[2];
-  $('interest').value=joinTexts[kind]?{waitlist:'All-access waitlist',soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]:joinStart[3];
+  $('interest').value=joinTexts[kind]?{waitlist:`Waitlist: ${pack||'All-access'}`,soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]:joinStart[3];
 });
