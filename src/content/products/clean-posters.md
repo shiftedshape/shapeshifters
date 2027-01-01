@@ -10,6 +10,7 @@ free: false
 color: lilac
 motif: shapes
 tagline: "Good light. Straight up."
+card: "8 quiet poster and frame mockups in soft, real light."
 cardImage: /images/cards/clean-posters.jpg
 cover: /images/products/clean-posters/g1.jpg
 gallery:

@@ -75,6 +75,7 @@ featured: true
 comingSoon: false
 order: 2
 tagline: "Misprinted on purpose."
+card: "10 effects for a riso, photocopy or old magazine look."
 cardImage: /images/cards/offset-fx.jpg
 ---
 

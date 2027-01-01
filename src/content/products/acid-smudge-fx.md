@@ -71,6 +71,7 @@ featured: true
 comingSoon: false
 order: 3
 tagline: "Good photo. Great trip."
+card: "7 effects that melt and recolour a photo in acid tones."
 cardImage: /images/cards/acid-smudge-fx.jpg
 ---
 

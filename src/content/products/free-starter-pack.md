@@ -54,6 +54,7 @@ featured: true
 comingSoon: false
 order: 0
 tagline: "Take it. Break it."
+card: "1 film glow effect and 8 textures to play with."
 cardImage: /images/cards/free-starter-pack.jpg
 ---
 Everything you need to see what Shapeshifters does, free.

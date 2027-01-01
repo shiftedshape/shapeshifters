@@ -18,19 +18,21 @@ body::before{content:"";position:absolute;z-index:19;left:0;top:0;width:var(--ra
 
 /* torn edges. The dark sheet itself is cut along a real tear, so the background you see next to it is the page itself. The white paper edge lies on top (::after). */
 .band.dark{z-index:1;--top:url(/design/wear/ta-mask.webp);--topl:url(/design/wear/ta-lip.webp);--ht:var(--ha);--hu:var(--hb);
-  mask:var(--top) 0 0/var(--tw) var(--ht) no-repeat,url(/design/wear/tb-mask.webp) 0 100%/var(--tw) var(--hu) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ht) - 1px)/100% calc(100% - var(--ht) - var(--hu) + 4px) no-repeat}
+  mask:var(--top) 0 0/var(--tw) var(--ht) no-repeat,url(/design/wear/tb-mask.webp) 0 100%/var(--tw) var(--hu) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ht) - 4px)/100% calc(100% - var(--ht) - var(--hu) + 8px) no-repeat}
 .band.dark::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--topl) 0 0/var(--tw) var(--ht) no-repeat,url(/design/wear/tb-lip.webp) 0 100%/var(--tw) var(--hu) no-repeat}
 /* first on the page: only the lower edge */
 .band.dark.shophead{mask:url(/design/wear/tb-mask.webp) 0 100%/var(--tw) var(--hu) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--hu) + 3px) no-repeat}
 .band.dark.shophead::after{background:url(/design/wear/tb-lip.webp) 0 100%/var(--tw) var(--hu) no-repeat}
 .band.dark.shophead:has(+.duo){margin-bottom:calc(var(--hu)*-1)}
 /* last on the page: only the upper edge, over whatever field comes before it */
-#join.band.dark{--ht:var(--hc);margin-top:calc(var(--ht)*-1);mask:url(/design/wear/tc-mask.webp) 0 0/var(--tw) var(--ht) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ht) - 1px)/100% 100% no-repeat}
+#join.band.dark{--ht:var(--hc);margin-top:calc(var(--ht)*-1);mask:url(/design/wear/tc-mask.webp) 0 0/var(--tw) var(--ht) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ht) - 4px)/100% 100% no-repeat}
 #join.band.dark::after{background:url(/design/wear/tc-lip.webp) 0 0/var(--tw) var(--ht) no-repeat}
 
 /* room for the torn strips, so they never touch the text */
 .band.dark:not(.shophead,#join){padding-top:max(var(--gap),var(--ha) + 28px);padding-bottom:max(var(--gap),var(--hb) + 28px)}
 .band.dark.shophead{padding-bottom:calc(var(--hb) + 22px)}
+/* the photo strip on black: only room for the tears, the strip has its own */
+#reel{padding:0!important}#reel.dark{padding-block:calc(var(--ha)*.8) calc(var(--hb)*.9)!important}
 main>.band:last-child:not(.dark){padding-bottom:max(var(--gap),var(--hc) + 36px)}
 
 /* phones: a narrow sheet with smaller stains */

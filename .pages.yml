@@ -112,7 +112,11 @@ content:
       - name: tagline
         label: Tagline
         type: string
-        description: 'One short line on cards and next to the price, e.g. "Broken. And loud."'
+        description: 'One short line on the product page, e.g. "Broken. And loud."'
+      - name: card
+        label: Card text
+        type: string
+        description: 'One plain sentence on shop cards: what is in the pack, e.g. "8 mockups of worn stickers on real walls."'
       - name: cardImage
         label: Card image
         type: image

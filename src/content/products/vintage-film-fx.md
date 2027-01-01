@@ -64,6 +64,7 @@ featured: true
 comingSoon: false
 order: 8
 tagline: "New photo. Old soul."
+card: "6 effects with film colour, dust, scratches and burns."
 cardImage: /images/cards/vintage-film-fx.jpg
 ---
 

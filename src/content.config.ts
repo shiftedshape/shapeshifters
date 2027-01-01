@@ -23,6 +23,8 @@ const products = defineCollection({
     cover: z.string().optional(),
     // One short line in the brand voice, e.g. "Broken. And loud."
     tagline: z.string().optional(),
+    // One plain sentence on shop cards: what is in the pack
+    card: z.string().optional(),
     // Picture on shop cards; empty = the cover image. The big one is for the product that opens the shop page.
     cardImage: z.string().optional(),
     cardImageBig: z.string().optional(),

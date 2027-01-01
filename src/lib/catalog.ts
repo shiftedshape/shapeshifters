@@ -70,7 +70,7 @@ export const shopTabs = [
 
 /** What the search looks through. */
 export const searchText = (p: Product) =>
-  [p.data.title, p.data.tagline, p.data.summary, p.data.excerpt, ...p.data.inside.map((i) => `${i.label} ${i.text ?? ''}`), categories[p.data.category].label, sections[sectionOf(p)].label, p.data.collection, p.data.free ? 'free' : '', p.data.script ? 'script scripts' : '', p.data.comingSoon ? 'soon' : '']
+  [p.data.title, p.data.tagline, p.data.card, p.data.summary, p.data.excerpt, ...p.data.inside.map((i) => `${i.label} ${i.text ?? ''}`), categories[p.data.category].label, sections[sectionOf(p)].label, p.data.collection, p.data.free ? 'free' : '', p.data.script ? 'script scripts' : '', p.data.comingSoon ? 'soon' : '']
     .join(' ')
     .toLowerCase();
 

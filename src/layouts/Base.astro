@@ -1,6 +1,6 @@
 ---
 import '@fontsource/savate/800.css';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/instrument-serif/400-italic.css'; // one letter in the home page title
 import '../styles/site.css';
 import '../styles/wear.css';
 import '../styles/try.css';
@@ -24,12 +24,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'script', label: 'Script', options: [['serif', 'A Instrument, larger'], ['fell', 'B IM Fell'], ['kaushan', 'C Kaushan'], ['water', 'D Water Brush'], ['caveat', 'E Caveat Brush'], ['mansalva', 'F Mansalva'], ['sedgwick', 'G Sedgwick'], ['mynerve', 'H Mynerve']] },
+  { key: 'top', label: 'Hero', options: [['a', 'A Light'], ['b', 'B Carousel on black'], ['c', 'C Loose prints'], ['d', 'D One supply on black']] },
+  { key: 'intro', label: 'Intro', options: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']] },
+  { key: 'big', label: 'Green line', options: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-script="kaushan">
+<html lang="en" data-top="c" data-intro="1" data-big="1">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,7 +60,7 @@ const tryouts: { key: string; label: string; options: [string, string][] }[] = [
       <slot />
     </main>
     <Footer />
-    {isPreview && tryouts.length > 0 && <PreviewSwitch groups={tryouts} />}
+    {isPreview && tryouts.length > 0 && Astro.url.pathname === '/' && <PreviewSwitch groups={tryouts} />}
     <dialog id="zoom" aria-label="Enlarged image"><img alt="" /><button type="button" class="btn lime" autofocus>Close</button></dialog>
     <script>
       import '../scripts/site.js';

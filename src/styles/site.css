@@ -5,6 +5,8 @@
 @font-face{font-family:"Chakra Petch";src:url(/fonts/ChakraPetch-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:99%}
 /* wide letters, so drawn a little smaller to keep every line on its place */
 @font-face{font-family:"Special Gothic Expanded";src:url(/fonts/SpecialGothicExpandedOne.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:80%}
+/* open licence (OFL) */
+@font-face{font-family:"Water Brush";src:url(/fonts/WaterBrush.woff2) format("woff2");font-weight:400;font-display:swap}
 /* Shapeshifters – design tokens. Change these first. */
 :root{
   color-scheme:light;
@@ -24,10 +26,10 @@
   --dots:radial-gradient(circle,var(--dot,var(--ink)) 1.15px,transparent 1.55px) 0 0/4px 4px;
   --hair:rgba(12,12,13,.16);
   /* Four voices. Special Gothic Expanded: every heading, subheading, question and big number. Chakra Petch: product card titles, the intro, running text, buttons and labels.
-     Instrument Serif italic: the accent in a heading. Savate: only the big home page title. */
+     Water Brush: one to three words in a large heading, never in small text. Savate: only the big home page title. */
   --display:"Chakra Petch","Helvetica Neue",sans-serif;
   --heading:"Special Gothic Expanded","Chakra Petch",sans-serif; /* one weight: always font-weight 400 */
-  --script:"Instrument Serif",Georgia,serif;--ss:.92;--si:italic;--sl:-.01em; /* the accent voice: family, size beside a heading (x-heights match), style, letter spacing */
+  --script:"Water Brush",cursive;--ss:1.08;--si:normal;--sl:0em; /* the accent voice: family, size beside a heading (x-heights match), style, letter spacing */
   --body:"Chakra Petch","Helvetica Neue",sans-serif;
   /* small text in four steps: labels, buttons and lists, running text, card titles. They grow a little on wide screens. */
   --t1:clamp(16px,.2vw + 13px,20px);--t2:clamp(17px,.3vw + 13.6px,23px);--t3:clamp(18px,.46vw + 13.2px,27px);--t4:clamp(23px,.6vw + 17.2px,36px);
@@ -47,7 +49,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-h
 :root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price,.why p.big,.names,.trips button,.buybar b,summary){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
 :root :is(h1:not(.hero h1),h2){line-height:.92}
 /* the accent word is sized with --ss, so its small letters are a touch taller than those of the heading */
-:root :is(h1:not(.hero h1),h2,h3,.why p.big) em{font-size:calc(1em*var(--ss));line-height:.8;letter-spacing:var(--sl)}
+:root :is(h1:not(.hero h1),h2,h3,.why p.big) em{margin-left:.06em;font-size:calc(1em*var(--ss));line-height:.8;letter-spacing:var(--sl)}
 h2{font-size:clamp(38px,5.6vw,84px)}
 h3{font-size:clamp(21px,1.7vw,38px);line-height:1.12}
 em{font-family:var(--script);font-style:var(--si);font-weight:400;letter-spacing:var(--sl)}
@@ -125,7 +127,7 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 .band>*{position:relative}
 .head{display:grid;grid-template-columns:3fr 1fr;gap:24px;align-items:end;margin-bottom:clamp(32px,4.6vw,80px)}
 .head p{max-width:34ch}
-#scripts h2 em,.join h2 em,#try h2 em,#trip h2 em,.shophead h1 em{color:var(--lime)}
+.dark :is(h1,h2) em{color:var(--lime)}
 
 /* buttons: a flat face with a halftone shade behind it. --bg is the face, --dot the dots. */
 .btn{--bg:var(--ink);--d:5px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:12px 28px;border:0;border-radius:99px;background:none;color:#fff;text-decoration:none;font:600 var(--t2)/1.1 var(--body);cursor:pointer;transition:transform .16s cubic-bezier(.3,.7,.4,1.4)}
@@ -157,13 +159,16 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #strip a:is(:hover,:focus-visible){z-index:2}
 #strip .frame{inset:0;opacity:0;transition:opacity .15s}
 @media(hover:hover){#strip a:hover .frame{opacity:1}}#strip a:focus-visible .frame{opacity:1} /* handles and name only on the photo you point at */
-#strip .frame u{width:13px;height:13px;margin:-7.5px}
-#strip .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 var(--t1)/1 var(--body);padding:6px 10px 7px;border-radius:6px}
-#strip .pic::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#fff 1.7px,transparent 2.4px) 0 0/7px 7px,#5b2eff;mix-blend-mode:screen;pointer-events:none}
-#strip.fx1 img{filter:url(#acid)}
-#strip.fx2 img{filter:grayscale(1) contrast(1.5)}
-#strip.fx2 .pic::after{opacity:1}
-#strip.fx3 img{filter:url(#limeink)}
+:is(#strip,#prints) .frame u{width:13px;height:13px;margin:-7.5px}
+:is(#strip,#prints) .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 var(--t1)/1 var(--body);padding:6px 10px 7px;border-radius:6px}
+/* loose prints: five photos that lie across the torn edge. Straight and in front when you point at one. */
+#prints{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;margin:clamp(40px,5vw,96px) 0 calc(clamp(90px,10vw,230px)*-1) var(--rail);padding-inline:clamp(8px,1.6vw,32px)}
+#prints a{position:relative;flex:0 1 auto;width:calc(var(--s)*1%);aspect-ratio:var(--r);margin-inline:1%;translate:0 calc(var(--y)*1vw);rotate:calc(var(--t)*1deg);transition:rotate .3s cubic-bezier(.3,.7,.4,1.4),transform .18s}
+#prints a:is(:hover,:focus-visible){z-index:3;rotate:0deg}
+#prints .pic{position:absolute;inset:0;border-radius:var(--round);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+#prints img{width:100%;height:100%;object-fit:cover}
+#prints .frame{inset:0;opacity:0;transition:opacity .15s}
+#prints a:is(:hover,:focus-visible) .frame{opacity:1}
 #top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:var(--top) var(--pad) 0 var(--left);pointer-events:none}
 #top>*{pointer-events:auto}
 #word{margin:0;font:600 25px/1 var(--display);letter-spacing:0;text-decoration:none}
@@ -174,16 +179,12 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 .hero h1 i{font-style:normal;position:relative;display:inline-block;line-height:1;vertical-align:baseline}
 .under{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(30px,3.6vw,68px)}
 .under .btn{flex:none;margin-bottom:.3em}
-.hero .say a{cursor:var(--node),pointer}
 h1{font-size:clamp(50px,7.7vw,150px);line-height:.94;letter-spacing:-.018em}
-h1 em{display:block;color:inherit;font-size:1.2em;line-height:.86;margin-left:.12em;letter-spacing:-.03em}
-/* the sentence: a halftone print, a lime word and a framed Affinity */
-.say{max-width:21.5em;font:500 clamp(25px,2.95vw,58px)/1.4 var(--display);letter-spacing:-.008em}
-.say a{position:relative;display:inline-block;text-decoration:none}
-#tone{display:inline-block;width:2.5em;height:.94em;border-radius:.3em;vertical-align:-.13em;margin:0 .08em}
-.say .run{isolation:isolate;padding:.02em .36em .05em;margin:0 0 0 .06em;font-weight:700;line-height:1.12}
-.say .run::before{content:"";position:absolute;inset:0;border-radius:.28em;z-index:-1;background:var(--lime);border:2px solid var(--ink)}
-#aff{position:relative;display:inline-block;margin:0 .2em;transition:transform .16s}
+:is(h1,h2) em{white-space:nowrap}
+/* the sentence, with one brush word, and one small line that says what we make */
+.say{max-width:15em;font:500 clamp(32px,4.3vw,84px)/1.22 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.say em{font-size:1.32em;line-height:.7;white-space:nowrap;padding-inline:.03em .12em}
+.under p+p{max-width:36ch;margin-top:clamp(16px,1.5vw,28px)}
 .frame{position:absolute;inset:.06em -.16em .02em;border:2.5px solid var(--ink);pointer-events:none}
 .frame u{position:absolute;width:11px;height:11px;margin:-6.5px;background:#fff;border:2.5px solid var(--ink)}
 .nw{white-space:nowrap}
@@ -201,11 +202,8 @@ h1 em{display:block;color:inherit;font-size:1.2em;line-height:.86;margin-left:.1
 .calm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,12px) 12px;margin-inline:calc(var(--in)*-1);--in:clamp(10px,1vw,16px)}
 .calm a{--hue:var(--lime);grid-column:1/-1;display:grid;grid-template-columns:clamp(150px,19vw,310px) 1fr minmax(0,24ch);align-items:center;gap:clamp(18px,3vw,52px);padding:var(--in);padding-right:clamp(18px,3vw,48px);border-radius:clamp(18px,1.8vw,28px);text-decoration:none;transition:background-color .2s,color .2s}
 .calm a:is(:hover,:focus-visible){background:var(--hue) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.dark .calm a:is(:hover,:focus-visible){color:var(--ink)}
 .calm img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:var(--round)}
-/* script fonts bring their own side space; --sx lines them up with the text edge */
-:is(.goods i,.buy .tag){text-indent:var(--sx,0)}
-:root :is(h1:not(.hero h1) em,h2 br+em){margin-left:var(--sx,0)}
-:root h1:not(.hero h1) em{line-height:1.02}
 .calm span{text-wrap:balance}
 .calm b{font:400 clamp(30px,4.6vw,76px)/1 var(--heading);letter-spacing:-.015em}
 .calm span{font-size:var(--t3);line-height:1.35}
@@ -235,8 +233,8 @@ h1 em{display:block;color:inherit;font-size:1.2em;line-height:.86;margin-left:.1
 .goods div{padding:clamp(16px,1.5vw,28px) clamp(12px,1.1vw,20px) clamp(16px,1.5vw,28px);display:grid;grid-template-columns:1fr auto;gap:8px 16px;flex:1;align-content:start}
 .goods b{font:600 var(--t4)/1.1 var(--display);letter-spacing:.002em}
 .goods strong{font:600 var(--t2)/1.4 var(--body);font-variant-numeric:tabular-nums}
-.goods i{grid-column:1/-1;font:var(--si) 400 calc(27px*var(--ss))/1.2 var(--script);letter-spacing:var(--sl)}.goods .big i{font-size:calc(clamp(30px,2.6vw,42px)*var(--ss))}
-.buy .tag{font:var(--si) 400 calc(clamp(30px,2.5vw,44px)*var(--ss))/1.15 var(--script);letter-spacing:var(--sl);color:inherit;margin-top:24px}.buy .tag+.lead{margin-top:12px}
+.goods p{grid-column:1/-1;max-width:32ch;font-size:var(--t2);line-height:1.4;text-wrap:pretty}.goods .big p{max-width:44ch;font-size:var(--t3)}
+.buy .tag{margin-top:20px;font-size:var(--t4);line-height:1.2}.buy .tag+.lead{margin-top:12px}
 .goods .ph{position:relative;isolation:isolate;overflow:hidden;display:block;border-radius:var(--round)}
 .goods .go{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:12px;border-radius:99px;background:var(--ink);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.7);transition:transform .2s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
 .goods a:is(:hover,:focus-visible) .go{opacity:1;transform:none}
@@ -270,6 +268,7 @@ h1 em{display:block;color:inherit;font-size:1.2em;line-height:.86;margin-left:.1
 .steps:has(details:nth-child(1)[open]) figure:nth-child(1),.steps:has(details:nth-child(2)[open]) figure:nth-child(2),.steps:has(details:nth-child(3)[open]) figure:nth-child(3),.steps:not(:has([open])) figure:nth-child(3){opacity:1}
 
 /* why */
+:root .why p.big em{font-size:1.35em;line-height:.7;white-space:nowrap;padding-right:.1em}
 .why p.big{font-size:clamp(27px,4.1vw,64px);line-height:1.08;max-width:17em;text-wrap:balance}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,3vw,48px);margin-top:clamp(40px,6vw,88px)}
 .rules h3{margin-bottom:12px}
@@ -340,8 +339,6 @@ footer a:hover{color:var(--lime)}
 
 /* about */
 .abouthead{padding-top:clamp(40px,6vw,90px)}
-.abouthead h1{max-width:9ch}
-.abouthead h1 em{margin-left:0;color:inherit}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>div{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) var(--left);display:grid;gap:20px;align-content:center}
 .duo>img{--in:clamp(16px,2vw,32px);--l:var(--in);--r:var(--pad);width:calc(100% - var(--l) - var(--r));height:calc(100% - 2*var(--in));margin:var(--in) var(--r) var(--in) var(--l);min-height:380px;object-fit:cover;border-radius:var(--round)}
@@ -353,7 +350,6 @@ footer a:hover{color:var(--lime)}
 /* shop page */
 .more{margin-top:40px}
 .shophead{padding-bottom:clamp(36px,4.5vw,64px)}
-.shophead h1 em{margin-left:0}
 .shophead p{max-width:40ch;margin-top:clamp(32px,3.2vw,60px);font-size:var(--t3)}
 #list{padding-top:clamp(28px,3vw,44px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
@@ -506,7 +502,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   #menu svg{width:29px}
   #hero{min-height:0}
   h1{font-size:clamp(50px,11.5vw,120px)}
-  .hero{margin:0;padding-top:clamp(28px,5vw,48px)}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:36px 0 0}
+  .hero{margin:0;padding-top:clamp(28px,5vw,48px)}.hero h1{font-size:9.25vw}.say{font-size:clamp(32px,6.4vw,62px)}.under{display:block}.under .btn{margin:36px 0 0}
   .goods,.rules,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
   .product,.lab,.how{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.windows.four{display:grid;grid-template-columns:1fr 1fr}.windows.four>div:nth-child(3){margin-top:0}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
   .head,.works .head,.steps{grid-template-columns:1fr}.stages{order:-1}
@@ -517,9 +513,8 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   :root{--rail:50px;--foot:60px;--top:10px}
   #rail nav a{height:50px}#rail nav svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail));padding-inline:22px}#drawer .top{font-size:29px}#drawer :is(a,summary){min-height:44px}#drawer .top{min-height:62px}body:has(#compare) #drawer{padding-bottom:110px}
   #word{font-size:17px;max-width:9em}.find{--h:46px}
-  .stamp{display:none}.works{margin-inline:-6px;padding:28px 18px}.pay label{min-width:0;padding-inline:14px;gap:8px}.pay small{padding-inline:10px}.faq svg{width:130px;margin-top:16px}
+  #prints{flex-wrap:nowrap;margin-bottom:-22vw}#prints a{flex-shrink:0;width:calc(var(--s)*2%);margin-inline:-2.5%}#prints a:is(:nth-child(1),:nth-child(5)){display:none}.stamp{display:none}.works{margin-inline:-6px;padding:28px 18px}.pay label{min-width:0;padding-inline:14px;gap:8px}.pay small{padding-inline:10px}.faq svg{width:130px;margin-top:16px}
   .hero{padding-top:32px}.hero h1{font-size:14.7vw}.hero .wd{display:block}
-  h1 em{margin-left:0}
   .goods,.goods.three,.plans,.rules,.duo,footer .cols{grid-template-columns:1fr}
   .goods .big{grid-column:auto;grid-row:auto}.goods .big .ph{min-height:62vw}.goods .ask{min-height:190px}
   .bar{flex-direction:column;align-items:stretch}.filters button,.filters button:is(:first-child,:last-child){padding:0 6px;font-size:var(--t1);white-space:nowrap}

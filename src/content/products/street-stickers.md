@@ -10,6 +10,7 @@ free: false
 color: lime
 motif: shapes
 tagline: "Real streets. Sticky fingers."
+card: "8 mockups of worn stickers on real walls."
 cardImage: /images/cards/street-stickers.jpg
 cover: /images/products/street-stickers/3.jpg
 gallery:

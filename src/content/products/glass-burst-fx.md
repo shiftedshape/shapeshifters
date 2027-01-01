@@ -67,6 +67,7 @@ featured: true
 comingSoon: false
 order: 4
 tagline: "Smash it. Nothing breaks."
+card: "7 effects that bend a photo behind rippled glass."
 cardImage: /images/cards/glass-burst-fx.jpg
 ---
 

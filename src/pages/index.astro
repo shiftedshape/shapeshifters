@@ -30,11 +30,15 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     <div class="hero">
       <h1 id="shift" aria-label="Shapeshifters">Shapeshifters</h1>
       <div class="under">
-        <p class="say">Fresh shapes, <span class="nw"><canvas id="tone" aria-hidden="true"></canvas> loud</span> visuals and no indoor voice. Real-photo <a href="/mockups/" data-fx="fx3">mockups</a>, <a href="/graphics/textures/" data-fx="fx2">textures</a> and <span class="nw">one-click</span> <span class="nw"><a href="/products/acid-smudge-fx/" class="run" data-fx="fx1">effects</a>,</span> all native to <span class="nw"><span id="aff">Affinity.<span class="frame" aria-hidden="true"><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></span></span></p>
+        <div>
+          {/* the brush takes one to three words, no more */}
+          <p class="say"><span class="intro-1">Design resources for <em>Affinity</em> designers.</span><span class="intro-2">You shifted software. Now shift your <em>work.</em></span><span class="intro-3">Shift tools. Not your <em>standards.</em></span><span class="intro-4">Hold Shift. <em>Break shape.</em></span><span class="intro-5">Raw <em>craft</em> for bold ideas.</span><span class="intro-6">New drops for work that <em>won’t sit still.</em></span></p>
+          <p>Mockups from real photos, textures with grit and one-click effects. All made for Affinity.</p>
+        </div>
         <a class="btn line" href="/shop/">Browse the supply</a>
       </div>
     </div>
-    <div id="strip" role="group" aria-label="From the supply"><div>
+    <div id="reel" class="band" data-dark="b"><div id="strip" role="group" aria-label="From the supply"><div>
       <a href="/products/outdoor-ads/" style="--r:1.5"><span class="pic"><img src="/design/hero.jpg" alt="Lit poster in a tram shelter on a rainy night" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/14.jpg" alt="Pink glow on a dark violet grainy gradient" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/3.jpg" alt="Lime sticker on a painted wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
@@ -43,23 +47,19 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/10.jpg" alt="Violet waves with visible grain" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/4.jpg" alt="Sticker on a rough lime and red wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/acid-smudge-fx/" style="--r:1.501"><span class="pic"><img src="/design/fx/g-neon-sun.jpg" alt="Neon market at night with the Neon Sun effect" draggable="false"></span><span class="frame" aria-hidden="true"><b>Effects</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
-    </div></div>
-  </section>
-
-  <section class="band" id="supply">
-    <div class="head"><h2>One supply.<br><em>Zero filler.</em></h2><p>Mockups with real light and real wear. Effects and textures to match. All for work that refuses to whisper.</p></div>
-    <div class="calm">{rows.map((c) => <a href={c.href} data-img={c.peek.join(' ')} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>
-  </section>
-
-  <section class="band dark" id="scripts">
-    <div class="head"><h2>One click.<br><em>New shape.</em></h2><p>Acid Map from Acid Smudge FX. One script, run inside Affinity. Drag to compare.</p></div>
-    <div class="ba" id="ba">
-      <img src="/design/before.jpg" alt="Original photo of a white cliff above a blue bay">
-      <img class="a" src="/design/after.jpg" alt="The same photo after the script, in acid purple and yellow">
-      <i></i><span>Before</span><span>After</span>
-      <input type="range" min="0" max="100" value="46" aria-label="Compare before and after">
+    </div></div></div>
+    <div id="prints">
+      <a href="/products/street-stickers/" style="--r:1.5;--s:16;--t:-7;--y:1.8"><span class="pic"><img src="/design/st/3.jpg" alt="Lime sticker on a painted wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/grain-gradients/" style="--r:1.25;--s:14;--t:5;--y:-2.4"><span class="pic"><img src="/design/gg/14.jpg" alt="Pink glow on a dark violet grainy gradient" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/outdoor-ads/" style="--r:1.35;--s:24;--t:-3;--y:.8"><span class="pic"><img src="/design/hero.jpg" alt="Lit poster in a tram shelter on a rainy night" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/acid-smudge-fx/" style="--r:1.25;--s:16;--t:6;--y:-2"><span class="pic"><img src="/design/after.jpg" alt="White cliff and bay in acid purple and yellow" draggable="false"></span><span class="frame" aria-hidden="true"><b>Scripts</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/raw-posters/" style="--r:1.4;--s:18;--t:-5;--y:1.6"><span class="pic"><img src="/design/wall.jpg" alt="Three posters taped behind plastic film" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
     </div>
-    <a class="btn lime more" href="/products/acid-smudge-fx/">See all seven effects</a>
+  </section>
+
+  <section class="band dark" id="supply" data-dark="c d">
+    <div class="head"><h2>One supply. <em>Zero filler.</em></h2><p>Mockups with real light and real wear. Effects and textures to match. All for work that refuses to whisper.</p></div>
+    <div class="calm">{rows.map((c) => <a href={c.href} data-img={c.peek.join(' ')} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>
   </section>
 
   <section class="band" id="fresh">
@@ -88,7 +88,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 
   <section class="band lime why" id="why">
     <svg class="stamp rough" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#0c0c0d" stroke-width="5"><defs><path id="ringtxt" d="M120 120m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="68"/><text fill="#0c0c0d" stroke="none" font-family="Chakra Petch" font-weight="700" font-size="27" textLength="520"><textPath href="#ringtxt">REAL PHOTOS ✱ NATIVE IN AFFINITY ✱</textPath></text><g transform="translate(76 78) scale(.120)" stroke="none" fill="#0c0c0d"><use href="#s"/></g></svg>
-    <p class="big">Great design shouldn’t depend on which software you can afford. <em>Affinity designers deserve tools as bold as their ideas.</em></p>
+    <p class="big"><span class="big-1">Affinity designers deserve tools as bold as their <em>ideas.</em></span><span class="big-2">You shifted software. Now shift your <em>work.</em></span><span class="big-3">Every design tells a story. Make yours <em>hard to ignore.</em></span><span class="big-4">For those who create <em>with intent,</em> in Affinity.</span><span class="big-5">Raw by nature. Native to <em>Affinity.</em></span></p>
     <div class="rules">
       <div><h3>Native or nothing</h3><p>If it doesn’t work properly in Affinity, it doesn’t ship.</p></div>
       <div><h3>Real over rendered</h3><p>Light, wear and wrinkles come from the photo.</p></div>

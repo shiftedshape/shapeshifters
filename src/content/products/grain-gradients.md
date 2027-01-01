@@ -10,6 +10,7 @@ free: false
 color: lilac
 motif: dots
 tagline: "Clean is boring."
+card: "33 soft, grainy backgrounds in high resolution."
 cardImage: /images/cards/grain-gradients.jpg
 cover: /images/products/grain-gradients/01.webp
 gallery:

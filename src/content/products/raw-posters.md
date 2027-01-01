@@ -10,6 +10,7 @@ free: false
 color: lime
 motif: shapes
 tagline: "Pasted up. Torn down."
+card: "14 mockups of posters pasted up on real streets."
 cardImage: /images/cards/raw-posters.jpg
 cardImageBig: /images/cards/raw-posters-large.jpg
 cover: /images/products/raw-posters/g1.jpg

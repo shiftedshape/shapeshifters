@@ -64,6 +64,7 @@ featured: false
 comingSoon: false
 order: 5
 tagline: "Lights off. Glow on."
+card: "6 effects that add bloom, haze and sparkle to a photo."
 cardImage: /images/cards/glow-flow-fx.jpg
 ---
 

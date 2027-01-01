@@ -9,5 +9,5 @@ const image = (big && d.cardImageBig) || d.cardImage || d.cover;
 
 <a class:list={[{ big, soon: d.comingSoon }]} href={`/products/${product.id}/`} data-search={searchText(product)} data-script={d.script ? '' : undefined}>
   <span class="ph"><img src={image} alt="" loading="lazy" /><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
-  <div><b>{d.title}</b><strong>{priceLabel(product)}</strong>{d.tagline && <i>{d.tagline}</i>}</div>
+  <div><b>{d.title}</b><strong>{priceLabel(product)}</strong>{d.card && <p>{d.card}</p>}</div>
 </a>

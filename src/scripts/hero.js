@@ -1,54 +1,9 @@
-// Hero: a heading whose letters shift shape, a frame around "Affinity", a changing halftone in the sentence, a photo strip.
+// Hero: a heading whose letters shift shape, a photo strip and loose prints.
 {
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.getElementById('hero'),strip=document.getElementById('strip');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,strip=document.getElementById('strip');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 
-// 1. hovering a word in the sentence changes the photos in the strip
-for(const el of hero.querySelectorAll('[data-fx]')){
-  const go=v=>{strip.classList.toggle(el.dataset.fx,v)};
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(true)});
-  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(false)});
-  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))go(true)});
-  el.addEventListener('blur',()=>go(false));
-}
-
-// 2. a frame is drawn around "Affinity" from corner to corner
-const aff=document.getElementById('aff'),frame=aff.querySelector('.frame');
-const setFrame=k=>{frame.style.clipPath=k>=1?'':`inset(-9px ${((1-k)*100).toFixed(1)}% ${((1-k)*100).toFixed(1)}% -9px)`;frame.style.opacity=k>0?1:0};
-if(calm)setFrame(1);else{
-  setFrame(0);let t0=0;
-  const draw=t=>{t0||=t;let k=Math.min(1,(t-t0)/850);k=k*k*(3-2*k);setFrame(Math.max(.01,k));if(k<1)requestAnimationFrame(draw)};
-  setTimeout(()=>requestAnimationFrame(draw),1100);
-}
-// pull the word by its frame: it leans towards the pointer
-aff.addEventListener('pointermove',e=>{if(calm||e.pointerType!=='mouse')return;const b=aff.parentNode.getBoundingClientRect(),x=(e.clientX-b.x)/b.width*2-1,y=(e.clientY-b.y)/b.height*2-1;aff.style.transform=`skewX(${(-x*9).toFixed(1)}deg) scaleY(${(1+y*.1).toFixed(3)})`});
-aff.addEventListener('pointerleave',()=>{aff.style.transform=''});
-
-
-// 3. the halftone in the sentence: a slow print that changes pattern and colour from left to right
-const c=document.getElementById('tone'),x=c.getContext('2d'),looks=[['#bdf94f','#0c0c0d'],['#0c0c0d','#bdf94f'],['#bdf94f','#0c0c0d']];
-let W=0,HH=0,seen=true,traf=0,prev=0;
-const fit=()=>{const r=Math.min(2,devicePixelRatio||1);W=c.clientWidth;HH=c.clientHeight;c.width=W*r;c.height=HH*r;x.setTransform(r,0,0,r,0,0);print(prev)};
-const print=t=>{
-  const s=t/1000,n=Math.floor(s/3.4),k=clamp((s%3.4-2.5)/.9),g=Math.max(3.6,HH/9),front=k*(W+HH)-HH*.5;
-  const side=(i,a,b)=>{
-    if(b<=a)return;const [bg,ink]=looks[i%3];x.save();x.beginPath();x.moveTo(a,0);x.lineTo(b,0);x.lineTo(b,HH);x.lineTo(a,HH);x.clip();x.fillStyle=bg;x.fillRect(0,0,W,HH);x.fillStyle=ink;x.beginPath();
-    for(let r=-1,y=0;y<HH+g;r++,y=r*g*.72)for(let X=(r&1)*g/2-g;X<W+g;X+=g){
-      const v=.5+.3*Math.sin(X*.045+s*.9+i)+.28*Math.sin(y*.09-s*.7+X*.02)+.12*Math.sin((X+y)*.13+s*1.3),d=clamp(v)*g*.66;
-      if(d<.35)continue;
-      if(i%3===1)x.rect(X-g*.55,y-d*.5,g*1.1,d);                       // lines
-      else if(i%3===2){const h=Math.abs(Math.sin(r*12.9+X*7.1));if(h<.4)x.rect(X-d*.9,y-d*.9,d*1.8,d*1.8);else if(h<.6){x.moveTo(X,y-d*1.2);x.lineTo(X+d*1.2,y+d);x.lineTo(X-d*1.2,y+d);x.closePath()}else{x.moveTo(X+d,y);x.arc(X,y,d,0,7)}}  // mixed shapes
-      else{x.moveTo(X+d,y);x.arc(X,y,d,0,7)}                             // dots
-    }
-    x.fill();x.restore();
-  };
-  const f=k?clamp(front,0,W):0;side(n,f,W);side(n+1,0,f);
-};
-const roll=t=>{if(t-prev>40){prev=t;print(t)}traf=seen?requestAnimationFrame(roll):0};
-new ResizeObserver(fit).observe(c);fit();
-if(!calm)new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!traf)traf=requestAnimationFrame(roll)}).observe(c);
-
-// 4. the heading: a few letters start in another shape, and each letter shifts when the pointer passes. Sizes are matched per letter.
+// 1. the heading: a few letters start in another shape, and each letter shifts when the pointer passes. Sizes are matched per letter.
 {
 const h1=document.getElementById('shift'),words=['SHAPE','SHIFTERS'],start={'0-1':2,'0-3':0,'1-0':2,'1-1':4,'1-2':0,'1-4':1,'1-5':0,'1-6':2,'1-7':0};
 const own={'0-0':['s','11.6 0 706.9 730.0'],'0-2':['a','26.2 0 677.7 730.0']}; // the S brand mark and the Affinik a: these two never change
@@ -82,7 +37,7 @@ all.forEach((L,n)=>{if(L.o)return;let next=n%shapes.length;L.e.addEventListener(
 h1.addEventListener('pointerleave',()=>{for(const L of all)if(L.o)continue;else if(L.first===undefined&&L.k>=0)setTimeout(()=>set(L,-1),200+Math.random()*900);else if(L.first!==undefined)set(L,L.first)});
 }
 
-// 5. the photo strip: drifts slowly, can be dragged or swiped, the photo under the pointer tilts (its frame is CSS)
+// 2. the photo strip: drifts slowly, can be dragged or swiped, the photo under the pointer tilts (its frame is CSS)
 {
 const row=strip.firstElementChild,own=[...row.children];
 for(const a of own){const c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');row.append(c)}
@@ -105,5 +60,11 @@ for(const a of cards){
 }
 new ResizeObserver(size).observe(row);size();
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf&&!calm){last=performance.now();raf=requestAnimationFrame(move)}}).observe(strip);
+}
+
+// 3. the loose prints tilt towards the pointer like the photos in the strip
+if(!calm)for(const a of document.querySelectorAll('#prints a')){
+  a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=a.getBoundingClientRect(),x=clamp((e.clientX-b.x)/b.width*2-1,-1),y=clamp((e.clientY-b.y)/b.height*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.05)`});
+  a.addEventListener('pointerleave',()=>{a.style.transform=''});
 }
 }

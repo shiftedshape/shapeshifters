@@ -10,6 +10,7 @@ free: false
 color: ink
 motif: shapes
 tagline: "Out there. Lit up."
+card: "6 mockups of billboards and street ads in the city."
 cardImage: /images/cards/outdoor-ads.jpg
 cover: /images/products/outdoor-ads/g1.jpg
 gallery:

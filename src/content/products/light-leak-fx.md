@@ -58,6 +58,7 @@ featured: false
 comingSoon: false
 order: 6
 tagline: "Leaks we won’t fix."
+card: "4 effects for film flares, light leaks and prism light."
 cardImage: /images/cards/light-leak-fx.jpg
 ---
 
