@@ -44,7 +44,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
   <section class="band sand">
     <div class="head"><h2>Still <em>taking shape</em></h2><p>These packs are coming. Join the list and you hear about each drop first.</p></div>
     <p class="names soon">{soon.map((p, i) => <>{i > 0 && ' / '}<a href={`/products/${p.id}/`}>{p.data.title}</a></>)}</p>
-    <a class="btn" href="#join">Tell me when they drop</a>
+    <a class="btn" href="#join" data-join="soon">Tell me when they drop</a>
   </section>
 )}
 

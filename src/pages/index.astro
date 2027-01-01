@@ -13,7 +13,7 @@ const live = await getProducts((p) => !p.data.comingSoon);
 const bundle = priceLabel(live.find((p) => p.id === 'texture-bundle')!);
 // The categories; a row without a picture shows small, two beside each other
 const rows = [
-  { name: 'Mockups', text: 'Handmade from real walls, stickers and streets.', href: '/mockups/', image: '/design/street-stickers.jpg' },
+  { name: 'Mockups', text: 'Real walls, real stickers, real wear.', href: '/mockups/', image: '/design/street-stickers.jpg' },
   { name: 'Scripts', text: 'Run it, move the sliders, press OK.', href: '/graphics/effects/', image: '/design/after.jpg' },
   { name: 'Textures', text: 'Halftone, grain, glitch and spray in high resolution.', href: '/graphics/textures/', image: '/design/glitch-halftone.jpg' },
   { name: 'Bundles', text: `All four texture packs for ${bundle}.`, href: '/products/texture-bundle/' },
@@ -31,7 +31,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     <div class="hero">
       <h1 id="shift" aria-label="Shapeshifters">Shapeshifters</h1>
       <div class="under">
-        <p class="say">Fresh shapes, <span class="nw"><canvas id="tone" aria-hidden="true"></canvas> loud</span> visuals and no indoor voice. Handcrafted <a href="/mockups/" data-fx="fx3">mockups</a>, <a href="/graphics/textures/" data-fx="fx2">textures</a> and <span class="nw">one-click</span> <span class="nw"><a href="/products/acid-smudge-fx/" class="run" data-fx="fx1">effects</a>,</span> all native to <span class="nw"><span id="aff">Affinity.<span class="frame" aria-hidden="true"><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></span></span></p>
+        <p class="say">Fresh shapes, <span class="nw"><canvas id="tone" aria-hidden="true"></canvas> loud</span> visuals and no indoor voice. Real-photo <a href="/mockups/" data-fx="fx3">mockups</a>, <a href="/graphics/textures/" data-fx="fx2">textures</a> and <span class="nw">one-click</span> <span class="nw"><a href="/products/acid-smudge-fx/" class="run" data-fx="fx1">effects</a>,</span> all native to <span class="nw"><span id="aff">Affinity.<span class="frame" aria-hidden="true"><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></span></span></p>
         <a class="btn line" href="/shop/">Browse the supply</a>
       </div>
     </div>
@@ -48,7 +48,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   </section>
 
   <section class="band" id="supply">
-    <div class="head"><h2>One supply.<br><em>Zero filler.</em></h2><p>Every file is made by a designer, in Affinity, for work that refuses to whisper.</p></div>
+    <div class="head"><h2>One supply.<br><em>Zero filler.</em></h2><p>Mockups with real light and real wear. Effects and textures to match. All for work that refuses to whisper.</p></div>
     <div class="calm">{rows.map((c) => <a href={c.href} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>
   </section>
 
@@ -70,13 +70,13 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   </section>
 
   <section class="band lime why" id="why">
-    <svg class="stamp rough" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#0c0c0d" stroke-width="5"><defs><path id="ringtxt" d="M120 120m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="68"/><text fill="#0c0c0d" stroke="none" font-family="Vend Sans" font-weight="700" font-size="27" textLength="520"><textPath href="#ringtxt">MADE BY HAND ✱ NATIVE IN AFFINITY ✱</textPath></text><g transform="translate(76 78) scale(.120)" stroke="none" fill="#0c0c0d"><use href="#s"/></g></svg>
+    <svg class="stamp rough" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#0c0c0d" stroke-width="5"><defs><path id="ringtxt" d="M120 120m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="68"/><text fill="#0c0c0d" stroke="none" font-family="Vend Sans" font-weight="700" font-size="27" textLength="520"><textPath href="#ringtxt">REAL PHOTOS ✱ NATIVE IN AFFINITY ✱</textPath></text><g transform="translate(76 78) scale(.120)" stroke="none" fill="#0c0c0d"><use href="#s"/></g></svg>
     <p class="big">Great design shouldn’t depend on which software you can afford. <em>Affinity designers deserve tools as bold as their ideas.</em></p>
     <div class="rules">
       <div><h3>Native or nothing</h3><p>If it doesn’t work properly in Affinity, it doesn’t ship.</p></div>
       <div><h3>Real over rendered</h3><p>Light, wear and wrinkles come from the photo.</p></div>
       <div><h3>Curated, not piled up</h3><p>Ten strong packs beat a hundred average ones.</p></div>
-      <div><h3>Show the trick</h3><p>Every pack comes with a short how-to, so you learn how it works.</p></div>
+      <div><h3>Show the trick</h3><p>Mockups have named layers. Effects have sliders. Look inside and make it yours.</p></div>
     </div>
     <a class="btn" href="/about/">Read our story</a>
   </section>
@@ -91,7 +91,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
             <div class="price">{p.price}{p.per && <small set:html={p.per} />}</div>
             {p.deal && <p class="deal" set:html={p.deal} />}
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-            <a class:list={['btn', p.style === 'paper' && 'line', p.style === 'purple' && 'lime']} href={p.link}>{p.cta}</a>
+            <a class:list={['btn', p.style === 'paper' && 'line', p.style === 'purple' && 'lime']} href={p.link} data-join={p.link === '#join' && p.price !== '€0' ? 'waitlist' : undefined} data-pack={p.name}>{p.cta}</a>
           </div>
         ))
       }

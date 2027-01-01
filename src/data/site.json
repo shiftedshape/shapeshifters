@@ -1,7 +1,7 @@
 {
   "name": "Shapeshifters",
   "tagline": "Design supply for Affinity",
-  "description": "Handcrafted mockups, textures and one-click effect scripts, made natively for Affinity. Buy a pack once and keep it.",
+  "description": "Mockups made from real photos, plus textures and one-click effect scripts, all for Affinity. Buy a pack once and keep it.",
   "hiddenSections": [
     "web"
   ],
@@ -57,13 +57,12 @@
       "price": "€96",
       "per": "a year, coming soon<br>That’s €8 a month",
       "style": "purple",
-      "deal": "<b>First 100 members: €79 a year.</b> Keep that price for as long as you stay.",
+      "deal": "<b>Launch price: €79 a year.</b> Keep that price for as long as you stay. <small>For the first 100 members.</small>",
       "cta": "Join the waitlist",
       "link": "#join",
       "features": [
         "The whole growing library",
-        "At least 1 new mockup pack every month",
-        "Plus 1 or 2 new texture or script packs",
+        "New drops every month",
         "Request the next pack",
         "Use the files while you’re a member"
       ]
