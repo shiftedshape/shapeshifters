@@ -41,6 +41,8 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1}h3{letter-spacing:.002em}
 :root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
 :root :is(h1:not(.hero h1),h2){line-height:.92}
+/* Special Gothic is drawn at 80%, so its italic neighbour shrinks along: capitals and small letters end up equally high */
+:root :is(h1:not(.hero h1),h2,h3) em{font-size:.79em;letter-spacing:-.01em}
 h2{font-size:clamp(38px,5.6vw,84px)}
 h3{font-size:24px;line-height:1.1}
 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
@@ -241,7 +243,7 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 
 /* why */
 .why p.big{font:500 clamp(30px,4.9vw,76px)/1.02 var(--display);letter-spacing:-.012em;max-width:19ch}
-.why em{font-size:1.1em}
+.why em{font-size:1em}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,3vw,48px);margin-top:clamp(40px,6vw,88px)}
 .rules h3{margin-bottom:10px}
 .why .btn{margin-top:40px}
