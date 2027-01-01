@@ -7,16 +7,15 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Search from '../components/Search.astro';
 import site from '../data/site.json';
-import { getProducts, priceLabel } from '../lib/catalog';
+import { getProducts } from '../lib/catalog';
 
 const live = await getProducts((p) => !p.data.comingSoon);
-const bundle = priceLabel(live.find((p) => p.id === 'texture-bundle')!);
 // The categories; a row without a picture shows small, two beside each other
 const rows = [
   { name: 'Mockups', text: 'Real walls, real stickers, real wear.', href: '/mockups/', image: '/design/street-stickers.jpg' },
   { name: 'Scripts', text: 'Run it, move the sliders, press OK.', href: '/graphics/effects/', image: '/design/after.jpg' },
-  { name: 'Textures', text: 'Halftone, grain, glitch and spray in high resolution.', href: '/graphics/textures/', image: '/design/glitch-halftone.jpg' },
-  { name: 'Bundles', text: `All four texture packs for ${bundle}.`, href: '/products/texture-bundle/' },
+  { name: 'Textures', text: 'Calm gradients with real grit in them.', href: '/graphics/textures/', image: '/images/cards/grain-gradients.jpg' },
+  { name: 'All-access', text: 'Every pack, and new drops every month.', href: '#plans' },
   { name: 'Freebies', text: 'One script and eight textures.', href: '#join' },
 ];
 const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 8);
@@ -37,11 +36,11 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     </div>
     <div id="strip" role="group" aria-label="From the supply"><div>
       <a href="/products/outdoor-ads/" style="--r:1.5"><span class="pic"><img src="/design/hero.jpg" alt="Lit poster in a tram shelter on a rainy night" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
-      <a href="/products/glitch-halftone/" style="--r:1.500"><span class="pic"><img src="/design/gh/23.jpg" alt="Pink and blue halftone weave" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/14.jpg" alt="Pink glow on a dark violet grainy gradient" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/3.jpg" alt="Lime sticker on a painted wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/acid-smudge-fx/" style="--r:1.499"><span class="pic"><img src="/design/after.jpg" alt="White cliff and bay in acid purple and yellow" draggable="false"></span><span class="frame" aria-hidden="true"><b>Scripts</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/raw-posters/" style="--r:1.5"><span class="pic"><img src="/design/wall.jpg" alt="Three posters taped behind plastic film" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
-      <a href="/products/glitch-halftone/" style="--r:1.500"><span class="pic"><img src="/design/gh/34.jpg" alt="Blue halftone stripes" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/10.jpg" alt="Violet waves with visible grain" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/4.jpg" alt="Sticker on a rough lime and red wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/acid-smudge-fx/" style="--r:1.501"><span class="pic"><img src="/design/fx/g-neon-sun.jpg" alt="Neon market at night with the Neon Sun effect" draggable="false"></span><span class="frame" aria-hidden="true"><b>Effects</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
     </div></div>

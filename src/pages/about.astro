@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getProducts, categories } from '../lib/catalog';
 const products = (await getProducts()).filter((p) => p.data.cardImage);
-const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : p.id === 'texture-bundle' ? 'bundle' : categories[p.data.category].section === 'mockups' ? 'mockups' : p.data.category === 'effects' ? 'scripts' : p.data.category);
+const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : categories[p.data.category].section === 'mockups' ? 'mockups' : p.data.category === 'effects' ? 'scripts' : p.data.category);
 ---
 
 <Base title="About" description="Bold resources for designers who choose Affinity. Mockups from real places, with the wear left in.">

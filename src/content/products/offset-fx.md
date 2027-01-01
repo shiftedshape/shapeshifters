@@ -48,13 +48,9 @@ settings:
     alt: The settings window of Halftone in Affinity
 controls: [Preset, Shadows ink, Midtones ink, Misregistration, Ink grain, Contrast, Dot, Dot size, Angle, Strength]
 licenses:
-  - name: Scripts only
-    description: All 10 Offset FX scripts, personal and commercial use
+  - name: Standard
+    description: Personal and commercial use
     price: 12
-    checkoutUrl: ""
-  - name: Scripts + Texture Bundle
-    description: Offset FX plus all four texture packs (140 JPGs)
-    price: 45
     checkoutUrl: ""
 inside:
   - count: "10"
@@ -95,15 +91,11 @@ Offset FX gives you the Offset look without the manual work. Select a layer, run
 - **Glitch Slices**: shifted slices, colour split and scan lines. Hit Shuffle for a new variation.
 - **RGB Split**: red/cyan, three-way RGB or magenta/green split at any angle.
 - **Film Grain**: live grain and vignette filters you can double-click and tweak later.
-- **Texture Overlay**: pick any texture file and lay it over your layer with Multiply, Screen, Overlay and more, clipped to the layer. Made for the Shapeshifters texture packs.
+- **Texture Overlay**: pick any texture file and lay it over your layer with Multiply, Screen, Overlay and more, clipped to the layer. Try it with [Grain Gradients](/products/grain-gradients/).
 
 ## Non-destructive
 
 Pixel effects are added as a new layer above your photo. Halftone and Film Grain are added as live filters inside the layer. Hide, mask or delete them whenever you like.
-
-## Get the textures too
-
-Pick **Scripts + Texture Bundle** to get all four texture packs with it for €45, instead of €51 when you buy them separately. They are the perfect input for Texture Overlay.
 
 ## Install
 
