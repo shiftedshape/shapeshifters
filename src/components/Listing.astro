@@ -57,7 +57,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
       document.getElementById('goods')!.hidden = !n;
       document.getElementById('none')!.hidden = n > 0;
       document.getElementById('count')!.textContent = `${n} ${n === 1 ? 'pack' : 'packs'} for “${term}”`;
-      (document.getElementById('q') as HTMLInputElement).value = term;
+      document.querySelector<HTMLInputElement>('.find input')!.value = term;
       document.getElementById('list')!.scrollIntoView();
     }
   </script>

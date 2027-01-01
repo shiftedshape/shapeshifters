@@ -13,7 +13,7 @@
   --ink:#0c0c0d;
   --navy:#17182b;
   --rail:80px;
-  --foot:var(--rail); /* search button and buy bar share this height, so their top lines meet */
+  --foot:var(--rail); /* height of the buy bar */
   --top:20px;
   --w:1.5px;
   --line:var(--w) solid var(--ink);
@@ -56,26 +56,25 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #rail{position:fixed;z-index:21;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;border-right:var(--line)}
 #rail .s,#rail button{flex:none;display:grid;place-items:center;width:100%;height:var(--rail);padding:0;border:0;background:none;cursor:pointer}
 #rail .s,#menu{border-bottom:var(--line)}
-#rail #seek{height:var(--foot);border-top:var(--line)}
 #rail .s svg{width:62%;fill:var(--navy)}
 #menu svg{width:36px}
 #rail nav{flex:1;display:flex;flex-direction:column;padding:14px 0;overflow:hidden auto;scrollbar-width:none}
 #rail nav a{flex:none;height:58px;display:grid;place-items:center;position:relative}
-#rail nav svg,#seek svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+#rail nav svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 #rail svg{transition:transform .22s cubic-bezier(.3,.7,.4,1.6)}
-#rail nav a:hover svg,#seek:hover svg{transform:rotate(-9deg) scale(1.22)}
+#rail nav a:hover svg{transform:rotate(-9deg) scale(1.22)}
 #rail .s:hover svg{transform:rotate(-6deg) scale(1.06)}
 #menu:hover svg,#menu[aria-expanded=true] svg{transform:translateX(4px)}
 #rail nav a.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;background:var(--ink)}
 #rail :focus-visible{outline-offset:-6px}
 #tip{position:fixed;z-index:22;left:calc(var(--rail) + 10px);top:0;padding:7px 12px 8px;border-radius:6px;background:var(--purple);color:#fff;font:600 16px/1.2 var(--body);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-8px,-50%);transition:opacity .14s,transform .18s}
 #tip.show{opacity:1;transform:translate(0,-50%)}
-#drawer,#find{position:fixed;z-index:20;left:var(--rail);border-right:var(--line);visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1),visibility 0s .32s}
-#drawer.open,#find.open{visibility:visible;clip-path:inset(0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1)}
+#drawer{position:fixed;z-index:20;left:var(--rail);border-right:var(--line);visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1),visibility 0s .32s}
+#drawer.open{visibility:visible;clip-path:inset(0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1)}
 #drawer{top:0;bottom:0;display:flex;flex-direction:column;width:min(390px,calc(100vw - var(--rail)));padding:calc(var(--rail)*1.5 - 31px) 32px 24px;overflow:hidden auto;scrollbar-width:none;background-position:calc(-1*var(--rail)) 0} /* the first name sits level with the menu button */
 /* the rail keeps only its vertical line while the menu is open */
 #rail .s,#rail button{transition:border-color .2s}
-body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
+body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #drawer>*{flex:none}
 #drawer :is(a,summary){display:flex;align-items:center;gap:10px;min-height:36px;padding:0;font:500 18px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:color .14s}
 #drawer .top{min-height:62px;gap:16px;font:400 32px/1 var(--heading);letter-spacing:-.015em}
@@ -89,15 +88,28 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 #drawer details>div{padding:2px 0 16px 76px} /* in line with the names */
 #drawer :is(img,i){flex:none;width:60px;height:45px;object-fit:cover;border-radius:8px}
 #drawer i{display:grid;place-items:center;color:var(--ink);background:var(--lime)}#drawer .brush{background:var(--sand)}#drawer .book{background:var(--violet);color:#fff}
-#drawer .more{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:auto;padding-top:20px}
+#drawer .more{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:0;padding-top:18px}
 #drawer .more a{white-space:nowrap}
-#find{bottom:0;width:min(470px,calc(100vw - var(--rail)));border-top:var(--line);padding:22px}
-#search{display:flex;border:var(--line);border-radius:99px;overflow:hidden;background:#fff;color:var(--ink)}
-#search:focus-within{outline:3px solid var(--lime);outline-offset:2px}
-#search input{flex:1;width:100%;height:54px;border:0;padding:0 12px 0 24px;font-size:18px;background:none;outline:0}
-#search button{width:62px;border:0;border-left:var(--line);background:var(--lime);display:grid;place-items:center;cursor:pointer;flex:none}
-#find p{margin-top:14px;font-size:16px}
-#find p button{border:0;background:none;padding:4px 6px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* search: a round icon; folded, the field slides open to the left of it */
+.find{--h:54px;position:relative;flex:none;height:var(--h)}
+.find>div{position:absolute;inset:0 0 0 auto;display:flex;width:100%;border:var(--line);border-radius:99px;background:var(--paper);color:var(--ink);transition:width .32s cubic-bezier(.3,.9,.3,1)}
+.find input{flex:1;height:100%;border:0;padding:0 4px 0 24px;font-size:18px;background:none;outline:0;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{flex:none;display:grid;place-items:center;width:calc(var(--h) - 2*var(--w));height:100%;padding:0;border:0;border-radius:99px;background:none;cursor:pointer;transition:background-color .15s}
+.find svg,#drawer .find svg{width:27px;height:27px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.find>div:focus-within{outline:2px solid var(--purple);outline-offset:0}
+.find button:is(:hover,:focus-visible),.find.fold>div:is(:hover,:focus-within) button{background:var(--lime);outline:0}
+.fold{width:var(--h)}
+/* the same halftone shade as the buttons; it grows along with the field */
+.fold>div{isolation:isolate;border-color:transparent;background:none}
+.fold>div::before,.fold>div::after{content:"";position:absolute;inset:calc(-1*var(--w));border-radius:inherit}
+.fold>div::before{z-index:-1;border:var(--line);background:var(--paper)}
+.fold>div::after{z-index:-2;background:var(--dots);transform:translate(5px,5px)}
+.fold input{padding-inline:0;opacity:0;transition:opacity .2s}
+.fold>div:is(:hover,:focus-within),.fold>div:has(input:not(:placeholder-shown)){width:min(340px,calc(100vw - var(--left) - var(--pad)))}
+.fold>div:is(:hover,:focus-within) input,.fold input:not(:placeholder-shown){padding:0 4px 0 24px;opacity:1}
+#drawer .find{--h:50px;margin-top:auto}
+#drawer .find>div:focus-within{outline-color:var(--lime)}
 
 .band{position:relative;padding:clamp(56px,8vw,120px) var(--pad) clamp(56px,8vw,120px) var(--left)}
 /* two paper bands in a row share one gap */
@@ -109,14 +121,14 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 #fresh h2 em,#moods h2 em,#plans h2 em{color:var(--purple)}
 
 /* buttons: a flat face with a halftone shade behind it. --bg is the face, --dot the dots. */
-.btn,.pill{--bg:var(--ink);--d:5px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:12px 28px;border:0;border-radius:99px;background:none;color:#fff;text-decoration:none;font:600 18px/1.1 var(--body);cursor:pointer;transition:transform .16s cubic-bezier(.3,.7,.4,1.4)}
-.btn::before,.btn::after,.pill i,.pill::after{content:"";position:absolute;inset:0;border-radius:inherit;transition:transform .16s cubic-bezier(.3,.7,.4,1.4),background-color .15s}
-.btn::before,.pill i{z-index:-1;border:var(--line);background:var(--bg)}
-.btn::after,.pill::after{z-index:-2;background:var(--dots);transform:translate(var(--d),var(--d))}
-.btn:hover,.pill:hover{transform:translate(-2px,-2px)}
-.btn:hover::after,.pill:hover::after{transform:translate(calc(var(--d) + 4px),calc(var(--d) + 4px))}
-.btn:active,.pill:active{transform:translate(3px,3px)}
-.btn:active::after,.pill:active::after{transform:none}
+.btn{--bg:var(--ink);--d:5px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:12px 28px;border:0;border-radius:99px;background:none;color:#fff;text-decoration:none;font:600 18px/1.1 var(--body);cursor:pointer;transition:transform .16s cubic-bezier(.3,.7,.4,1.4)}
+.btn::before,.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;transition:transform .16s cubic-bezier(.3,.7,.4,1.4),background-color .15s}
+.btn::before{z-index:-1;border:var(--line);background:var(--bg)}
+.btn::after{z-index:-2;background:var(--dots);transform:translate(var(--d),var(--d))}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:hover::after{transform:translate(calc(var(--d) + 4px),calc(var(--d) + 4px))}
+.btn:active{transform:translate(3px,3px)}
+.btn:active::after{transform:none}
 .btn.lime{--bg:var(--lime);color:var(--ink);background:none}
 .btn.line{--bg:var(--paper);color:var(--ink)}
 .btn:hover{--bg:var(--purple);color:#fff}
@@ -129,7 +141,7 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 #strip{--start:var(--pad-px,49px);position:relative;margin-left:var(--rail);overflow:auto hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #strip::-webkit-scrollbar{display:none}
 #strip.drag{cursor:grabbing}#strip.drag a{pointer-events:none}
-#strip>div{position:relative;display:flex;width:max-content;padding:44px 0 40px}
+#strip>div{position:relative;display:flex;width:max-content;padding:clamp(76px,6.4vw,116px) 0 clamp(56px,5.6vw,104px)}
 #strip a{position:relative;flex:none;height:clamp(150px,13.2vw,300px);aspect-ratio:var(--r);margin-right:clamp(12px,1.4vw,24px);transition:transform .18s;cursor:inherit}
 #strip .pic{position:absolute;inset:0;overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
@@ -145,38 +157,25 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 #top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:var(--top) var(--pad) 0 var(--left);pointer-events:none}
 #top>*{pointer-events:auto}
 #word{margin:0;font:600 25px/1 var(--display);letter-spacing:0;text-decoration:none}
-.pill{--bg:var(--paper);color:var(--ink);gap:10px;min-height:54px;padding:0 24px 0 20px;white-space:nowrap}
-.pill::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:var(--lime);border:var(--line)}
-.pill:hover{--bg:var(--lime)}
-.pill>span{display:inline-block}.pill>span::first-letter{text-transform:uppercase}
-.pill:hover::before{background:#fff}
-.hero{--node:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2l20 14-9 2-5 9z' fill='%23fff' stroke='%230c0c0d' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;position:relative;z-index:1;padding:clamp(44px,6.2vw,112px) var(--pad) 0 var(--left);cursor:var(--node),auto}
+.hero{--node:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2l20 14-9 2-5 9z' fill='%23fff' stroke='%230c0c0d' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;position:relative;z-index:1;padding:clamp(28px,3vw,56px) var(--pad) 0 var(--left);cursor:var(--node),auto}
 .hero h1{font-family:"Savate","Vend Sans",sans-serif;font-size:9.85vw;font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
 .hero .wd{display:inline-block;white-space:nowrap}
 .hero h1 svg{display:inline-block;fill:currentColor;overflow:visible}
 .hero h1 i{font-style:normal;position:relative;display:inline-block;line-height:1;vertical-align:baseline}
-.under{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(22px,2.4vw,44px)}
+.under{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(30px,3.6vw,68px)}
 .under .btn{flex:none;margin-bottom:.3em}
 .hero .say a{cursor:var(--node),pointer}
 h1{font-size:clamp(50px,7.7vw,150px);line-height:.94;letter-spacing:-.018em}
 h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-left:.12em;letter-spacing:-.03em}
-/* the sentence: a halftone print, inked words and a framed Affinity */
-.say{max-width:21.5em;font:500 clamp(25px,2.95vw,58px)/1.3 var(--display);letter-spacing:-.008em}
+/* the sentence: a halftone print, a lime word and a framed Affinity */
+.say{max-width:21.5em;font:500 clamp(25px,2.95vw,58px)/1.4 var(--display);letter-spacing:-.008em}
 .say a{position:relative;display:inline-block;text-decoration:none}
 #tone{display:inline-block;width:2.5em;height:.94em;border-radius:.3em;vertical-align:-.13em;margin:0 .08em}
-.say svg:not(.ring,.cur){display:inline-block;width:1.15em;height:1.15em;vertical-align:-.25em;overflow:visible}
-.say .run{isolation:isolate;padding:.02em .36em .05em;margin:0 .1em 0 .06em;font-weight:700;line-height:1.12;transition:transform .12s}
-.say .run::before,.say .run::after{content:"";position:absolute;inset:0;border-radius:.28em}
-.say .run::before{z-index:-1;background:var(--lime);border:2px solid var(--ink)}
-.say .run::after{z-index:-2;background:var(--ink);transform:translate(4px,4px);transition:transform .12s}
-.say .run:hover{transform:translate(1px,1px)}.say .run:hover::after{transform:translate(3px,3px)}
-.say .run:active{transform:translate(4px,4px)}.say .run:active::after{transform:none}
-.say [data-ink]{margin:0 .22em 0 .12em}
-.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:var(--purple)}
+.say .run{isolation:isolate;padding:.02em .36em .05em;margin:0 0 0 .06em;font-weight:700;line-height:1.12}
+.say .run::before{content:"";position:absolute;inset:0;border-radius:.28em;z-index:-1;background:var(--lime);border:2px solid var(--ink)}
 #aff{position:relative;display:inline-block;margin:0 .2em;transition:transform .16s}
 .frame{position:absolute;inset:.06em -.16em .02em;border:2.5px solid var(--purple);pointer-events:none}
 .frame u{position:absolute;width:11px;height:11px;margin:-6.5px;background:#fff;border:2.5px solid var(--purple)}
-.cur{position:absolute;z-index:2;left:-.16em;top:.06em;width:28px;height:32px;margin:-2px 0 0 -3px;overflow:visible;pointer-events:none}
 .nw{white-space:nowrap}
 #peek{position:fixed;z-index:30;left:0;top:0;width:clamp(180px,20vw,300px);pointer-events:none;opacity:0;visibility:hidden}
 #peek.show{opacity:1;visibility:visible}
@@ -455,7 +454,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   #menu svg{width:29px}
   #hero{min-height:0}
   h1{font-size:clamp(50px,11.5vw,120px)}
-  .hero{margin:0;padding-top:clamp(36px,7vw,72px);}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:26px 0 0}
+  .hero{margin:0;padding-top:clamp(28px,5vw,48px)}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:36px 0 0}
   .goods,.rules,.plans,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
   .product,.lab,.how{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.windows.four{display:grid;grid-template-columns:1fr 1fr}.windows.four>div:nth-child(3){margin-top:0}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
   .plans>div{min-height:0}
@@ -466,11 +465,10 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:600px){
   :root{--rail:50px;--foot:60px;--top:10px}
   body{font-size:16px}
-  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail));padding-inline:22px}#drawer .top{font-size:29px}#drawer :is(a,summary){min-height:44px}#drawer .top{min-height:62px}body:has(#compare) #drawer{padding-bottom:110px}#find{padding:14px}
-  #word{font-size:17px;max-width:9em}.pill{flex:none}
-  .pill{min-height:46px;padding:0 16px 0 13px;font-size:15px}.pill .long{display:none}
+  #rail nav a{height:50px}#rail nav svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail));padding-inline:22px}#drawer .top{font-size:29px}#drawer :is(a,summary){min-height:44px}#drawer .top{min-height:62px}body:has(#compare) #drawer{padding-bottom:110px}
+  #word{font-size:17px;max-width:9em}.find{--h:46px}
   .stamp{display:none}.faq svg{width:130px;margin-top:18px}
-  .hero{padding-top:40px}.hero h1{font-size:14.7vw}.hero .wd{display:block}
+  .hero{padding-top:30px}.hero h1{font-size:14.7vw}.hero .wd{display:block}
   h1 em{margin-left:0}
   .goods,.goods.three,.plans,.rules,.duo,footer .cols{grid-template-columns:1fr}
   .goods .big{grid-column:auto;grid-row:auto}.goods .big .ph{min-height:62vw}.goods .ask{min-height:190px}

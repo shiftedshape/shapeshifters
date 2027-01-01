@@ -5,6 +5,7 @@ import '@fontsource/monoton/400.css';
 import '@fontsource/chango/400.css';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
 import site from '../data/site.json';
 import { getProducts, priceLabel } from '../lib/catalog';
 
@@ -25,12 +26,12 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 <section id="hero">
     <div id="top">
       <p id="word">Design supply for Affinity</p>
-      <a class="pill" href="#join" aria-label="Get the free pack"><i></i><span><span class="long">Get the </span>free pack</span></a>
+      <Search fold />
     </div>
     <div class="hero">
       <h1 id="shift" aria-label="Shapeshifters">Shapeshifters</h1>
       <div class="under">
-        <p class="say">Fresh shapes, <span class="nw"><canvas id="tone" aria-hidden="true"></canvas> loud</span> visuals and no indoor voice. Handcrafted <a href="/mockups/" data-fx="fx3">mockups</a>, <a href="/graphics/textures/" data-ink="ring" data-fx="fx2">textures</a> and <span class="nw"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#0c0c0d" stroke-width="3" stroke-linejoin="round"><path d="M15 9v30l8-7 5 11 7-3-5-11h11z" fill="#0c0c0d"/><path d="M11 5v30l8-7 5 11 7-3-5-11h11z" fill="#fff"/></svg> one-click</span> <span class="nw"><a href="/products/acid-smudge-fx/" class="run" data-fx="fx1">effects</a>,</span> all native to <span class="nw"><span id="aff">Affinity.<span class="frame" aria-hidden="true"><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span><svg class="cur" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2l20 14-9 2-5 9z" fill="#fff" stroke="#0c0c0d" stroke-width="2.200" stroke-linejoin="round"/></svg></span></span>&nbsp;<svg id="eyes" viewBox="0 0 48 48" aria-hidden="true" stroke="#0c0c0d" stroke-width="3"><ellipse cx="13" cy="24" rx="10.500" ry="15" fill="#fff"/><ellipse cx="35" cy="24" rx="10.500" ry="15" fill="#fff"/><g fill="#0c0c0d" stroke="none"><circle cx="13" cy="24" r="5.500"/><circle cx="35" cy="24" r="5.500"/></g></svg></p>
+        <p class="say">Fresh shapes, <span class="nw"><canvas id="tone" aria-hidden="true"></canvas> loud</span> visuals and no indoor voice. Handcrafted <a href="/mockups/" data-fx="fx3">mockups</a>, <a href="/graphics/textures/" data-fx="fx2">textures</a> and <span class="nw">one-click</span> <span class="nw"><a href="/products/acid-smudge-fx/" class="run" data-fx="fx1">effects</a>,</span> all native to <span class="nw"><span id="aff">Affinity.<span class="frame" aria-hidden="true"><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></span></span></p>
         <a class="btn line" href="/shop/">Browse the supply</a>
       </div>
     </div>

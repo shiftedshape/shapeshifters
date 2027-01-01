@@ -1,0 +1,15 @@
+---
+/**
+ * Searches the shop: /shop/?q=…
+ * "fold" shows only the icon until you hover, tap or tab to it (home page); otherwise the field is always open (menu).
+ */
+interface Props { fold?: boolean }
+const { fold } = Astro.props;
+---
+
+<form class:list={['find', { fold }]} role="search" action="/shop/">
+  <div>
+    <input name="q" type="search" placeholder="Search the supply" aria-label="Search the supply" autocomplete="off" />
+    <button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.300 3.900C10.500 1 4.700 2.600 2.900 7.100c-1.800 4.600 1.200 9.400 6 9.600 4.700.2 8.300-3.600 7.800-8.100C16.200 4.700 12.600 2.200 8.300 3.300"/><path d="M14.300 15.100c1.500 2.700 4.100 4.800 7.600 6.600"/></svg></button>
+  </div>
+</form>

@@ -1,5 +1,6 @@
 ---
 /** The full menu that slides out of the green rail: names, with their packs folding out in place. */
+import Search from './Search.astro';
 import { getCollection } from 'astro:content';
 import { getProducts, sectionOf, learn, lessonKinds, type LessonKind, type Product } from '../lib/catalog';
 
@@ -67,5 +68,6 @@ const rows: Group[] = [{ ...shop, items: [] }, ...groups];
       </details>
     ) : <a class="top" href={g.href} aria-current={current(g.href)}>{name}{g.soon && <small>Soon</small>}</a>;
   })}
+  <Search />
   <div class="more">{more.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}</a>)}</div>
 </nav>
