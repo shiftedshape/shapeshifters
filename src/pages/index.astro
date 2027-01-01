@@ -111,7 +111,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
                 return (
                   <div class={k}>
                     {url
-                      ? <a class="btn" href={url} data-polar-checkout={site.checkoutOverlay ? '' : undefined}>{p.buy}</a>
+                      ? <a class="btn" href={url} aria-label={`${p.buy}: ${p.name}`} data-polar-checkout={site.checkoutOverlay ? '' : undefined}>{p.buy}</a>
                       : <a class="btn" href="#join" data-join="waitlist" data-pack={p.name}>{p.cta}</a>}
                     <p class="note">{!url ? 'Coming soon. ' : !p.note && 'Secure checkout with Polar.'}<Fragment set:html={p.note} /></p>
                   </div>
