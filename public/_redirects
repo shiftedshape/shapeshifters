@@ -49,3 +49,7 @@
 # Icons & vectors became Assets & vectors (January 2027)
 /graphics/icons    /graphics/assets/   301
 /graphics/icons/   /graphics/assets/   301
+
+# City Ads became Outdoor Ads (January 2027)
+/products/city-ads    /products/outdoor-ads/   301
+/products/city-ads/   /products/outdoor-ads/   301

@@ -1,5 +1,5 @@
 ---
-title: "City Ads"
+title: "Outdoor Ads"
 category: posters
 tools:
   - affinity
