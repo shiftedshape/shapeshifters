@@ -1,19 +1,18 @@
-/* Wear: the ink stains are printed in one large sheet that repeats together with the paper (two by five paper tiles), so the ink follows the paper grain.
-   Made with stain.py. Dark fields get the same stains, faint and in paper colour. Torn edges around the dark fields are below. */
+/* Wear: small ink stains and fine speckle, printed in one large sheet that repeats together with the paper (two by four paper tiles), so the ink follows the paper grain.
+   A narrow strip adds a few stains along the right side of the window. Made with stain.py. Dark fields have no stains. Torn edges around the dark fields are below. */
 :root{
-  --ink-sheet:url(/design/ink-sheet.webp);--ink-w:max(1820px,100vw);
+  --ink-sheet:url(/design/ink-sheet.webp);--ink-w:1820px;
   /* the torn strips run over the full width; the heights keep their proportions */
   --tw:max(100vw,900px);--ha:calc(var(--tw)*0.0482);--hb:calc(var(--tw)*0.0496);--hc:calc(var(--tw)*0.0453);
 }
-body{background:var(--ink-sheet) 0 0/var(--ink-w),var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
-/* colour fields: the same print, each from another part of the sheet */
-:is(.lime,.purple,.sand):not(.btn,.buybar){background-image:var(--ink-sheet),url(/design/paper.jpg);background-size:var(--ink-w),910px;background-position:var(--ink-at,-420px -900px),0 0;background-blend-mode:multiply}
-.purple{--ink-at:-910px -1665px}.sand{--ink-at:-300px -2220px}
-/* dark fields: the stains as light wear */
+body{background:url(/design/ink-side.webp) 100% 0/182px repeat-y,var(--ink-sheet) 0 0/var(--ink-w),var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
 .band{isolation:isolate}
-.dark:is(.band,footer){isolation:isolate}
-.dark:is(.band,footer)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--paper);opacity:.3;mask:var(--ink-sheet) var(--ink-at,-640px -1110px)/var(--ink-w)}
-.dark.shophead{--ink-at:-200px -1900px}#join{--ink-at:-1000px -420px}footer.dark{--ink-at:-1000px -1100px}
+/* colour fields: the same print a little softer (sand: half), each from another part of the sheet */
+.band:is(.lime,.purple,.sand)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--ink-sheet) var(--ink-at,-700px -420px)/var(--ink-w);mix-blend-mode:multiply;opacity:.85}
+.band.sand::before{opacity:.5}
+.band.purple{--ink-at:-910px -1400px}.band.sand{--ink-at:-300px -600px}
+/* the menu bar has its own smudge */
+#rail{background-image:url(/design/ink-rail.webp),url(/design/paper.jpg);background-size:100px,910px;background-position:0 0,0 0;background-repeat:no-repeat,repeat;background-blend-mode:multiply}
 
 /* torn edges. The dark sheet itself is cut along a real tear, so the background you see next to it is the page itself. The white paper edge lies on top (::after). */
 .band.dark{z-index:1;--top:url(/design/wear/ta-mask.webp);--topl:url(/design/wear/ta-lip.webp);--ht:var(--ha);--hu:var(--hb);
@@ -35,4 +34,5 @@ main>.band:last-child:not(.dark){padding-bottom:max(clamp(56px,8vw,120px),var(--
 /* phones: a narrow sheet with smaller stains */
 @media(max-width:760px){
   :root{--ink-sheet:url(/design/ink-sheet-m.webp);--ink-w:455px}
+  body{background-size:0,var(--ink-w),910px}
 }
