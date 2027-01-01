@@ -1,29 +1,57 @@
+---
+import ScriptGrid from './ScriptGrid.astro';
+import type { Product } from '../../lib/catalog';
+
+interface Props { product: Product }
+const { product } = Astro.props;
+
+// Name, file name, what it does, what you control
+const effects = [
+  ['Acid Smudge', 'acid-smudge', 'The signature look. A sideways smear in bands, dipped in acid colours, with grain on top.', 'Colours, contrast, smear, direction, banding, grain, scan lines'],
+  ['Acid Map', 'acid-map', 'Keeps the photo sharp and swaps every tone for an acid palette. Add poster steps for a screen-print feel.', 'Colours, contrast, poster steps, grain'],
+  ['Echo Ghost', 'echo-ghost', 'Fading copies trail off to one side, like the subject left before the shutter closed.', 'Copies, distance, fade, direction, smear, colours, contrast, grain'],
+  ['Gloom', 'gloom', 'Deep shadows, muted colour, a light smear and a vignette. Sunny photos, sorted.', 'Colours, darkness, contrast, smear, direction, banding, grain, vignette'],
+  ['Neon Sun', 'neon-sun', 'Two neon lights, a glowing outline, prism streaks and glitch bars. Subtle left the building.', 'Colours, two lights, angle, outline, prism streaks, glitch bars, grain'],
+  ['Noise Smudge', 'noise-smudge', 'Late-night TV with no signal: heavy grain, scan lines and rolling noise.', 'Colours, contrast, smear, direction, banding, grain, scan lines, noise bands, vignette'],
+  ['Pixel Stretch', 'pixel-stretch', 'Takes one strip of the photo and pulls it to the edge. You choose where it starts.', 'Start position, direction, fade out, ragged edge, colours, contrast, grain'],
+];
+// Each photo needs l-<name>.jpg plus l-<name>-<effect>.jpg for all seven effects, in public/design/fx/
+const photos = [['boat', 'A rowing boat on a sandy beach'], ['flats', 'An apartment block with blue windows']];
+---
+
 <section class="band dark" id="trip">
-    <div class="head"><h2>Pick your <em>trip.</em></h2><p>Real output, straight from the scripts with their standard settings.</p></div>
-    <div class="lab">
-      <div class="stage"><img id="tripimg" src="/design/fx/l-boat-neon-sun.jpg" alt="" loading="lazy"><button type="button" class="btn lime" id="orig" aria-pressed="false">Show the original</button></div>
-      <div class="ctrl">
-        <div class="trips" id="trips" role="group" aria-label="Effect"></div>
-        <div><h3>Photo</h3><div class="pick" id="tripphoto" role="group" aria-label="Photo"><button type="button" data-p="boat" aria-label="Boat" aria-pressed="true"><img src="/design/fx/l-boat.jpg" alt="" loading="lazy"></button><button type="button" data-p="flats" aria-label="Flats" aria-pressed="false"><img src="/design/fx/l-flats.jpg" alt="" loading="lazy"></button><button type="button" data-p="horse" aria-label="Carousel horse" aria-pressed="false"><img src="/design/fx/l-horse.jpg" alt="" loading="lazy"></button></div></div>
+  <div class="head"><h2>Pick your <em>trip.</em></h2><p>Real output, straight from the scripts with their standard settings.</p></div>
+  <div class="lab">
+    <div class="pair">
+      {photos.map(([name, alt]) => (
+        <div class="shot" data-photo={name}>
+          <img src={`/design/fx/l-${name}.jpg`} alt={alt} loading="lazy" />
+          <img class="fx" alt="" aria-hidden="true" />
+        </div>
+      ))}
+    </div>
+    <div class="side">
+      <div class="trips" id="trips" role="group" aria-label="Effect">
+        {effects.map(([name, file, what, knobs]) => <button type="button" aria-pressed="false" data-fx={file} data-what={what} data-knobs={`${knobs}. Plus strength and blend mode.`}>{name}</button>)}
+      </div>
+      <div class="told">
+        <p id="tripwhat"><span class="canhover">Hover a name and watch both photos turn.</span><span class="cantap">Tap a name and watch both photos turn.</span></p>
+        <h3>You control</h3>
+        <p id="tripknobs">Every effect has its own sliders, plus strength and blend mode.</p>
       </div>
     </div>
-    <div class="about" aria-live="polite"><p id="tripwhat"></p><p id="tripknobs"></p></div>
-  </section>
+  </div>
+</section>
 
-<section class="band" id="moods">
-    <div class="head"><h2>Ten moods. <em class="nw">One slider.</em></h2><p>Colours and Smear are two of the controls in Acid Smudge. Go on, pull it.</p></div>
-    <div class="mood"><img id="moodimg" src="/design/fx/c-0-70.jpg" alt="Kayaker on a lake in the chosen colours" loading="lazy"></div>
-    <div class="swatches" id="swatches" role="group" aria-label="Colours"></div>
-    <label class="smear"><span>Smear</span><input type="range" id="smear" min="0" max="3" step="1" value="1" aria-valuetext="70%"><output id="smearv">70%</output></label>
-  </section>
+<ScriptGrid product={product} />
 
-<section class="band lime">
-    <div class="how"><h2>Click. Shift. <em>Done.</em></h2><ol>
-      <li><h3>Click</h3><p>Double-click the download. All seven scripts land in your Scripts panel.</p></li>
-      <li><h3>Shift</h3><p>Select a photo, run a script and move the sliders.</p></li>
-      <li><h3>Done</h3><p>Press OK. Mask it, fade it or delete it later.</p></li>
-    </ol></div>
-  </section>
+<section class="band info">
+  <div class="how"><h2>Click. Shift. <em>Done.</em></h2><ol>
+    <li><h3>Click</h3><p>Double-click the download. All seven scripts land in your Scripts panel.</p></li>
+    <li><h3>Shift</h3><p>Select a photo, run a script and move the sliders.</p></li>
+    <li><h3>Done</h3><p>Press OK. Mask it, fade it or delete it later.</p></li>
+  </ol></div>
+</section>
 
 <script>
   import '../../scripts/acid-smudge.js';

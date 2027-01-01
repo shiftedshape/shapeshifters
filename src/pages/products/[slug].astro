@@ -6,6 +6,8 @@ import PolarEmbed from '../../components/PolarEmbed.astro';
 import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
 import AcidSmudge from '../../components/packs/AcidSmudge.astro';
 import StreetStickers from '../../components/packs/StreetStickers.astro';
+import ScriptGrid from '../../components/packs/ScriptGrid.astro';
+import ScriptHero from '../../components/packs/ScriptHero.astro';
 import MockupSet from '../../components/packs/MockupSet.astro';
 import site from '../../data/site.json';
 import sharp from 'sharp';
@@ -29,7 +31,9 @@ const section = cat.section as SectionKey;
 // Packs with something to play with get extra parts between the buy box and the details
 const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'city-ads': MockupSet }[product.id];
 
-const [firstWord, ...rest] = d.title.split(' ');
+// Script sets show what you can adjust; the free pack has one script and mostly textures
+const isScripts = d.category === 'effects' && !d.free;
+const effects = isScripts ? d.gallery.filter((g) => g.name) : [];
 const specs = [
   ...(d.specs.some((s) => s.label === 'Works with') ? [] : [{ label: 'Works with', value: d.tools.map((t) => tools[t]).join(', ') }]),
   ...d.specs.filter((s) => !/^\[/.test(s.value)),
@@ -65,6 +69,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
 <Base title={d.title} description={d.excerpt} image={d.cover}>
   <section class="band product">
     <div class="gal">
+      {effects.length > 1 ? <ScriptHero effects={effects} /> : <>
       <div class="main">
         {views.map((v, i) => (
           <div class="view" data-view={i} hidden={i > 0}>
@@ -87,10 +92,11 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
           {views.map((v, i) => <button type="button" data-show={i} aria-label={v.alt} aria-pressed={i === 0 ? 'true' : 'false'}><img src={v.image} alt="" /></button>)}
         </div>
       )}
+      </>}
     </div>
     <div class="buy">
       <p class="crumb"><a href="/shop/">Shop</a> / <a href={`/${section}/`}>{sections[section].label}</a> / <a href={`/${section}/${d.category}/`}>{cat.nav}</a></p>
-      <h1>{firstWord} {rest.length > 0 && <em>{rest.join(' ')}</em>}</h1>
+      <h1>{d.title}</h1>
       {d.tagline && <p class="tag">{d.tagline}</p>}
       <p class="lead">{d.excerpt}</p>
       {d.comingSoon ? (
@@ -121,10 +127,12 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
     </div>
   </section>
 
-  {Extra && <Extra id={product.id} />}
+  {Extra && <Extra id={product.id} product={product} />}
+
+  {!Extra && isScripts && <ScriptGrid product={product} />}
 
   {!Extra && d.inside.length > 0 && (
-    <section class="band lime">
+    <section class="band info">
       <div class="inside">{d.inside.map((x) => <div><b>{x.count}</b><h3>{x.label}</h3><p>{x.text}</p></div>)}</div>
     </section>
   )}

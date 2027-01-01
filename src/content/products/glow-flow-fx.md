@@ -15,16 +15,28 @@ gallery:
     alt: "Glow Flow FX: all 6 effects, each on a different photo"
   - image: /images/products/glow-flow-fx/02.webp
     alt: "Bloom on a neon street at night"
+    name: "Bloom"
   - image: /images/products/glow-flow-fx/03.webp
-    alt: "Dreamy Y2K on a orange lilies by the sea"
+    alt: "Dreamy Y2K on orange lilies by the sea"
+    name: "Dreamy Y2K"
   - image: /images/products/glow-flow-fx/04.webp
-    alt: "Faded Light on a old Venetian facades"
+    alt: "Faded Light on old Venetian facades"
+    name: "Faded Light"
   - image: /images/products/glow-flow-fx/05.webp
     alt: "Melted Glow on a kayaker on a mountain lake"
+    name: "Melted Glow"
   - image: /images/products/glow-flow-fx/06.webp
     alt: "Sparkle Glow on a fishing boat on a tidal beach"
+    name: "Sparkle Glow"
   - image: /images/products/glow-flow-fx/07.webp
     alt: "Sun Haze on a carousel horse in a misty field"
+    name: "Sun Haze"
+settings:
+  - image: /images/script-settings/glow-flow-fx--sparkle-glow.png
+    alt: The settings window of Sparkle Glow in Affinity
+  - image: /images/script-settings/glow-flow-fx--bloom.png
+    alt: The settings window of Bloom in Affinity
+controls: [Colour, Highlights only, Spread, Brightness, Star, Number of sparkles, Size, Glow, Opacity, Blend mode]
 licenses:
   - name: Scripts
     description: All 6 Glow Flow FX scripts, personal and commercial use

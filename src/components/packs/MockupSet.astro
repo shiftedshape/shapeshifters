@@ -65,7 +65,7 @@ const src = (n: number | string) => `/images/products/${id}/${n}.jpg`;
   <div class="close">{s.close.map(([name, text], i) => <figure><img src={src(`d${i + 1}`)} alt="" loading="lazy" /><figcaption><h3>{name}</h3><p>{text}</p></figcaption></figure>)}</div>
 </section>
 
-<section class="band lime">
+<section class="band info">
   <div class="how"><h2>Open. Drop. <em>Done.</em></h2><ol>
     <li><h3>Open</h3><p>Open a mockup in Affinity and go to the artboard that says “edit here”.</p></li>
     <li><h3>Drop</h3><p>Put your artwork inside the named layer. {s.drop}</p></li>

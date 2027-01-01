@@ -10,11 +10,7 @@ import site from '../data/site.json';
       <form id="joinform" method="POST" action={`https://app.kit.com/forms/${site.forms.kitFormId}/subscriptions`}><input id="email" name="email_address" type="email" required autocomplete="email" placeholder="you@studio.com" aria-label="Email address" /><button class="btn lime">Send me the pack</button></form>
       <p id="msg" role="status" class="mono">Unsubscribe whenever you like.</p>
     </div>
-    <div class="mo" aria-hidden="true">
-      <div class="r"><div class="o lime" style="color:#0c0c0d"><b>1</b></div><div class="d"><b>script</b></div></div>
-      <div class="r"><div class="c"><b>textures</b></div><div class="o purple"><b>8</b></div></div>
-      <div class="r"><div class="p"><b>free</b></div><div class="o lime"><svg viewBox="0 0 730 730" fill="#17182b"><use href="#s"/></svg></div></div>
-    </div>
+    <svg class="seal rough" viewBox="0 0 240 240" aria-hidden="true"><defs><path id="sealtxt" d="M120 120m-87 0a87 87 0 1 1 174 0a87 87 0 1 1-174 0"/></defs><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="74"/></g><text fill="currentColor" font-family="Vend Sans" font-weight="700" font-size="21"><textPath href="#sealtxt" textLength="538">SHAPESHIFTERS.SUPPLY ✱ SHAPESHIFTERS.SUPPLY ✱</textPath></text><svg x="75" y="75" width="90" height="90" viewBox="0 0 730 730" fill="currentColor"><use href="#s"/></svg></svg>
   </div>
 </section>
 <footer class="dark">
@@ -24,6 +20,5 @@ import site from '../data/site.json';
     <div><a href="/about/">About</a><a href="/#plans">Pricing</a><a href="#join">Free starter pack</a><a href="/license/">Licence</a><a href="/learn/tools/">Tools we use</a></div>
     <div><a href="mailto:hello@shapeshifters.supply">hello@shapeshifters.supply</a></div>
   </div>
-  <div class="giant" aria-hidden="true">shapeshifters</div>
   <p class="mono">© {new Date().getFullYear()} Shapeshifters, a Shifted Shape project. Independent, and not affiliated with Affinity or Canva.</p>
 </footer>

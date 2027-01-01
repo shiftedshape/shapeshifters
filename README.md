@@ -116,6 +116,26 @@ product page then shows that slide as a before/after slider (drag, or hover with
 label on the right is the part of the alt text before " · " (e.g. `Halation · neon street`).
 The FX sets use the shared photos in `public/images/fx-photos/`.
 
+## Script pages
+
+The top of the page shows every gallery picture that has an **Effect name**, so give each effect in the pack one
+(`src/components/packs/ScriptHero.astro`). The bottom 11% of a picture is hidden, because the current ones have a name tag there.
+
+Below that, every paid product of type Effects & scripts shows **Make it yours**
+(`src/components/packs/ScriptGrid.astro`). Fill it in Pages CMS:
+
+- **What you can adjust**: the settings, as a short list.
+- **Settings screenshots**: real screenshots of the settings windows, with transparent corners. Two or four work best.
+
+Acid Smudge FX also has a tryout with two photos (`src/components/packs/AcidSmudge.astro`). To change a photo, put
+`l-<name>.jpg` and `l-<name>-<effect>.jpg` for all seven effects in `public/design/fx/` and change its name in that file.
+
+## Design options on previews
+
+Preview builds can show a small panel to compare design options (`src/components/PreviewSwitch.astro`); the live site never does.
+`src/layouts/Base.astro` lists the options (`tryouts`, empty now). Links can carry a choice, e.g. `?cards=b`.
+After a choice is made, remove the group and the CSS of the options that were dropped.
+
 ## Selling with Polar
 
 Each product has one or more **licenses** (e.g. Personal and Commercial). For each license:

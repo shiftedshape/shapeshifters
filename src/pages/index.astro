@@ -10,6 +10,14 @@ import { getProducts, priceLabel } from '../lib/catalog';
 
 const live = await getProducts((p) => !p.data.comingSoon);
 const bundle = priceLabel(live.find((p) => p.id === 'texture-bundle')!);
+// The categories; a row without a picture shows small, two beside each other
+const rows = [
+  { name: 'Mockups', text: 'Handmade from real walls, stickers and streets.', href: '/mockups/', image: '/design/street-stickers.jpg' },
+  { name: 'Scripts', text: 'Run it, move the sliders, press OK.', href: '/graphics/effects/', image: '/design/after.jpg' },
+  { name: 'Textures', text: 'Halftone, grain, glitch and spray in high resolution.', href: '/graphics/textures/', image: '/design/glitch-halftone.jpg' },
+  { name: 'Bundles', text: `All four texture packs for ${bundle}.`, href: '/products/texture-bundle/' },
+  { name: 'Freebies', text: 'One script and eight textures.', href: '#join' },
+];
 const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 8);
 ---
 
@@ -40,12 +48,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 
   <section class="band" id="supply">
     <div class="head"><h2>One supply.<br><em>Zero filler.</em></h2><p>Every file is made by a designer, in Affinity, for work that refuses to whisper.</p></div>
-    <div class="mo">
-      <a class="r" id="mockups" href="/mockups/"><div class="q"><img src="/design/street-stickers.jpg" alt=""></div><div class="d t" style="--f:2.4"><b>Mockups</b><span>Handmade from real walls, stickers and streets. Drop your design in and it looks like it was always there.</span></div><div class="opt" style="--f:1.2"><img src="/design/wall.jpg" alt=""></div></a>
-      <a class="r" href="/graphics/effects/"><div class="opt"><img src="/design/after.jpg" alt=""></div><div class="c t v" style="--f:2.2"><b>Scripts</b><span>Run it, move the sliders, press OK. Your original stays untouched.</span></div><div class="q"><img src="/design/glass-burst-fx.jpg" alt=""></div></a>
-      <a class="r" href="/graphics/textures/"><div class="p t" style="--f:2.3"><b>Textures</b><span>Halftone, grain, glitch and spray in high resolution.</span></div><div class="q"><img src="/design/glitch-halftone.jpg" alt=""></div><div class="opt"><img src="/design/noise-gradients.jpg" alt=""></div></a>
-      <div class="r"><a class="t v" style="--f:1.6" href="/products/texture-bundle/"><b>Bundles</b><span>All four texture packs for {bundle}.</span></a><a class="d t" style="--f:1.6" href="#join"><b>Freebies</b><span>One script and eight textures.</span></a><div class="q opt"><img src="/design/sticker3.jpg" alt=""></div></div>
-    </div>
+    <div class="calm">{rows.map((c) => <a href={c.href} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>
   </section>
 
   <section class="band dark" id="scripts">

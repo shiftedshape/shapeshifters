@@ -171,10 +171,31 @@ content:
           - name: alt
             label: Alt text
             type: string
+          - name: name
+            label: Effect name (scripts)
+            type: string
+            description: On a script page, every picture with an effect name appears at the top of the page.
           - name: before
             label: Before image (optional)
             type: image
             description: The same photo without the effect. Turns this image into a before/after slider.
+      - name: controls
+        label: What you can adjust (scripts)
+        type: string
+        list: true
+        description: Settings listed on a script page, e.g. Grain or Direction.
+      - name: settings
+        label: Settings screenshots (scripts)
+        type: object
+        list: true
+        description: Screenshots of the settings windows in Affinity. They appear next to the list of what you can adjust.
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: alt
+            label: Alt text
+            type: string
       - name: color
         label: Placeholder colour
         type: select

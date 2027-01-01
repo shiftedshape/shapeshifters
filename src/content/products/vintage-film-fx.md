@@ -14,17 +14,29 @@ gallery:
   - image: /images/products/vintage-film-fx/01.webp
     alt: "Vintage Film FX: all 6 effects, each on a different photo"
   - image: /images/products/vintage-film-fx/02.webp
-    alt: "Cinematic Light on a old Venetian facades"
+    alt: "Cinematic Light on old Venetian facades"
+    name: "Cinematic Light"
   - image: /images/products/vintage-film-fx/03.webp
-    alt: "Dust & Scratches on a orange bicycle by a shop window"
+    alt: "Dust & Scratches on an orange bicycle by a shop window"
+    name: "Dust & Scratches"
   - image: /images/products/vintage-film-fx/04.webp
-    alt: "Dusty Cinema on a orange lilies by the sea"
+    alt: "Dusty Cinema on orange lilies by the sea"
+    name: "Dusty Cinema"
   - image: /images/products/vintage-film-fx/05.webp
     alt: "Film Burn on a carousel horse in a misty field"
+    name: "Film Burn"
   - image: /images/products/vintage-film-fx/06.webp
     alt: "Film Stock on a fishing boat on a tidal beach"
+    name: "Film Stock"
   - image: /images/products/vintage-film-fx/07.webp
     alt: "Glossy Print on a cove with turquoise water"
+    name: "Glossy Print"
+settings:
+  - image: /images/script-settings/vintage-film-fx--film-burn.png
+    alt: The settings window of Film Burn in Affinity
+  - image: /images/script-settings/vintage-film-fx--film-stock.png
+    alt: The settings window of Film Stock in Affinity
+controls: [Look, Extra fade, Warmth, Vignette, Style, Colours, Size, Roughness, Heat, Strength, Blend mode, Shuffle]
 licenses:
   - name: Scripts
     description: All 6 Vintage Film FX scripts, personal and commercial use
