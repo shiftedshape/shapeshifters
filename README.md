@@ -109,6 +109,17 @@ and build it on the `--ss-*` tokens in that file (`--ss-bg`, `--ss-panel`, `--ss
 `--ss-muted`, `--ss-lime`, `--ss-lilac`, `--ss-on-accent`, `--ss-font`, `--ss-display`, `--ss-mono`).
 Change a colour there and every demo follows.
 
+## Sign-up form
+
+The form at the bottom of every page (`src/components/Footer.astro`) changes its text to match the
+button that led to it. Give a link to `#join` the attribute `data-join` (`waitlist`, `soon` or `open`)
+and, for one pack, `data-pack="Its name"`. The texts are in `src/scripts/site.js`. Without `data-join`
+the form offers the free Starter Pack. A paid pack without a checkout link shows "Tell me when it
+opens"; add the link in Pages CMS and it becomes the buy button.
+
+The form sends which button people used in the Kit custom field `interest`. Create that field once in
+Kit, or the answer is not kept.
+
 ## Before/after sliders
 
 A gallery image can have a **Before image (optional)**: the same photo without the effect. The

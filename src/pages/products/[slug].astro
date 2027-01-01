@@ -58,7 +58,7 @@ const whole = await Promise.all(
 
 const options = d.licenses.map((l) => ({ ...l, href: checkout(l.checkoutUrl) }));
 const first = options[0];
-const label = (l?: (typeof options)[number]) => (!l?.href ? 'Checkout coming soon' : d.free ? 'Get it free' : `Buy for ${euro(l.price)}`);
+const label = (l?: (typeof options)[number]) => (!l?.href ? 'Tell me when it opens' : d.free ? 'Get it free' : `Buy for ${euro(l.price)}`);
 const inBundle = ['glitch-halftone', 'halftone-spray', 'noise-grain', 'noise-gradients'].includes(product.id);
 
 const bundle = (await getProducts((p) => p.id === 'texture-bundle'))[0];
@@ -102,7 +102,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
       {d.comingSoon ? (
         <>
           <div class="cost"><strong>Soon</strong><span>In the making. Join the list and you hear first.</span></div>
-          <a class="btn lime wide" href="#join" data-main>Tell me when it drops</a>
+          <a class="btn lime wide" href="#join" data-join="soon" data-pack={d.title} data-main>Tell me when it drops</a>
         </>
       ) : (
         <>
@@ -116,7 +116,8 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
           ) : (
             <div class="cost"><strong>{d.free ? '€0' : euro(first?.price)}</strong><span>{d.free ? 'Just your email. Personal and commercial use.' : 'One payment. Personal and commercial use.'}</span></div>
           )}
-          <a class="btn lime wide" data-main data-buy href={first?.href} role={first?.href ? undefined : 'link'} aria-disabled={first?.href ? undefined : 'true'} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>
+          <a class="btn lime wide" data-main data-buy href={first?.href ?? '#join'} data-join={first?.href ? undefined : 'open'} data-pack={d.title} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>
+          <p class="shut" hidden={Boolean(first?.href)}>The shop opens soon. You pay nothing now.</p>
         </>
       )}
       <ul>
@@ -157,7 +158,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
 
   <div class="buybar lime" inert>
     <b>{d.title}</b>
-    {d.comingSoon ? <a class="btn" href="#join">Tell me</a> : <a class="btn" data-buy href={first?.href} role={first?.href ? undefined : 'link'} aria-disabled={first?.href ? undefined : 'true'} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>}
+    {d.comingSoon ? <a class="btn" href="#join" data-join="soon" data-pack={d.title}>Tell me</a> : <a class="btn" data-buy href={first?.href ?? '#join'} data-join={first?.href ? undefined : 'open'} data-pack={d.title} data-polar-checkout={site.checkoutOverlay && first?.href ? '' : undefined} data-overlay={site.checkoutOverlay ? 'on' : undefined}>{label(first)}</a>}
   </div>
   <PolarEmbed />
 </Base>
@@ -177,16 +178,28 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
       const href = r.dataset.href;
       buy.textContent = r.dataset.label ?? '';
       buy.toggleAttribute('data-polar-checkout', Boolean(href && buy.dataset.overlay));
-      if (href) { buy.href = href; buy.removeAttribute('aria-disabled'); buy.removeAttribute('role'); }
-      else { buy.removeAttribute('href'); buy.setAttribute('aria-disabled', 'true'); buy.setAttribute('role', 'link'); }
+      // without a checkout yet, the button leads to the sign-up form
+      buy.href = href || '#join';
+      if (href) delete buy.dataset.join; else buy.dataset.join = 'open';
     });
+    document.querySelector<HTMLElement>('.shut')!.hidden = Boolean(r.dataset.href);
   }));
 
-  // the bar appears once the buy button has scrolled away
+  // the bar appears once the buy button has scrolled away, and makes room for the sign-up form
   const bar = document.querySelector<HTMLElement>('.buybar')!;
-  new IntersectionObserver(([e]) => {
-    const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+  let past = false;
+  let form = false;
+  const update = () => {
+    const on = past && !form;
     bar.classList.toggle('show', on);
     bar.inert = !on;
+  };
+  new IntersectionObserver(([e]) => {
+    past = !e.isIntersecting && e.boundingClientRect.top < 0;
+    update();
   }).observe(document.querySelector('[data-main]')!);
+  new IntersectionObserver(([e]) => {
+    form = e.isIntersecting;
+    update();
+  }).observe(document.getElementById('join')!);
 </script>
