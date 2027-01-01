@@ -54,10 +54,10 @@
     },
     {
       "name": "All-access",
-      "price": "€96",
-      "per": "a year, coming soon<br>That’s €8 a month",
+      "price": "€79",
+      "per": "a year for one person<br>Coming soon",
       "style": "purple",
-      "deal": "<b>Launch price: €79 a year.</b> Keep that price for as long as you stay. <small>For the first 100 members.</small>",
+      "deal": "<b>Launch price</b> Keep it for as long as you stay. <small>First 100 members. €129 a year after that.</small>",
       "cta": "Join the waitlist",
       "link": "#join",
       "features": [
@@ -68,6 +68,14 @@
       ]
     }
   ],
+  "team": {
+    "name": "All-access for teams",
+    "price": "€249",
+    "per": "a year, coming soon",
+    "text": "The same library and the same licence, for up to 5 people in one business. That’s less than €50 a person.",
+    "cta": "Join the team waitlist",
+    "more": "Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>"
+  },
   "faq": [
     {
       "q": "Do the files work in Affinity?",
@@ -79,7 +87,11 @@
     },
     {
       "q": "Can I use the files in client work?",
-      "a": "Yes, for as many clients and projects as you like. You can also sell products with your design on them. Just don’t resell the files or share them outside your team. <a href=\"/license/\">Read the licence</a>"
+      "a": "Yes, for as many clients and projects as you like. There’s one licence, and commercial use is always included. You can also sell products with your design on them. Just don’t resell the files or share them outside your team. <a href=\"/license/\">Read the licence</a>"
+    },
+    {
+      "q": "Do I need the team plan?",
+      "a": "Only for All-access with more than one person. All-access is for you alone, the team plan is for up to 5 people in one business. Single packs and bundles can always be shared with your own team, up to 5 people."
     },
     {
       "q": "Do I keep what I buy?",

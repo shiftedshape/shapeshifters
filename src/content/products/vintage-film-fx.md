@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Scripts · 6 one-click effects"
-excerpt: "Six Affinity scripts for the film look: film stock colour, a dusty cinema still, cinematic black-and-white, a glossy print, film burns and dust & scratches."
+excerpt: "Make today’s photo look like a still from an old film. Six Affinity effects add stock colour, dust, scratches, burns and gloss."
 script: true
 free: false
 color: ink

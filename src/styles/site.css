@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1}h3{letter-spacing:.002em}
-:root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
+:root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price,.team .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
 :root :is(h1:not(.hero h1),h2){line-height:.92}
 /* Special Gothic is drawn at 80%, so its italic neighbour shrinks along: capitals and small letters end up equally high */
 :root :is(h1:not(.hero h1),h2,h3) em{font-size:.79em;letter-spacing:-.01em}
@@ -258,6 +258,12 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .plans .purple li{border-color:rgba(255,255,255,.35)}
 .plans .deal{margin:0;padding:12px 14px;background:var(--lime);color:var(--ink);border:var(--line)}
 .plans .deal b{display:block}
+.team{display:grid;grid-template-columns:2fr 1fr auto;align-items:center;gap:24px clamp(24px,4vw,64px);margin-top:20px;padding:26px 22px}
+.team h3+p{margin-top:10px;max-width:44ch}
+.team .price{font:500 clamp(44px,4.6vw,72px)/.85 var(--display);letter-spacing:-.025em}
+.team .price small{font:700 14px var(--mono);letter-spacing:0;display:block;margin-top:12px}
+.team .btn+p{margin-top:16px;font-size:16px}
+@media(max-width:900px){.team{grid-template-columns:1fr}}
 
 /* faq + join */
 .faq{display:grid;grid-template-columns:1fr 3fr;gap:24px}

@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Mockups · 14 street poster mockups"
-excerpt: "Fourteen poster mockups for Affinity with real glue, creases and torn edges. Taped, pasted or peeling, on walls that have seen some things."
+excerpt: "Show your poster where posters live. Drop in your design and it picks up the real glue, creases and torn edges. Fourteen street mockups for Affinity."
 free: false
 color: lime
 motif: shapes

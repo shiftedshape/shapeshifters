@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Bundle \u00b7 140 hi-res JPGs"
-excerpt: "All four texture packs in one download: Glitch & Halftone, Halftone & Spray, Noise & Grain and Noise Gradients."
+excerpt: "Never start from a blank background again. 140 textures with grain, glitch, halftone and spray: all four packs in one download."
 free: false
 color: ink
 motif: shapes

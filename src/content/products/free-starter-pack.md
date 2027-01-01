@@ -5,9 +5,7 @@ tools:
   - affinity
 collection: none
 summary: Free · 1 FX script + 8 textures
-excerpt: >-
-  One full Affinity script from Light Leak FX, eight hi-res textures and a
-  one-page quick start. Try the quality before you buy a set.
+excerpt: "Give your next photo a film glow in one click. One full Affinity script, eight high-resolution textures and a one-page quick start. Free, client work included."
 script: true
 free: true
 cover: /images/products/free-starter-pack/01.webp

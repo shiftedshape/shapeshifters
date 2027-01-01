@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: offset
 summary: "Textures \u00b7 53 hi-res JPGs"
-excerpt: "Grainy gradient backgrounds in blues, violets, teals and pinks. Soft enough to put text on, rough enough to feel printed."
+excerpt: "Take the plastic out of your gradients. 53 grainy backgrounds in blues, violets, teals and pinks, soft enough to put text on."
 free: false
 color: lilac
 motif: dots
