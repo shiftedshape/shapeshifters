@@ -57,16 +57,17 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       <div class="r"><a class="t v" style="--f:1.6" href="/products/texture-bundle/"><b>Bundles</b><span>All four texture packs for {bundle}.</span></a><a class="d t" style="--f:1.6" href="#join"><b>Freebies</b><span>One script and eight textures.</span></a><div class="q opt"><img src="/design/sticker3.jpg" alt=""></div></div>
     </div>
     {isPreview && <div class="calm">{calm.map((c) => <a href={c.href} class:list={{ small: !c.image }}>{c.image && <img src={c.image} alt="" loading="lazy" />}<b>{c.name}</b><span>{c.text}</span></a>)}</div>}
+    <Details marks={[['reg', 57, 'head'], ['crop', 88, 'gap']]} />
   </section>
 
   <section class="band dark" id="scripts">
     <div class="head"><h2>One click.<br><em>New shape.</em></h2><p>Acid Map from Acid Smudge FX. One script, run inside Affinity. Drag to compare.</p></div>
-    <div class="photo"><Details at="photo" /><div class="ba" id="ba">
+    <div class="ba" id="ba">
       <img src="/design/before.jpg" alt="Original photo of a white cliff above a blue bay">
       <img class="a" src="/design/after.jpg" alt="The same photo after the script, in acid purple and yellow">
       <i></i><span>Before</span><span>After</span>
       <input type="range" min="0" max="100" value="46" aria-label="Compare before and after">
-    </div></div>
+    </div>
     <a class="btn lime more" href="/products/acid-smudge-fx/">See all seven effects</a>
   </section>
 
@@ -74,6 +75,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     <div class="head"><h2>Shaped to <em>stand out.</em></h2><p>Buy a pack once and keep it. Updates to that pack are free.</p></div>
     <div class="goods">{top.map((p) => <Card product={p} />)}</div>
     <a class="btn line more" href="/shop/">See all {live.length} packs</a>
+    <Details marks={[['strip', 58, 'gap']]} />
   </section>
 
   <section class="band lime why" id="why">
@@ -86,7 +88,6 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       <div><h3>Show the trick</h3><p>Every pack comes with a short how-to, so you learn how it works.</p></div>
     </div>
     <a class="btn" href="/about/">Read our story</a>
-    <Details at="why" />
   </section>
 
   <section class="band" id="plans">
@@ -104,6 +105,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
         ))
       }
     </div>
+    <Details marks={[['star', 33, 'gap']]} />
   </section>
 
   <section class="band sand">

@@ -1,4 +1,5 @@
 ---
+import Details from '../Details.astro';
 /** On every script page: what you can adjust in one column, with the real settings windows beside it. */
 import sharp from 'sharp';
 import path from 'node:path';
@@ -41,4 +42,5 @@ const order = [short, ...windows.filter((w) => w !== short)].filter(Boolean);
       ))}
     </div>
   </div>
+  <Details marks={[['crop', 64, 'head']]} />
 </section>

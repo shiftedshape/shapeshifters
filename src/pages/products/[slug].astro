@@ -126,6 +126,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
       </ul>
       {inBundle && <p class="also">Also in the <a href="/products/texture-bundle/">Texture Bundle</a>: all four packs for {priceLabel(bundle)}.</p>}
     </div>
+    <Details marks={[['reg', 27, 'gap']]} />
   </section>
 
   {Extra && <Extra id={product.id} product={product} />}
@@ -134,12 +135,13 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
 
   {!Extra && d.inside.length > 0 && (
     <section class="band info">
-      <div class="inside"><Details at="info" />{d.inside.map((x) => <div><b>{x.count}</b><h3>{x.label}</h3><p>{x.text}</p></div>)}</div>
+      <div class="inside">{d.inside.map((x) => <div><b>{x.count}</b><h3>{x.label}</h3><p>{x.text}</p></div>)}</div>
     </section>
   )}
 
   <section class="band">
     <div class="faq"><h2>What you <em class="nw">get</em></h2><div class="prose"><Content /></div></div>
+    <Details marks={[['crop', 3, 'side'], ['strip', 62, 'gap']]} />
   </section>
 
   <section class="band">
@@ -149,6 +151,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
       {!d.free && !d.comingSoon && <div><dt>Payment</dt><dd>VAT and invoice are handled at checkout.</dd></div>}
       {tutorial && <div><dt>Tutorial</dt><dd><a href={`/learn/${tutorial.id}/`}>{tutorial.data.title}</a></dd></div>}
     </dl></div>
+    <Details marks={[['star', 84, 'gap']]} />
   </section>
 
   <section class="band sand">

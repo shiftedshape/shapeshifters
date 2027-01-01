@@ -1,27 +1,11 @@
-/* Print sheet details, see src/components/Details.astro */
-.press,.strip{pointer-events:none}
-.photo,.info>div{position:relative}
-.band>.press,.photo>.press,.info>div>.press{position:absolute;inset:0}
-.press{--crop:48px;color:var(--ink)}
-.press[data-at=photo]{color:var(--paper)}
-.press svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.5}
-.crop{width:var(--crop);left:calc(var(--crop)*-.875);top:calc(var(--crop)*-.875)}
-.crop:nth-child(even){left:auto;right:calc(var(--crop)*-.875);transform:scaleX(-1)}
-.crop:nth-child(n+3){top:auto;bottom:calc(var(--crop)*-.875);transform:scaleY(-1)}
-.crop:nth-child(4){transform:scale(-1)}
-.reg{width:30px;left:calc(50% - 15px);bottom:calc(100% + 6px)}
-.reg+.reg{bottom:auto;top:calc(100% + 6px);transform:rotate(90deg)}
-.photo+.more{margin-top:58px} /* keeps the button clear of the marks */
-/* a full-width section is printed past the trim, so its marks sit on the colour itself */
-.band>.press{inset:46px 46px 46px calc(var(--rail) + 46px)}
-.band>.strip,footer>.strip{position:absolute;height:28px}
-.why>.strip{right:calc(var(--pad) + 26px);bottom:34px}
-footer>.strip{right:calc(var(--pad) - 4px);bottom:22px}
-@media(max-width:1000px){.press{--crop:32px}.crop{stroke-width:3.4}}
-@media(max-width:600px){
-  .press{--crop:18px}.press .crop{stroke-width:4.2}
-  .reg{width:20px;left:calc(50% - 10px);bottom:calc(100% + 1px)}.reg+.reg{top:calc(100% + 1px)}
-  .band>.press{inset:26px 18px 26px calc(var(--rail) + 18px)}
-  .band>.strip,footer>.strip{height:20px}.why>.strip{right:28px;bottom:28px}
-  footer>.strip{position:static;margin:18px 0 0 -3px}
-}
+/* Loose print marks on the paper, see src/components/Details.astro */
+.band>.marks{--gap:clamp(56px,8vw,120px);position:absolute;inset:0 var(--pad) 0 var(--left);pointer-events:none}
+.marks svg{--size:clamp(30px,3.6vw,44px);--tall:var(--size);position:absolute;left:min(var(--x),calc(100% - var(--size)));width:var(--size);height:var(--tall);margin:0;fill:none;stroke:var(--ink);stroke-width:2.5}
+.marks .ink{fill:var(--ink);stroke:none}
+.marks .crop{--size:min(72px,calc(var(--gap)*.64));stroke-width:2.8}
+.marks .strip{--size:clamp(118px,13vw,168px);--tall:calc(var(--size)/6)}
+.marks .gap{bottom:calc((var(--gap) - var(--tall))/2)}
+.marks .head{top:clamp(8px,1.6vw,26px)}
+.marks .side{bottom:calc(var(--gap)*1.6)}
+@media(max-width:1000px){.marks :is(.head,.side){display:none}}
+@media(max-width:600px){.marks svg{stroke-width:3.2}.marks .crop{stroke-width:4}}

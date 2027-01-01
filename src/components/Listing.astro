@@ -1,4 +1,5 @@
 ---
+import Details from './Details.astro';
 /** A shop page: heading, tabs, products, then what is still in the works. */
 import Card from './Card.astro';
 import type { Product } from '../lib/catalog';
@@ -36,6 +37,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
     <a class="ask purple" href="mailto:hello@shapeshifters.supply?subject=Pack%20idea"><b>Missing something?</b><small>Tell us what to make next.</small></a>
   </div>
   {search && <p id="none" hidden>Nothing here by that name yet. Try “grain”, “glass” or “film”, or <a href="/shop/">show everything</a>.</p>}
+  <Details marks={[['reg', 21, 'gap'], ['strip', 70, 'gap']]} />
 </section>
 {soon.length > 0 && (
   <section class="band sand">
