@@ -248,7 +248,16 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .rules h3{margin-bottom:10px}
 .why .btn{margin-top:40px}
 
-/* plans */
+/* plans: the switch is two radio buttons; both prices share one spot, so nothing jumps */
+.pay{display:flex;width:max-content;margin:0 auto clamp(24px,2.6vw,40px);padding:5px;border:var(--line);border-radius:99px}
+.pay label{position:relative;min-width:128px;padding:12px 24px;border-radius:99px;font:600 18px/1.1 var(--body);text-align:center;cursor:pointer;transition:background-color .15s,color .15s}
+.pay input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.pay label:hover{color:var(--purple)}
+.pay label:has(:checked){background:var(--ink);color:#fff}
+.pay label:has(:focus-visible){outline:3px solid var(--purple);outline-offset:3px}
+.swap{display:grid}
+.swap>div{grid-area:1/1;display:flex;flex-direction:column;gap:20px}
+#plans:has([value=yearly]:checked) .monthly,#plans:has([value=monthly]:checked) .yearly{visibility:hidden}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.4vw,56px)}
 .plans>div{position:relative;isolation:isolate;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:20px}
 .plans>div::before{content:"";position:absolute;z-index:-1;inset:-6px;background:url(/design/sketch/card-big.svg) 0 0/100% 100%;pointer-events:none}

@@ -83,14 +83,25 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 
   <section class="band" id="plans">
     <div class="head"><h2>Take it all. <em>Solo or team.</em></h2><p><b>Use it for client work. Always included.</b> Prices include VAT where it applies.</p></div>
+    <fieldset class="pay">
+      <legend class="sr">How you pay</legend>
+      <label><input type="radio" name="pay" value="yearly" checked autocomplete="off" />Yearly</label>
+      <label><input type="radio" name="pay" value="monthly" autocomplete="off" />Monthly</label>
+    </fieldset>
     <div class="plans">
       {
         site.plans.map((p) => (
           <div>
             <h3>{p.name}</h3>
-            <div class="price">{p.price}<span>{p.per}</span></div>
-            <p class="bill"><b>{p.bill}</b><br />{p.monthly}</p>
-            {p.deal && <p class="deal" set:html={p.deal} />}
+            <div class="swap">
+              {(['yearly', 'monthly'] as const).map((k) => (
+                <div class={k}>
+                  <div class="price">{p[k].price}<span>a month</span></div>
+                  <p class="bill"><b>{p[k].bill}</b><br />{p[k].who}</p>
+                  {p[k].deal && <p class="deal" set:html={p[k].deal} />}
+                </div>
+              ))}
+            </div>
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
             <a class="btn" href="#join" data-join="waitlist" data-pack={p.name}>{p.cta}</a>
             <p class="note" set:html={p.note} />

@@ -118,7 +118,8 @@ the form offers the free Starter Pack. A paid pack without a checkout link shows
 opens"; add the link in Pages CMS and it becomes the buy button.
 
 The form sends which button people used in the Kit custom field `interest`. Create that field once in
-Kit, or the answer is not kept.
+Kit, or the answer is not kept. For All-access it also says `yearly` or `monthly`, whichever the switch
+above the plans showed.
 
 ## Before/after sliders
 
