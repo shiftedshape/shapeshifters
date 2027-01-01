@@ -55,8 +55,8 @@ const subs = (g: Group): Item[] => [...(g.all ? [{ label: g.all, href: g.href }]
 </nav>
 
 <script>
-  // previews only: a link with ?thumb=circle opens the menu right away
-  if (document.getElementById('compare') && new URLSearchParams(location.search).has('thumb')) {
+  // previews only: a link with ?menu=black opens the menu right away
+  if (document.getElementById('compare') && new URLSearchParams(location.search).has('menu')) {
     addEventListener('load', () => { if (!document.getElementById('drawer')!.classList.contains('open')) document.getElementById('menu')!.click(); });
   }
 </script>

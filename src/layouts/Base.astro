@@ -21,16 +21,17 @@ const { title, description = site.description, image = '/design/og.jpg', noindex
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-// Pictures in the opened menu on the live site: round (rounded corners) or circle.
-const thumb = 'round';
+// The opened menu on the live site: green, cream, allcream (the sidebar too) or black.
+const menu = 'green';
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'thumb', label: 'Menu pictures', options: [['round', 'Rounded'], ['circle', 'Circles']] },
+  { key: 'menu', label: 'Menu colour', options: [['green', 'Green'], ['cream', 'Cream'], ['allcream', 'Cream + sidebar'], ['black', 'Black']] },
+  { key: 'blocks', label: 'Home categories', options: [['a', 'Current'], ['b', 'Calmer']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-thumb={thumb}>
+<html lang="en" data-menu={menu} data-blocks="a">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

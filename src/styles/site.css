@@ -88,9 +88,13 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 #drawer details>div{padding:2px 0 16px}
 #drawer a:has(img){min-height:56px;gap:14px}
 #drawer img{width:60px;height:45px;object-fit:cover;border-radius:8px}
-[data-thumb=circle] #drawer img{width:46px;height:46px;border-radius:50%}
 #drawer .more{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:auto;padding-top:20px}
 #drawer .more a{white-space:nowrap}
+/* menu colours to compare */
+:is([data-menu=cream],[data-menu=allcream]) #drawer,[data-menu=allcream] #rail{background-color:var(--sand)}
+[data-menu=black] #drawer{background-color:#111;background-image:url(/design/dark.jpg);background-blend-mode:normal;color:var(--paper)}
+[data-menu=black] #drawer :is(a,summary):is(:hover,[aria-current]){color:var(--lime)}
+[data-menu=black] #drawer :focus-visible{outline-color:var(--lime)}
 #find{bottom:0;width:min(470px,calc(100vw - var(--rail)));border-top:var(--line);padding:22px}
 #search{display:flex;border:var(--line);border-radius:99px;overflow:hidden;background:#fff;color:var(--ink)}
 #search:focus-within{outline:3px solid var(--lime);outline-offset:2px}
@@ -125,7 +129,7 @@ body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
 .dark .btn.lime{--line:var(--w) solid var(--lime)}
 
 /* hero: one-line heading, a large sentence in one colour, a moving strip of photos. The only colour is lime. */
-#hero{position:relative;border-bottom:var(--line);overflow:hidden;--purple:var(--ink)}
+#hero{position:relative;overflow:hidden;--purple:var(--ink)}
 #strip{--start:var(--pad-px,49px);position:relative;margin-left:var(--rail);overflow:auto hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #strip::-webkit-scrollbar{display:none}
 #strip.drag{cursor:grabbing}#strip.drag a{pointer-events:none}
@@ -206,13 +210,26 @@ a.r{color:inherit;text-decoration:none}
 #supply .r>*{--hue:var(--lime);background:var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
 #supply .r>.v{--hue:var(--violet)}
 #supply img{filter:grayscale(1) contrast(1.1);transition:filter .3s,transform .5s cubic-bezier(.2,.8,.3,1)}
-#supply .r:is(:hover,:focus-visible) img{filter:none;transform:scale(1.06)}
+#supply :is(.r,.calm a):is(:hover,:focus-visible) img{filter:none;transform:scale(1.06)}
 #supply a.r:is(:hover,:focus-visible)>.t,#supply a.t:is(:hover,:focus-visible){background-color:var(--hue)}
 #supply .r:is(:hover,:focus-visible)>.v.t,#supply a.v.t:hover{color:#fff;border-color:var(--ink)}
 a.r:hover>.d,.mo a.d:hover{border-radius:calc(var(--h)/2) 0 0 calc(var(--h)/2)}
 a.r:hover>.c,.mo a.c:hover{border-radius:0 calc(var(--h)/2) calc(var(--h)/2) 0}
 a.r:hover>.p{border-radius:0}
 .mo .o svg{width:58%}
+/* try-out: calmer category rows without outlines, one photo each */
+.calm{display:none;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vw,12px) 12px;margin-inline:calc(var(--in)*-1);--in:clamp(10px,1vw,16px)}
+[data-blocks=b] .calm{display:grid}[data-blocks=b] #supply .mo{display:none}
+.calm a{--hue:var(--lime);grid-column:1/-1;display:grid;grid-template-columns:clamp(150px,19vw,310px) 1fr minmax(0,24ch);align-items:center;gap:clamp(18px,3vw,52px);padding:var(--in);padding-right:clamp(18px,3vw,48px);border-radius:clamp(18px,1.8vw,28px);text-decoration:none;transition:background-color .2s,color .2s}
+.calm a:nth-child(even){--hue:var(--violet)}
+.calm a:is(:hover,:focus-visible){background:var(--hue) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+.calm a:nth-child(even):is(:hover,:focus-visible){color:#fff}
+.calm img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:clamp(10px,1vw,16px)}
+#supply .calm a:is(:hover,:focus-visible) img{transform:none}
+.calm b{font:400 clamp(30px,4.6vw,76px)/1 var(--heading);letter-spacing:-.015em}
+.calm span{font-size:clamp(16px,1.25vw,19px);line-height:1.35}
+.calm .small{grid-column:auto;grid-template-columns:1fr;gap:8px;padding-block:clamp(16px,1.8vw,28px)}
+.calm .small b{font-size:clamp(24px,2.7vw,44px)}
 
 /* before / after */
 .ba{position:relative;user-select:none;aspect-ratio:1.9;overflow:hidden;background:#111}
@@ -301,7 +318,7 @@ footer a:hover{color:var(--lime)}
 .abouthead{padding-top:clamp(40px,6vw,90px)}
 .abouthead h1{max-width:9ch}
 .abouthead h1 em{margin-left:0;color:inherit}
-.duo{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--line)}
+.duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>div{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) var(--left);display:grid;gap:20px;align-content:center}
 .duo>img{width:100%;height:100%;min-height:380px;object-fit:cover}
 .duo.flip>img{order:-1}
@@ -409,14 +426,17 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 .cantap{display:none}
 
 /* script pages: a large picture with a small thumb beside it for every effect */
-.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;aspect-ratio:1.42}
+.fx{--thumb:clamp(56px,6vw,92px);display:grid;grid-template:minmax(0,1fr)/auto minmax(0,1fr);gap:10px;aspect-ratio:1.42}
 .fx img{position:absolute;inset:0;width:100%;height:112%;max-width:none;object-fit:cover}
-.fx figure,.fx button{position:relative;overflow:hidden;margin:0;height:100%}
-.fx button{width:clamp(56px,6vw,92px);border:0;padding:0;background:none;cursor:pointer}
+.fx figure,.fx button{position:relative;overflow:hidden;margin:0}.fx figure{height:100%}
+.fx button{flex:1 0 calc(var(--thumb)*.86);width:var(--thumb);border:0;padding:0;background:none;cursor:pointer}
 .fx figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:99px;background:var(--lime);color:var(--ink);font:600 15px/1.2 var(--body);white-space:nowrap}
 .fxmain{order:2;min-height:0}
-.fxall{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-flow:column;gap:8px;min-height:0}
-.fxall.odd button:last-child{grid-row:span 2}
+/* one column; it scrolls when the pack has more effects than fit, and fades out on the side where there is more */
+.fxall{--up:0px;--down:0px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden auto;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 var(--up),#000 calc(100% - var(--down)),transparent)}
+.fxall::-webkit-scrollbar{display:none}
+.fxall.up{--up:56px}.fxall.down{--down:56px}
+.fxall button:focus-visible{outline-offset:-3px}
 .fxall button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--purple)}
 
 /* script pages: what you can adjust, beside the settings windows */
@@ -487,16 +507,17 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   .bar{flex-direction:column;align-items:stretch}.filters button,.filters button:is(:first-child,:last-child){padding:0 6px;font-size:16px;white-space:nowrap}
   .how ol{grid-template-columns:1fr}
   dl div{grid-template-columns:1fr;gap:4px}
-  .thumbs.seven{grid-template-columns:repeat(4,1fr)}.panels{grid-template-columns:1fr}.windows:not(.four){flex-direction:column;align-items:center}.windows:not(.four)>div{flex:none;width:min(100%,300px)}.fx{aspect-ratio:.98;gap:8px}.fxall{gap:6px}.fx button{width:44px}.seal{width:210px;justify-self:start}#trip .lab{grid-template-columns:1fr}#trip .shot{aspect-ratio:1.9}
+  .thumbs.seven{grid-template-columns:repeat(4,1fr)}.panels{grid-template-columns:1fr}.windows:not(.four){flex-direction:column;align-items:center}.windows:not(.four)>div{flex:none;width:min(100%,300px)}.fx{--thumb:52px;aspect-ratio:.98;gap:8px}.fxall{gap:6px}.seal{width:210px;justify-self:start}#trip .lab{grid-template-columns:1fr}#trip .shot{aspect-ratio:1.9}
   .stage{min-height:78vw}.stage,.ctrl{min-width:0}
   .buybar b{font-size:19px}.buybar .btn{padding:4px 16px;font-size:16px;white-space:nowrap}
   .ba{aspect-ratio:1.1}
   .mo .opt{display:none}
+  .calm a:not(.small){grid-template-columns:112px 1fr;gap:16px}.calm a:not(.small) img{aspect-ratio:1.4}.calm a:not(.small) span{display:none}.calm b{font-size:27px}.calm .small b{font-size:21px}.calm .small{padding-right:var(--in)}.calm .small span{font-size:15px}
   .filters{display:grid;grid-template-columns:1fr 1fr;padding-right:2px}.filters button:first-child{grid-column:1/-1;border-radius:26px 26px 0 0}.filters button:last-child{border-radius:0 0 26px 0}.filters button:nth-child(4){border-radius:0 0 0 26px}.filters button:nth-child(n+2){margin-top:calc(var(--w)*-1)}
   .wall>div{flex-direction:column}.wall button{flex:none;width:100%;aspect-ratio:max(var(--r),1)}
   .duo>div,.duo.flip>div{padding-left:var(--left)}
   .yesno>div+div{padding-left:var(--left)}
-  .duo>img,.duo.flip>img{order:0;border:0;border-top:var(--line);border-radius:0;min-height:260px}
+  .duo>img,.duo.flip>img{order:0;min-height:260px}
   .join form{flex-direction:column;border-radius:31px}.join form .btn{border-left:0;border-top:var(--line)}
   .join input{flex:none}
 }
