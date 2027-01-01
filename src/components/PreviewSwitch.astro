@@ -15,43 +15,41 @@ const { groups } = Astro.props;
 </div>
 
 <style is:inline>
-  @font-face{font-family:"Stack Sans Notch";src:url(/fonts/try/stack-sans-notch.woff2) format("woff2");font-weight:200 700;font-display:swap;size-adjust:98%}
-  [data-font=notch]{--sans:"Stack Sans Notch","Vend Sans",sans-serif}
-  @font-face{font-family:"Hubot Sans";src:url(/fonts/try/hubot-sans.woff2) format("woff2");font-weight:200 900;font-display:swap;size-adjust:97%}
-  [data-font=hubot]{--sans:"Hubot Sans","Vend Sans",sans-serif}
-  @font-face{font-family:"Funnel Display";src:url(/fonts/try/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap;size-adjust:104%}
-  [data-font=funnel]{--sans:"Funnel Display","Vend Sans",sans-serif}
-  @font-face{font-family:"Parkinsans";src:url(/fonts/try/parkinsans.woff2) format("woff2");font-weight:300 800;font-display:swap;size-adjust:95%}
-  [data-font=park]{--sans:"Parkinsans","Vend Sans",sans-serif}
-  @font-face{font-family:"Sono";src:url(/fonts/try/sono.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:108%}
-  [data-font=sono]{--sans:"Sono","Vend Sans",sans-serif}
-  @font-face{font-family:"Azeret Mono";src:url(/fonts/try/azeret-mono.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:87%}
-  [data-font=azeret]{--sans:"Azeret Mono","Vend Sans",sans-serif;--mono:var(--sans)}
-  @font-face{font-family:"Martian Mono";src:url(/fonts/try/martian-mono.woff2) format("woff2");font-weight:100 800;font-display:swap;size-adjust:78%}
-  [data-font=martian]{--sans:"Martian Mono","Vend Sans",sans-serif;--mono:var(--sans)}
-  @font-face{font-family:"SUSE Mono";src:url(/fonts/try/suse-mono.woff2) format("woff2");font-weight:100 800;font-display:swap;size-adjust:92%}
-  [data-font=suse]{--sans:"SUSE Mono","Vend Sans",sans-serif;--mono:var(--sans)}
-  /* round 2 */
-  @font-face{font-family:"Savate";src:url(/fonts/try/savate.woff2) format("woff2");font-weight:200 900;font-display:swap;size-adjust:99%}
-  [data-font=savate]{--sans:"Savate","Vend Sans",sans-serif}
   @font-face{font-family:"Anybody";src:url(/fonts/try/anybody.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:91%}
   [data-font=anybody]{--sans:"Anybody","Vend Sans",sans-serif}
-  @font-face{font-family:"Science Gothic";src:url(/fonts/try/science-gothic.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:84%}
-  [data-font=science]{--sans:"Science Gothic","Vend Sans",sans-serif}
-  @font-face{font-family:"Red Rose";src:url(/fonts/try/red-rose.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:96%}
-  [data-font=redrose]{--sans:"Red Rose","Vend Sans",sans-serif}
   @font-face{font-family:"Oxanium";src:url(/fonts/try/oxanium.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:98%}
   [data-font=oxanium]{--sans:"Oxanium","Vend Sans",sans-serif}
-  @font-face{font-family:"Recursive";src:url(/fonts/try/recursive.woff2) format("woff2");font-weight:300 1000;font-display:swap;size-adjust:93%}
-  [data-font=recursive]{--sans:"Recursive","Vend Sans",sans-serif}
-  @font-face{font-family:"Truculenta";src:url(/fonts/try/truculenta.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:113%}
-  [data-font=trucu]{--sans:"Truculenta","Vend Sans",sans-serif}
-  @font-face{font-family:"Special Gothic";src:url(/fonts/try/special-gothic.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:104%}
-  [data-font=special]{--sans:"Special Gothic","Vend Sans",sans-serif}
-  [data-font=sono] *{font-variation-settings:"MONO" 0!important}
-  /* mono letters stand wide, so the big lines close up a little */
-  :is([data-font=azeret],[data-font=martian],[data-font=suse]) :is(#word,.say,.goods b,.why p.big,.names,summary,.trips button,.btn){letter-spacing:-.055em}
-  :is([data-font=azeret],[data-font=martian],[data-font=suse]) body{letter-spacing:-.03em}
+  @font-face{font-family:"Anybody Shifted";src:url(/fonts/try/anybody-shifted.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%}
+  [data-font=tight]{--sans:"Anybody Shifted","Vend Sans",sans-serif}
+  @font-face{font-family:"Chakra Petch";src:url(/fonts/try/chakra-petch-300.woff2) format("woff2");font-weight:300;font-display:swap;size-adjust:99%}
+  @font-face{font-family:"Chakra Petch";src:url(/fonts/try/chakra-petch-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:99%}
+  @font-face{font-family:"Chakra Petch";src:url(/fonts/try/chakra-petch-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:99%}
+  @font-face{font-family:"Chakra Petch";src:url(/fonts/try/chakra-petch-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:99%}
+  @font-face{font-family:"Chakra Petch";src:url(/fonts/try/chakra-petch-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:99%}
+  [data-font=chakra]{--sans:"Chakra Petch","Vend Sans",sans-serif}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-200.woff2) format("woff2");font-weight:200;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-300.woff2) format("woff2");font-weight:300;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:95%}
+  @font-face{font-family:"Tomorrow";src:url(/fonts/try/tomorrow-800.woff2) format("woff2");font-weight:800;font-display:swap;size-adjust:95%}
+  [data-font=tomorrow]{--sans:"Tomorrow","Vend Sans",sans-serif}
+  @font-face{font-family:"Saira";src:url(/fonts/try/saira.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:98%}
+  [data-font=saira]{--sans:"Saira","Vend Sans",sans-serif}
+  @font-face{font-family:"Pathway Extreme";src:url(/fonts/try/pathway-extreme.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%}
+  [data-font=pathway]{--sans:"Pathway Extreme","Vend Sans",sans-serif}
+  @font-face{font-family:"Mozilla Headline";src:url(/fonts/try/mozilla-headline.woff2) format("woff2");font-weight:200 700;font-display:swap;size-adjust:96%}
+  [data-font=mozilla]{--sans:"Mozilla Headline","Vend Sans",sans-serif}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-200.woff2) format("woff2");font-weight:200;font-display:swap;size-adjust:108%}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-300.woff2) format("woff2");font-weight:300;font-display:swap;size-adjust:108%}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:108%}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:108%}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:108%}
+  @font-face{font-family:"Blinker";src:url(/fonts/try/blinker-800.woff2) format("woff2");font-weight:800;font-display:swap;size-adjust:108%}
+  [data-font=blinker]{--sans:"Blinker","Vend Sans",sans-serif}
+  @font-face{font-family:"Tektur";src:url(/fonts/try/tektur.woff2) format("woff2");font-weight:400 900;font-display:swap;size-adjust:92%}
+  [data-font=tektur]{--sans:"Tektur","Vend Sans",sans-serif}
   /* A is in site.css. B: the same sheet smaller. C: a layer of paper colour over A. */
   [data-paper=small]{--sheet-w:1080px;--sheet-x:calc(73vw - var(--sheet-w)*.722);--sheet-y:-270px}
   [data-paper=cream]{--veil:rgba(246,244,238,.5)}

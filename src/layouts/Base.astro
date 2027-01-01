@@ -23,8 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'font', label: 'Round 1', options: [['vend', 'Vend Sans (now)'], ['notch', '1 Stack Sans Notch'], ['hubot', '2 Hubot Sans'], ['funnel', '3 Funnel Display'], ['park', '4 Parkinsans'], ['sono', '5 Sono'], ['azeret', '6 Azeret Mono'], ['martian', '7 Martian Mono'], ['suse', '8 SUSE Mono']] },
-  { key: 'font', label: 'Round 2', options: [['savate', '9 Savate'], ['anybody', '10 Anybody'], ['science', '11 Science Gothic'], ['redrose', '12 Red Rose'], ['oxanium', '13 Oxanium'], ['recursive', '14 Recursive'], ['trucu', '15 Truculenta'], ['special', '16 Special Gothic']] },
+  { key: 'font', label: 'Font', options: [['vend', 'Vend Sans (now)'], ['anybody', '10 Anybody'], ['oxanium', '13 Oxanium'], ['tight', '17 Anybody Shifted'], ['chakra', '18 Chakra Petch'], ['tomorrow', '19 Tomorrow'], ['saira', '20 Saira'], ['pathway', '21 Pathway Extreme'], ['mozilla', '22 Mozilla Headline'], ['blinker', '23 Blinker'], ['tektur', '24 Tektur']] },
   { key: 'paper', label: 'Texture', options: [['soft', 'A Softer lines'], ['small', 'B Softer + smaller'], ['cream', 'C Softer + cream'], ['first', 'Round 1'], ['old', 'Old paper (live)']] },
 ];
 ---
