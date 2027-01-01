@@ -82,14 +82,13 @@ all.forEach((L,n)=>{if(L.o)return;let next=n%shapes.length;L.e.addEventListener(
 h1.addEventListener('pointerleave',()=>{for(const L of all)if(L.o)continue;else if(L.first===undefined&&L.k>=0)setTimeout(()=>set(L,-1),200+Math.random()*900);else if(L.first!==undefined)set(L,L.first)});
 }
 
-// 5. the photo strip: drifts slowly, can be dragged or swiped, the photo under the pointer gets its frame and tilts
+// 5. the photo strip: drifts slowly, can be dragged or swiped, the photo under the pointer tilts (its frame is CSS)
 {
 const row=strip.firstElementChild,own=[...row.children];
 for(const a of own){const c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');row.append(c)}
 const cards=[...row.children];let pos=0,per=0,over=false,drag=null,moved=0,wait=0,seen=true,raf=0,last=0;
 const size=()=>{const old=per;per=cards[own.length].offsetLeft-cards[0].offsetLeft;if(!old)pos=per-parseFloat(getComputedStyle(strip).getPropertyValue('--start')||0);else pos=pos/old*per;strip.scrollLeft=pos};
 const wrap=()=>{if(!per)return;if(pos>=per*1.0){pos-=per}else if(pos<1){pos+=per-1}};
-const pick=a=>{const n=cards.indexOf(a)%own.length;cards.forEach((c,i)=>c.classList.toggle('sel',i%own.length===n))};pick(cards[own.length]);
 const move=t=>{const d=Math.min(50,t-last);last=t;if(!over&&!drag&&t>wait&&!document.hidden){pos+=d*.03;wrap();strip.scrollLeft=pos}raf=seen&&!calm?requestAnimationFrame(move):0};
 strip.addEventListener('scroll',()=>{if(Math.abs(strip.scrollLeft-pos)>2){pos=strip.scrollLeft;wait=performance.now()+1800;if(pos>=per+2||pos<1){wrap();strip.scrollLeft=pos}}},{passive:true});
 strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
@@ -100,7 +99,6 @@ addEventListener('pointerup',()=>{drag=null;strip.classList.remove('drag')});
 strip.addEventListener('click',e=>{if(moved>=5){e.preventDefault();e.stopPropagation();moved=0}},true);
 strip.addEventListener('dragstart',e=>e.preventDefault());
 for(const a of cards){
-  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!drag)pick(a)});a.addEventListener('focus',()=>pick(a));
   if(calm)continue;
   a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||moved>=5&&drag)return;const x=clamp((e.clientX-strip.getBoundingClientRect().x+strip.scrollLeft-a.offsetLeft)/a.offsetWidth*2-1,-1),y=clamp((e.clientY-strip.getBoundingClientRect().y-a.offsetTop)/a.offsetHeight*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.03)`});
   a.addEventListener('pointerleave',()=>{a.style.transform=''});

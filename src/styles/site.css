@@ -145,8 +145,9 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #strip a{position:relative;flex:none;height:clamp(150px,13.2vw,300px);aspect-ratio:var(--r);margin-right:clamp(12px,1.4vw,24px);transition:transform .18s;cursor:inherit}
 #strip .pic{position:absolute;inset:0;overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
-#strip a.sel{z-index:2}
-#strip .frame{inset:0;opacity:0}#strip .sel .frame{opacity:1}
+#strip a:is(:hover,:focus-visible){z-index:2}
+#strip .frame{inset:0;opacity:0;transition:opacity .15s}
+@media(hover:hover){#strip a:hover .frame{opacity:1}}#strip a:focus-visible .frame{opacity:1} /* handles and name only on the photo you point at */
 #strip .frame u{width:13px;height:13px;margin:-7.5px}
 #strip .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 15px/1 var(--body);padding:6px 10px 7px;border-radius:6px}
 #strip .pic::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#fff 1.7px,transparent 2.4px) 0 0/7px 7px,#5b2eff;mix-blend-mode:screen;pointer-events:none}
