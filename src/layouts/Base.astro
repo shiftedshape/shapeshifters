@@ -23,13 +23,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'font', label: 'Font', options: [['vend', 'Vend Sans (now)'], ['notch', '1 Stack Sans Notch'], ['hubot', '2 Hubot Sans'], ['funnel', '3 Funnel Display'], ['park', '4 Parkinsans'], ['sono', '5 Sono'], ['azeret', '6 Azeret Mono'], ['martian', '7 Martian Mono'], ['suse', '8 SUSE Mono']] },
-  { key: 'paper', label: 'Texture', options: [['new', 'New sheet'], ['old', 'Old paper']] },
+  { key: 'font', label: 'Round 1', options: [['vend', 'Vend Sans (now)'], ['notch', '1 Stack Sans Notch'], ['hubot', '2 Hubot Sans'], ['funnel', '3 Funnel Display'], ['park', '4 Parkinsans'], ['sono', '5 Sono'], ['azeret', '6 Azeret Mono'], ['martian', '7 Martian Mono'], ['suse', '8 SUSE Mono']] },
+  { key: 'font', label: 'Round 2', options: [['savate', '9 Savate'], ['anybody', '10 Anybody'], ['science', '11 Science Gothic'], ['redrose', '12 Red Rose'], ['oxanium', '13 Oxanium'], ['recursive', '14 Recursive'], ['trucu', '15 Truculenta'], ['special', '16 Special Gothic']] },
+  { key: 'paper', label: 'Texture', options: [['soft', 'A Softer lines'], ['small', 'B Softer + smaller'], ['cream', 'C Softer + cream'], ['first', 'Round 1'], ['old', 'Old paper (live)']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-font="vend" data-paper="new">
+<html lang="en" data-font="vend" data-paper="soft">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

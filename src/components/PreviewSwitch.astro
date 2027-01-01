@@ -31,11 +31,33 @@ const { groups } = Astro.props;
   [data-font=martian]{--sans:"Martian Mono","Vend Sans",sans-serif;--mono:var(--sans)}
   @font-face{font-family:"SUSE Mono";src:url(/fonts/try/suse-mono.woff2) format("woff2");font-weight:100 800;font-display:swap;size-adjust:92%}
   [data-font=suse]{--sans:"SUSE Mono","Vend Sans",sans-serif;--mono:var(--sans)}
+  /* round 2 */
+  @font-face{font-family:"Savate";src:url(/fonts/try/savate.woff2) format("woff2");font-weight:200 900;font-display:swap;size-adjust:99%}
+  [data-font=savate]{--sans:"Savate","Vend Sans",sans-serif}
+  @font-face{font-family:"Anybody";src:url(/fonts/try/anybody.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:91%}
+  [data-font=anybody]{--sans:"Anybody","Vend Sans",sans-serif}
+  @font-face{font-family:"Science Gothic";src:url(/fonts/try/science-gothic.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:84%}
+  [data-font=science]{--sans:"Science Gothic","Vend Sans",sans-serif}
+  @font-face{font-family:"Red Rose";src:url(/fonts/try/red-rose.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:96%}
+  [data-font=redrose]{--sans:"Red Rose","Vend Sans",sans-serif}
+  @font-face{font-family:"Oxanium";src:url(/fonts/try/oxanium.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:98%}
+  [data-font=oxanium]{--sans:"Oxanium","Vend Sans",sans-serif}
+  @font-face{font-family:"Recursive";src:url(/fonts/try/recursive.woff2) format("woff2");font-weight:300 1000;font-display:swap;size-adjust:93%}
+  [data-font=recursive]{--sans:"Recursive","Vend Sans",sans-serif}
+  @font-face{font-family:"Truculenta";src:url(/fonts/try/truculenta.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:113%}
+  [data-font=trucu]{--sans:"Truculenta","Vend Sans",sans-serif}
+  @font-face{font-family:"Special Gothic";src:url(/fonts/try/special-gothic.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:104%}
+  [data-font=special]{--sans:"Special Gothic","Vend Sans",sans-serif}
   [data-font=sono] *{font-variation-settings:"MONO" 0!important}
   /* mono letters stand wide, so the big lines close up a little */
   :is([data-font=azeret],[data-font=martian],[data-font=suse]) :is(#word,.say,.goods b,.why p.big,.names,summary,.trips button,.btn){letter-spacing:-.055em}
   :is([data-font=azeret],[data-font=martian],[data-font=suse]) body{letter-spacing:-.03em}
-  [data-paper=old]{--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px}
+  /* A is in site.css. B: the same sheet smaller. C: a layer of paper colour over A. */
+  [data-paper=small]{--sheet-w:1080px;--sheet-x:calc(73vw - var(--sheet-w)*.722);--sheet-y:-270px}
+  [data-paper=cream]{--veil:rgba(246,244,238,.5)}
+  [data-paper=first]{--sheet:url(/design/sheet.webp);--sheet-w:max(1750px,106vw);--sheet-x:calc(73vw - var(--sheet-w)*.664);--sheet-y:0px}
+  @media(max-width:760px){[data-paper=small]{--sheet-w:720px;--sheet-x:-150px}[data-paper=first]{--sheet:url(/design/sheet-m.webp);--sheet-w:1100px;--sheet-x:-262px}}
+  [data-paper=old]{--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px;--sheet-y:0px}
   [data-paper=old] .dark{background:#111 url(/design/dark.jpg) 0 0/910px;background-blend-mode:normal}
   #compare{max-width:min(560px,calc(100vw - var(--rail) - 24px));letter-spacing:0;font-family:system-ui,sans-serif}
   #compare p{flex-wrap:wrap}#compare b{min-width:58px}#compare button{letter-spacing:0;font-family:inherit;white-space:nowrap;flex:none}

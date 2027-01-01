@@ -4,11 +4,13 @@
 /* Shapeshifters – design tokens. Change these first. */
 :root{
   color-scheme:light;
-  /* the paper sheet with its scratches (Texturelabs Paper, free for commercial use in a site). It repeats downwards without a seam.
+  /* the paper sheet with its scratches (Texturelabs Paper, free for commercial use in a site). It repeats in both directions without a seam.
      The dark fields use the same file, turned around with a blend mode, so there is only one picture to load. */
-  --sheet:url(/design/sheet.webp);
-  --sheet-w:max(1750px,106vw);
-  --sheet-x:calc(73vw - var(--sheet-w)*.664); /* puts the right-hand scratch in the gap before the small text column, not through the text */
+  --sheet:url(/design/sheet-soft.webp);
+  --sheet-w:1750px; /* repeats sideways too, so the lines stay thin on a wide screen */
+  --sheet-y:-440px; /* starts below the heaviest wear, so the home page title stands on a calm part */
+  --veil:transparent; /* a layer of paper colour over the sheet makes it lighter */
+  --sheet-x:calc(73vw - var(--sheet-w)*.722); /* puts the right-hand scratch in the gap before the small text column, not through the text */
   --lime:#bdf94f;
   --purple:#5b2eff;
   --violet:#7a50f4;
@@ -36,10 +38,10 @@
   --pad:clamp(16px,3.4vw,56px);
   --left:calc(var(--rail) + var(--pad));
 }
-@media(max-width:760px){:root{--sheet:url(/design/sheet-m.webp);--sheet-w:1100px;--sheet-x:-262px}}
+@media(max-width:760px){:root{--sheet:url(/design/sheet-soft-m.webp);--sheet-w:1012px;--sheet-x:-262px;--sheet-y:-255px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color:var(--ink);background:var(--paper) var(--sheet) var(--sheet-x) 0/var(--sheet-w);background-blend-mode:multiply;font:400 17px/1.5 var(--body);overflow-x:clip}
+body{margin:0;color:var(--ink);background:linear-gradient(var(--veil),var(--veil)),var(--paper) var(--sheet) var(--sheet-x) var(--sheet-y)/var(--sheet-w);background-blend-mode:normal,multiply;font:400 17px/1.5 var(--body);overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
