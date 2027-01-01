@@ -1,7 +1,7 @@
-"""Draws the card outlines: one pencil stroke around the card whose ends never meet."""
+"""Draws the card outlines: a pencil line with a thin second line wandering along it, both closed all the way round."""
 import math,random,sys
 out=sys.argv[1]
-def stroke(w,h,rad,at,gap,drift,seed,amp=1.9,pad=7):
+def stroke(w,h,rad,seed,amp=1.9,pad=7):
     rnd=random.Random(seed); W,H=w-2*pad,h-2*pad
     # corners differ a little: top right, bottom right, bottom left, top left
     tr,br,bl,tl=rad
@@ -18,23 +18,23 @@ def stroke(w,h,rad,at,gap,drift,seed,amp=1.9,pad=7):
             d-=l
         return pt(0)
     waves=[(rnd.uniform(.6,1),rnd.choice([2,3]),rnd.uniform(0,6.3)),(rnd.uniform(.4,.7),rnd.choice([5,6,7]),rnd.uniform(0,6.3)),(rnd.uniform(.12,.25),rnd.choice([13,17]),rnd.uniform(0,6.3))]
-    n=round(P/24); start=at*P; run=P-gap; pts=[]
-    for i in range(n+1):
-        t=i/n; x,y,nx,ny=pt(start+run*t)
+    n=round(P/24); pts=[]
+    for i in range(n):
+        t=i/n; x,y,nx,ny=pt(t*P)
         o=amp*sum(a*math.sin(2*math.pi*k*t+f) for a,k,f in waves)/1.6
-        o+=drift*max(0,(t-.88)/.12)**2
         pts.append((x+pad+nx*o,y+pad+ny*o))
-    q=[pts[0]]+pts+[pts[-1]]; d=f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
-    for i in range(1,len(q)-2):
-        a,b,c,e=q[i-1:i+3]
+    d=f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(n):
+        a,b,c,e=(pts[(i+j)%n] for j in (-1,0,1,2))
         d+="C"+" ".join(f"{v:.1f}" for v in (b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,*c))
-    return d
-def save(name,w,h,width,*a,**k):
-    open(f"{out}/{name}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="none"><path fill="none" stroke="#0c0c0d" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="{stroke(w,h,*a,**k)}"/></svg>\n')
-# at: where the stroke starts, 0 = top left, running clockwise (about .25 a corner)
-save("card-1",312,348,1.8,(30,22,34,25),.60,22,-2.5,3)
-save("card-2",312,348,1.6,(22,34,24,32),.33,16,2.5,11)
-save("card-3",312,348,2.0,(36,26,20,28),.45,26,-2,23)
-save("card-4",312,348,1.7,(24,30,36,20),.19,18,-2.5,37)
-save("card-5",312,348,1.9,(28,20,28,38),.70,20,2.5,52)
-save("card-big",632,704,2.1,(34,28,40,30),.56,30,-3,8,amp=2.4)
+    return d+"Z"
+def save(name,w,h,width,rad,rad2,seed,amp=1.9,amp2=3.2):
+    line=lambda d,sw,o: f'<path vector-effect="non-scaling-stroke" stroke-width="{sw}" stroke-opacity="{o}" d="{d}"/>'
+    open(f"{out}/{name}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="none" fill="none" stroke="#0c0c0d" stroke-linejoin="round">{line(stroke(w,h,rad,seed,amp),width,1)}{line(stroke(w,h,rad2,seed+100,amp2),1,.6)}</svg>\n')
+# corner sizes: top right, bottom right, bottom left, top left; first the main line, then the thin one
+save("card-1",312,348,1.8,(30,22,34,25),(22,32,24,36),3)
+save("card-2",312,348,1.6,(22,34,24,32),(34,24,36,22),11)
+save("card-3",312,348,2.0,(36,26,20,28),(24,36,30,20),23)
+save("card-4",312,348,1.7,(24,30,36,20),(36,20,26,32),37)
+save("card-5",312,348,1.9,(28,20,28,38),(20,34,38,26),52)
+save("card-big",632,704,2.1,(34,28,40,30),(26,40,30,42),8,amp=2.4,amp2=3.8)
