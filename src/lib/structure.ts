@@ -118,7 +118,7 @@ export const collectionKeys = Object.keys(collectionsInfo) as [CollectionKey, ..
 export const menuPictures = {
   mockups: '/images/products/street-stickers/3.jpg',
   effects: '/images/products/acid-smudge-fx/02.webp',
-  textures: '/images/products/glitch-halftone/01.webp',
+  textures: '/images/products/grain-gradients/01.webp',
 } as const;
 
 /** Learn: tutorials, cheat sheets and tips. Change `nav` to rename the category in the menu. */

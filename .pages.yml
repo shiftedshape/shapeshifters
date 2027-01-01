@@ -120,7 +120,7 @@ content:
       - name: cardImageBig
         label: Big card image
         type: image
-        description: Only for the pack that opens the shop page (Texture Bundle).
+        description: Only for the pack that opens the shop page (Raw Posters).
       - name: script
         label: Has a script
         type: boolean

@@ -1,0 +1,29 @@
+<section class="band dark" id="try">
+    <div class="head"><h2>Colour <em>a photo.</em></h2><p>Pick a texture and a blend mode, then pull the slider. It works the same way in Affinity.</p></div>
+    <div class="lab">
+      <div class="stage" id="stage"><img src="/design/before.jpg" alt="Photo with the chosen texture blended over it"><img class="over" id="over" src="/design/gg/10.jpg" alt=""></div>
+      <div class="ctrl">
+        <div><h3>Texture</h3><div class="pick" id="pick" role="group" aria-label="Texture"><button type="button" data-n="01" aria-label="Texture 01" aria-pressed="false"><img src="/design/gg/01.jpg" alt="" loading="lazy"></button><button type="button" data-n="10" aria-label="Texture 10" aria-pressed="true"><img src="/design/gg/10.jpg" alt="" loading="lazy"></button><button type="button" data-n="14" aria-label="Texture 14" aria-pressed="false"><img src="/design/gg/14.jpg" alt="" loading="lazy"></button><button type="button" data-n="27" aria-label="Texture 27" aria-pressed="false"><img src="/design/gg/27.jpg" alt="" loading="lazy"></button><button type="button" data-n="31" aria-label="Texture 31" aria-pressed="false"><img src="/design/gg/31.jpg" alt="" loading="lazy"></button><button type="button" data-n="30" aria-label="Texture 30" aria-pressed="false"><img src="/design/gg/30.jpg" alt="" loading="lazy"></button></div></div>
+        <div><h3>Photo</h3><div class="pick" id="photo" role="group" aria-label="Photo"><button type="button" data-src="before" aria-label="Coast" aria-pressed="true"><img src="/design/before.jpg" alt=""></button><button type="button" data-src="hero" aria-label="Rainy night" aria-pressed="false"><img src="/design/hero.jpg" alt=""></button><button type="button" data-src="wall" aria-label="Taped posters" aria-pressed="false"><img src="/design/wall.jpg" alt=""></button></div></div>
+        <div><h3>Blend mode</h3><div class="modes" id="modes" role="group" aria-label="Blend mode"><button type="button">Overlay</button><button type="button">Screen</button><button type="button">Multiply</button><button type="button">Soft Light</button></div></div>
+        <label><h3>Opacity <output id="opv">80%</output></h3><input type="range" id="op" min="0" max="100" value="80"></label>
+      </div>
+    </div>
+  </section>
+
+<section class="band">
+    <div class="head"><h2>Look <em>closer</em></h2><p>12 of the 33 gradients. Click one to see it large.</p></div>
+    <div class="sheet" id="sheet"><button type="button" data-n="01" aria-label="Enlarge texture 01"><img src="/design/gg/01.jpg" alt="" loading="lazy"><span>01</span></button><button type="button" data-n="10" aria-label="Enlarge texture 10"><img src="/design/gg/10.jpg" alt="" loading="lazy"><span>10</span></button><button type="button" data-n="08" aria-label="Enlarge texture 08"><img src="/design/gg/08.jpg" alt="" loading="lazy"><span>08</span></button><button type="button" data-n="14" aria-label="Enlarge texture 14"><img src="/design/gg/14.jpg" alt="" loading="lazy"><span>14</span></button><button type="button" data-n="27" aria-label="Enlarge texture 27"><img src="/design/gg/27.jpg" alt="" loading="lazy"><span>27</span></button><button type="button" data-n="11" aria-label="Enlarge texture 11"><img src="/design/gg/11.jpg" alt="" loading="lazy"><span>11</span></button><button type="button" data-n="31" aria-label="Enlarge texture 31"><img src="/design/gg/31.jpg" alt="" loading="lazy"><span>31</span></button><button type="button" data-n="18" aria-label="Enlarge texture 18"><img src="/design/gg/18.jpg" alt="" loading="lazy"><span>18</span></button><button type="button" data-n="13" aria-label="Enlarge texture 13"><img src="/design/gg/13.jpg" alt="" loading="lazy"><span>13</span></button><button type="button" data-n="20" aria-label="Enlarge texture 20"><img src="/design/gg/20.jpg" alt="" loading="lazy"><span>20</span></button><button type="button" data-n="23" aria-label="Enlarge texture 23"><img src="/design/gg/23.jpg" alt="" loading="lazy"><span>23</span></button><button type="button" data-n="30" aria-label="Enlarge texture 30"><img src="/design/gg/30.jpg" alt="" loading="lazy"><span>30</span></button></div>
+  </section>
+
+<section class="band info">
+    <div class="how"><h2>Place it. Blend it. <em>Done.</em></h2><ol>
+      <li><h3>Place</h3><p>Drag a JPG above your artwork in Affinity.</p></li>
+      <li><h3>Blend</h3><p>Try Multiply, Screen, Overlay or Soft Light.</p></li>
+      <li><h3>Tune</h3><p>Lower the opacity until it feels right.</p></li>
+    </ol></div>
+  </section>
+
+<script>
+  import '../../scripts/grain-gradients.js';
+</script>

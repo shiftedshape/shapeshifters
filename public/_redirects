@@ -49,3 +49,21 @@
 # Icons & vectors became Assets & vectors (January 2027)
 /graphics/icons    /graphics/assets/   301
 /graphics/icons/   /graphics/assets/   301
+
+# City Ads became Outdoor Ads (January 2027)
+/products/city-ads    /products/outdoor-ads/   301
+/products/city-ads/   /products/outdoor-ads/   301
+
+# One calm texture pack, Grain Gradients, took the place of the older texture packs (January 2027)
+/products/noise-grain    /products/grain-gradients/   301
+/products/noise-grain/   /products/grain-gradients/   301
+/products/noise-gradients    /products/grain-gradients/   301
+/products/noise-gradients/   /products/grain-gradients/   301
+/products/grain-orbs    /products/grain-gradients/   301
+/products/grain-orbs/   /products/grain-gradients/   301
+/products/glitch-halftone    /graphics/textures/   301
+/products/glitch-halftone/   /graphics/textures/   301
+/products/halftone-spray    /graphics/textures/   301
+/products/halftone-spray/   /graphics/textures/   301
+/products/texture-bundle    /graphics/textures/   301
+/products/texture-bundle/   /graphics/textures/   301

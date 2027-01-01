@@ -3,7 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import PolarEmbed from '../../components/PolarEmbed.astro';
-import GlitchHalftone from '../../components/packs/GlitchHalftone.astro';
+import GrainGradients from '../../components/packs/GrainGradients.astro';
 import AcidSmudge from '../../components/packs/AcidSmudge.astro';
 import StreetStickers from '../../components/packs/StreetStickers.astro';
 import ScriptGrid from '../../components/packs/ScriptGrid.astro';
@@ -12,7 +12,7 @@ import MockupSet from '../../components/packs/MockupSet.astro';
 import site from '../../data/site.json';
 import sharp from 'sharp';
 import path from 'node:path';
-import { categories, sections, tools, euro, checkout, getProducts, priceLabel, type Product, type SectionKey } from '../../lib/catalog';
+import { categories, sections, tools, euro, checkout, getProducts, type Product, type SectionKey } from '../../lib/catalog';
 
 export async function getStaticPaths() {
   return (await getProducts()).map((product) => ({ params: { slug: product.id }, props: { product } }));
@@ -29,7 +29,7 @@ const cat = categories[d.category];
 const section = cat.section as SectionKey;
 
 // Packs with something to play with get extra parts between the buy box and the details
-const Extra = { 'glitch-halftone': GlitchHalftone, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'city-ads': MockupSet }[product.id];
+const Extra = { 'grain-gradients': GrainGradients, 'acid-smudge-fx': AcidSmudge, 'street-stickers': StreetStickers, 'raw-posters': MockupSet, 'clean-posters': MockupSet, 'outdoor-ads': MockupSet }[product.id];
 
 // Script sets show what you can adjust; the free pack has one script and mostly textures
 const isScripts = d.category === 'effects' && !d.free;
@@ -59,9 +59,6 @@ const whole = await Promise.all(
 const options = d.licenses.map((l) => ({ ...l, href: checkout(l.checkoutUrl) }));
 const first = options[0];
 const label = (l?: (typeof options)[number]) => (!l?.href ? 'Tell me when it opens' : d.free ? 'Get it free' : `Buy for ${euro(l.price)}`);
-const inBundle = ['glitch-halftone', 'halftone-spray', 'noise-grain', 'noise-gradients'].includes(product.id);
-
-const bundle = (await getProducts((p) => p.id === 'texture-bundle'))[0];
 const all = await getProducts((p) => p.id !== product.id && Boolean(p.data.cardImage) && !p.data.comingSoon);
 const related = [...all.filter((p) => p.data.category === d.category), ...all.filter((p) => p.data.category !== d.category)].slice(0, 3);
 ---
@@ -124,7 +121,6 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
         {d.inside.map((x) => <li><b>{x.count}</b> {x.label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</li>)}
         {!d.comingSoon && <li><b>Free</b> updates to this pack</li>}
       </ul>
-      {inBundle && <p class="also">Also in the <a href="/products/texture-bundle/">Texture Bundle</a>: all four packs for {priceLabel(bundle)}.</p>}
     </div>
   </section>
 

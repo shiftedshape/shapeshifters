@@ -8,17 +8,16 @@ import Card from '../components/Card.astro';
 import Search from '../components/Search.astro';
 import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
-import { getProducts, priceLabel } from '../lib/catalog';
+import { getProducts } from '../lib/catalog';
 
 const pays = ['yearly', 'monthly'] as const;
 const live = await getProducts((p) => !p.data.comingSoon);
-const bundle = priceLabel(live.find((p) => p.id === 'texture-bundle')!);
 // The categories; a row without a picture shows small, two beside each other
 const rows = [
   { name: 'Mockups', text: 'Real walls, real stickers, real wear.', href: '/mockups/', image: '/design/street-stickers.jpg' },
   { name: 'Scripts', text: 'Run it, move the sliders, press OK.', href: '/graphics/effects/', image: '/design/after.jpg' },
-  { name: 'Textures', text: 'Halftone, grain, glitch and spray in high resolution.', href: '/graphics/textures/', image: '/design/glitch-halftone.jpg' },
-  { name: 'Bundles', text: `All four texture packs for ${bundle}.`, href: '/products/texture-bundle/' },
+  { name: 'Textures', text: 'Calm gradients with real grit in them.', href: '/graphics/textures/', image: '/images/cards/grain-gradients.jpg' },
+  { name: 'All-access', text: 'Every pack, and new drops every month.', href: '#plans' },
   { name: 'Freebies', text: 'One script and eight textures.', href: '#join' },
 ];
 const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 8);
@@ -38,12 +37,12 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       </div>
     </div>
     <div id="strip" role="group" aria-label="From the supply"><div>
-      <a href="/products/city-ads/" style="--r:1.5"><span class="pic"><img src="/design/hero.jpg" alt="Lit poster in a tram shelter on a rainy night" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
-      <a href="/products/glitch-halftone/" style="--r:1.500"><span class="pic"><img src="/design/gh/23.jpg" alt="Pink and blue halftone weave" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/outdoor-ads/" style="--r:1.5"><span class="pic"><img src="/design/hero.jpg" alt="Lit poster in a tram shelter on a rainy night" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/14.jpg" alt="Pink glow on a dark violet grainy gradient" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/3.jpg" alt="Lime sticker on a painted wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/acid-smudge-fx/" style="--r:1.499"><span class="pic"><img src="/design/after.jpg" alt="White cliff and bay in acid purple and yellow" draggable="false"></span><span class="frame" aria-hidden="true"><b>Scripts</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/raw-posters/" style="--r:1.5"><span class="pic"><img src="/design/wall.jpg" alt="Three posters taped behind plastic film" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
-      <a href="/products/glitch-halftone/" style="--r:1.500"><span class="pic"><img src="/design/gh/34.jpg" alt="Blue halftone stripes" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
+      <a href="/products/grain-gradients/" style="--r:1.500"><span class="pic"><img src="/design/gg/10.jpg" alt="Violet waves with visible grain" draggable="false"></span><span class="frame" aria-hidden="true"><b>Textures</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/street-stickers/" style="--r:1.501"><span class="pic"><img src="/design/st/4.jpg" alt="Sticker on a rough lime and red wall" draggable="false"></span><span class="frame" aria-hidden="true"><b>Mockups</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
       <a href="/products/acid-smudge-fx/" style="--r:1.501"><span class="pic"><img src="/design/fx/g-neon-sun.jpg" alt="Neon market at night with the Neon Sun effect" draggable="false"></span><span class="frame" aria-hidden="true"><b>Effects</b><u style="left:0%;top:0%"></u><u style="left:50%;top:0%"></u><u style="left:100%;top:0%"></u><u style="left:100%;top:50%"></u><u style="left:100%;top:100%"></u><u style="left:50%;top:100%"></u><u style="left:0%;top:100%"></u><u style="left:0%;top:50%"></u></span></a>
     </div></div>
@@ -72,7 +71,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   </section>
 
   <section class="band lime why" id="why">
-    <svg class="stamp rough" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#0c0c0d" stroke-width="5"><defs><path id="ringtxt" d="M120 120m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="68"/><text fill="#0c0c0d" stroke="none" font-family="Vend Sans" font-weight="700" font-size="27" textLength="520"><textPath href="#ringtxt">REAL PHOTOS ✱ NATIVE IN AFFINITY ✱</textPath></text><g transform="translate(76 78) scale(.120)" stroke="none" fill="#0c0c0d"><use href="#s"/></g></svg>
+    <svg class="stamp rough" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#0c0c0d" stroke-width="5"><defs><path id="ringtxt" d="M120 120m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="68"/><text fill="#0c0c0d" stroke="none" font-family="Chakra Petch" font-weight="700" font-size="27" textLength="520"><textPath href="#ringtxt">REAL PHOTOS ✱ NATIVE IN AFFINITY ✱</textPath></text><g transform="translate(76 78) scale(.120)" stroke="none" fill="#0c0c0d"><use href="#s"/></g></svg>
     <p class="big">Great design shouldn’t depend on which software you can afford. <em>Affinity designers deserve tools as bold as their ideas.</em></p>
     <div class="rules">
       <div><h3>Native or nothing</h3><p>If it doesn’t work properly in Affinity, it doesn’t ship.</p></div>
@@ -127,7 +126,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   </section>
 
   <section class="band sand">
-    <div class="faq"><div><h2>We shift <em class="nw">you not.</em></h2><svg class="rough" id="quiz" viewBox="0 0 260 300" aria-hidden="true"><g id="qmark" font-family="Vend Sans" font-weight="700" font-size="330" stroke-linejoin="round"></g><g fill="none" stroke="#0c0c0d" stroke-width="2.500"><path id="reg" d="M14 4v20M4 14h20M14 8a6 6 0 1 0 .1 0"/><use href="#reg" x="228"/><use href="#reg" y="270"/><use href="#reg" x="228" y="270"/></g></svg></div><div>
+    <div class="faq"><div><h2>We shift <em class="nw">you not.</em></h2><svg class="rough" id="quiz" viewBox="0 0 260 300" aria-hidden="true"><g id="qmark" font-family="Chakra Petch" font-weight="700" font-size="330" stroke-linejoin="round"></g><g fill="none" stroke="#0c0c0d" stroke-width="2.500"><path id="reg" d="M14 4v20M4 14h20M14 8a6 6 0 1 0 .1 0"/><use href="#reg" x="228"/><use href="#reg" y="270"/><use href="#reg" x="228" y="270"/></g></svg></div><div>
       {site.faq.map((f, i) => <details open={!i}><summary>{f.q}</summary><p set:html={f.a} /></details>)}
     </div></div>
   </section>

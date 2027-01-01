@@ -11,6 +11,7 @@ color: lime
 motif: shapes
 tagline: "Pasted up. Torn down."
 cardImage: /images/cards/raw-posters.jpg
+cardImageBig: /images/cards/raw-posters-large.jpg
 cover: /images/products/raw-posters/g1.jpg
 gallery:
   - image: /images/products/raw-posters/g1.jpg
