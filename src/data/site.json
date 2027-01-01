@@ -11,71 +11,38 @@
   },
   "plans": [
     {
-      "name": "Free",
-      "price": "€0",
-      "per": "",
-      "style": "paper",
-      "deal": "",
-      "cta": "Get the free pack",
-      "link": "#join",
-      "features": [
-        "Starter pack",
-        "No card needed",
-        "New drops by email"
-      ]
-    },
-    {
-      "name": "Single pack",
-      "price": "€12",
-      "per": "per script or texture pack<br>€19 for a mockup pack",
-      "style": "sand",
-      "deal": "",
-      "cta": "Pick a pack",
-      "link": "/shop/",
-      "features": [
-        "Only what you need",
-        "Keep the files forever",
-        "Free updates to that pack"
-      ]
-    },
-    {
-      "name": "Texture bundle",
-      "price": "€39",
-      "per": "once, instead of €48",
-      "style": "lime",
-      "deal": "",
-      "cta": "See the bundle",
-      "link": "/products/texture-bundle/",
-      "features": [
-        "All four texture packs",
-        "140 high-resolution files",
-        "Keep the files forever"
-      ]
-    },
-    {
       "name": "All-access",
-      "price": "€6.58",
-      "per": "a month for one person <b>€79 billed once a year</b> Coming soon",
-      "style": "purple",
-      "deal": "<b>Launch price</b> Keep it for as long as you stay. <small>First 100 members. €129 a year after that.</small>",
+      "price": "€7",
+      "per": "a month",
+      "bill": "€84 billed once a year, for one person.",
+      "monthly": "Or pay month by month for €19.",
+      "deal": "<b>Launch price</b> The first 100 members keep it for as long as they stay. After that it’s €11 a month, €132 billed once a year.",
       "cta": "Join the waitlist",
-      "link": "#join",
+      "note": "Coming soon.",
       "features": [
         "The whole growing library",
         "New drops every month",
         "Request the next pack",
         "Use the files while you’re a member"
       ]
+    },
+    {
+      "name": "All-access for teams",
+      "price": "€21",
+      "per": "a month",
+      "bill": "€252 billed once a year, for up to 5 people.",
+      "monthly": "Or pay month by month for €49.",
+      "deal": "",
+      "cta": "Join the team waitlist",
+      "note": "Coming soon. Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>",
+      "features": [
+        "Everything in All-access",
+        "Up to 5 people in one business",
+        "Less than €5 a person each month",
+        "The same licence for everyone"
+      ]
     }
   ],
-  "team": {
-    "name": "All-access for teams",
-    "price": "€20.75",
-    "per": "a month for up to 5 people <b>€249 billed once a year</b> Coming soon",
-    "text": "The same library and the same licence, for up to 5 people in one business. That’s less than €5 a person each month.",
-    "cta": "Join the team waitlist",
-    "more": "Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>"
-  },
   "faq": [
     {
       "q": "Do the files work in Affinity?",
@@ -92,6 +59,10 @@
     {
       "q": "Do I need the team plan?",
       "a": "Only for All-access with more than one person. All-access is for you alone, the team plan is for up to 5 people in one business. Single packs and bundles can always be shared with your own team, up to 5 people."
+    },
+    {
+      "q": "Can I pay per month?",
+      "a": "Yes. Month by month is €19 for one person and €49 for a team, and you can stop any month. Paying once a year is cheaper: it works out at €7 a month for one person at the launch price, and €21 for a team."
     },
     {
       "q": "Do I keep what I buy?",

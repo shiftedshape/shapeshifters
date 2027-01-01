@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1}h3{letter-spacing:.002em}
-:root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price,.team .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
+:root :is(h1:not(.hero h1),h2,h3,.inside b,.cost strong,.plans .price){font-family:var(--heading);font-weight:400;letter-spacing:-.015em}
 :root :is(h1:not(.hero h1),h2){line-height:.92}
 /* Special Gothic is drawn at 80%, so its italic neighbour shrinks along: capitals and small letters end up equally high */
 :root :is(h1:not(.hero h1),h2,h3) em{font-size:.79em;letter-spacing:-.01em}
@@ -249,23 +249,21 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .why .btn{margin-top:40px}
 
 /* plans */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);border:var(--line)}
-.plans>div{padding:22px;display:flex;flex-direction:column;gap:18px;min-height:440px}
-.plans .price{font:500 clamp(54px,7vw,108px)/.85 var(--display);letter-spacing:-.025em}
-.plans .price small{font:700 14px var(--mono);letter-spacing:0;display:block;margin-top:12px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.4vw,56px)}
+.plans>div{position:relative;isolation:isolate;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:20px}
+.plans>div::before{content:"";position:absolute;z-index:-1;inset:-6px;background:url(/design/sketch/card-big.svg) 0 0/100% 100%;pointer-events:none}
+.plans>div:nth-child(2)::before{transform:scaleX(-1)}
+.plans .price{font-size:clamp(72px,8vw,124px);line-height:.85}
+.plans .price span{margin-left:.5em;font:400 22px/1 var(--body);letter-spacing:0}
+.plans p{margin:0}
+.plans .bill{font-size:18px}
+.plans .bill b{font-weight:400;font-size:21px}
 .plans ul{margin:0 0 auto;padding:0;list-style:none}
-.plans li{padding:9px 0;border-top:1px solid var(--hair)}
-.plans .purple li{border-color:rgba(255,255,255,.35)}
-.plans .deal{margin:0;padding:12px 14px;background:var(--lime);color:var(--ink);border:var(--line)}
+.plans li{padding:5px 0 5px 28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230c0c0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10l4 4 8-10'/%3E%3C/svg%3E") 0 10px/17px no-repeat}
+.plans .deal{padding:14px 16px;border-radius:var(--round);background:var(--lime)}
 .plans .deal b{display:block}
-.team{display:grid;grid-template-columns:2fr 1fr auto;align-items:center;gap:24px clamp(24px,4vw,64px);margin-top:20px;padding:26px 22px}
-.team h3+p{margin-top:10px;max-width:44ch}
-.team .price{font:500 clamp(44px,4.6vw,72px)/.85 var(--display);letter-spacing:-.025em}
-.team .price small{font:700 14px var(--mono);letter-spacing:0;display:block;margin-top:12px}
-:is(.plans,.team) .price span{font-size:.5em}
-:is(.plans,.team) .price small b{display:block;margin:8px 0;font:700 20px/1.2 var(--body,inherit)}
-.team .btn+p{margin-top:16px;font-size:16px}
-@media(max-width:900px){.team{grid-template-columns:1fr}}
+.plans .note{font-size:16px}
+.single{margin:clamp(28px,3vw,44px) 0 0;font-size:18px}
 
 /* faq + join */
 .faq{display:grid;grid-template-columns:1fr 3fr;gap:24px}
@@ -469,9 +467,8 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   #hero{min-height:0}
   h1{font-size:clamp(50px,11.5vw,120px)}
   .hero{margin:0;padding-top:clamp(28px,5vw,48px)}.hero h1{font-size:9.25vw}.say{font-size:clamp(25px,4.6vw,44px)}.under{display:block}.under .btn{margin:36px 0 0}
-  .goods,.rules,.plans,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
+  .goods,.rules,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
   .product,.lab,.how{grid-template-columns:1fr}.shot{max-height:none;aspect-ratio:1.9}.told{min-height:0}.windows.four{display:grid;grid-template-columns:1fr 1fr}.windows.four>div:nth-child(3){margin-top:0}#trip .lab{grid-template-columns:1.5fr 1fr}#trip .shot{aspect-ratio:1.2}
-  .plans>div{min-height:0}
   .head{grid-template-columns:1fr}
   .faq,.join{grid-template-columns:1fr}
   .close{grid-template-columns:1fr 1fr}
@@ -521,7 +518,6 @@ body{min-height:100vh}
 .goods .none-yet{grid-column:1/-1;padding:28px}
 .names.soon a{color:inherit}.names.soon a:hover{color:var(--purple)}
 .buybar .btn{flex:none}
-.deal small{display:block;margin-top:6px;font-size:14px}
 .buy .shut{font-size:16px;margin-top:16px}.buy .shut[hidden]{display:none}
 .opts{border:0;margin:0 0 20px;padding:0;display:grid}
 .opts legend{padding:0;margin-bottom:10px;font-weight:700}
