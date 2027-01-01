@@ -22,11 +22,13 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
-const tryouts: { key: string; label: string; options: [string, string][] }[] = [];
+const tryouts: { key: string; label: string; options: [string, string][] }[] = [
+  { key: 'say', label: 'Hero text', options: [['all', 'As it was'], ['calm', 'Quieter']] },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-say="all">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
