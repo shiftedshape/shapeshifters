@@ -32,8 +32,10 @@ for(const a of document.querySelectorAll('#drawer a'))a.addEventListener('click'
 const peek=$('peek'),pic=peek.firstChild;let px=0,py=0,tx=0,ty=0,going=0;
 const follow=()=>{px+=(tx-px)*.18;py+=(ty-py)*.18;const w=peek.offsetWidth,h=peek.offsetHeight,x=Math.min(innerWidth-w-12,px+22),y=Math.max(12,Math.min(innerHeight-h-12,py+22));peek.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.max(-7,Math.min(7,(tx-px)*.06)).toFixed(2)}deg)`;going=peek.classList.contains('show')?requestAnimationFrame(follow):0};
 for(const e of document.querySelectorAll('[data-img]')){
-  e.addEventListener('pointerenter',v=>{if(v.pointerType!=='mouse')return;pic.src=e.dataset.img;tx=v.clientX;ty=v.clientY;if(!peek.classList.contains('show')){px=tx;py=ty}peek.classList.add('show');if(!going)follow()});
-  e.addEventListener('pointermove',v=>{tx=v.clientX;ty=v.clientY});
+  // several pictures, separated by spaces: the next one comes every 170 px the pointer travels
+  const all=e.dataset.img.split(' ');let at=0,way=0,lx=0,ly=0,ready;
+  e.addEventListener('pointerenter',v=>{if(v.pointerType!=='mouse')return;if(!ready){ready=1;for(const s of all)new Image().src=s}pic.src=all[at%all.length];peek.classList.toggle('wide',all.length>1);way=0;lx=v.clientX;ly=v.clientY;tx=v.clientX;ty=v.clientY;if(!peek.classList.contains('show')){px=tx;py=ty}peek.classList.add('show');if(!going)follow()});
+  e.addEventListener('pointermove',v=>{tx=v.clientX;ty=v.clientY;if(all.length>1&&v.pointerType==='mouse'){way+=Math.hypot(v.clientX-lx,v.clientY-ly);lx=v.clientX;ly=v.clientY;if(way>170){way=0;pic.src=all[++at%all.length]}}});
   e.addEventListener('pointerleave',()=>peek.classList.remove('show'));
 }
 

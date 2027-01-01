@@ -3,6 +3,7 @@ import '@fontsource/savate/800.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/site.css';
 import '../styles/wear.css';
+import '../styles/try.css';
 import Shapes from '../components/Shapes.astro';
 import Rail from '../components/Rail.astro';
 import Footer from '../components/Footer.astro';
@@ -23,12 +24,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'bar', label: 'Menu bar', options: [['green', 'A Green, moves along'], ['clear', 'B See-through']] },
+  { key: 'script', label: 'Script', options: [['serif', 'A Instrument, larger'], ['fell', 'B IM Fell'], ['kaushan', 'C Kaushan'], ['water', 'D Water Brush'], ['caveat', 'E Caveat Brush'], ['mansalva', 'F Mansalva'], ['sedgwick', 'G Sedgwick'], ['mynerve', 'H Mynerve']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-bar="green">
+<html lang="en" data-script="kaushan">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,15 @@
+/* PREVIEW ONLY: script fonts to compare for the accent words. All have an open licence (OFL). Move the winner to site.css and remove this file. */
+@font-face{font-family:"IM Fell";src:url(/fonts/try/im-fell-dw-pica.woff2) format("woff2");font-style:italic;font-display:swap}
+[data-script=fell]{--script:"IM Fell",cursive;--ss:0.94;--si:italic;--sl:0em}
+@font-face{font-family:"Kaushan Script";src:url(/fonts/try/kaushan-script.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=kaushan]{--sx:-.08em;--script:"Kaushan Script",cursive;--ss:0.92;--si:normal;--sl:-.01em}
+@font-face{font-family:"Water Brush";src:url(/fonts/try/water-brush.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=water]{--script:"Water Brush",cursive;--ss:1.08;--si:normal;--sl:0em}
+@font-face{font-family:"Caveat Brush";src:url(/fonts/try/caveat-brush.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=caveat]{--script:"Caveat Brush",cursive;--ss:1.08;--si:normal;--sl:0em}
+@font-face{font-family:"Mansalva";src:url(/fonts/try/mansalva.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=mansalva]{--script:"Mansalva",cursive;--ss:1.1;--si:normal;--sl:-.03em}
+@font-face{font-family:"Sedgwick Ave Display";src:url(/fonts/try/sedgwick-ave-display.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=sedgwick]{--script:"Sedgwick Ave Display",cursive;--ss:0.8;--si:normal;--sl:0em}
+@font-face{font-family:"Mynerve";src:url(/fonts/try/mynerve.woff2) format("woff2");font-style:normal;font-display:swap}
+[data-script=mynerve]{--script:"Mynerve",cursive;--ss:1.0;--si:normal;--sl:-.02em}

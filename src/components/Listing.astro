@@ -36,7 +36,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
   <div class="goods" id="goods" data-search={search ? '' : undefined}>
     {shown.map((p) => <Card product={p} big={p.id === lead} />)}
     {!shown.length && <p class="none-yet">Nothing on this shelf yet. The first packs are being made.</p>}
-    <a class="ask purple" href="mailto:hello@shapeshifters.supply?subject=Pack%20idea"><b>Missing something?</b><small>Tell us what to make next.</small></a>
+    <a class="ask" href="mailto:hello@shapeshifters.supply?subject=Pack%20idea"><b>Missing something?</b><small>Tell us what to make next.</small></a>
   </div>
   {search && <p id="none" hidden>Nothing here by that name yet. Try “grain”, “glass” or “film”, or <a href="/shop/">show everything</a>.</p>}
 </section>

@@ -21,7 +21,7 @@ const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : catego
     <div class="head"><h2>On the shelf</h2><p>Hover a name to see what it does.</p></div>
     <p class="names">{products.map((p, i) => <>{i > 0 && ' / '}<a href={`/products/${p.id}/`} data-img={p.data.cardImage}>{p.data.title} : {kind(p)}</a></>)}</p>
   </section>
-  <section class="band purple why">
+  <section class="band lime why">
     <p class="big">The first glance decides whether your work is remembered. <em>Make it count.</em></p>
     <div class="rules">
       <div><h3>What we make</h3><p>Mockups, textures and effect scripts, all native to Affinity.</p></div>
@@ -29,7 +29,7 @@ const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : catego
       <div><h3>Where we’re going</h3><p>A design world where Affinity is a first choice, not the budget option.</p></div>
       <div><h3>How you join</h3><p>Grab the free pack. New drops land in your inbox.</p></div>
     </div>
-    <a class="btn lime" href="/shop/">See what we make</a>
+    <a class="btn" href="/shop/">See what we make</a>
   </section>
 
 </Base>

@@ -82,7 +82,7 @@ const related = [...all.filter((p) => p.data.category === d.category), ...all.fi
             )}
           </div>
         ))}
-        {!views.length && <div class="blank purple"><svg viewBox="0 0 730 730" fill="#bdf94f" aria-hidden="true"><use href="#s" /></svg></div>}
+        {!views.length && <div class="blank dark"><svg viewBox="0 0 730 730" fill="#bdf94f" aria-hidden="true"><use href="#s" /></svg></div>}
       </div>
       {views.length > 1 && (
         <div class:list={['thumbs', { many: views.length > 4 }]} role="group" aria-label="Product images">
