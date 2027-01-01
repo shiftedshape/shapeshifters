@@ -14,14 +14,6 @@ const { groups } = Astro.props;
   ))}
 </div>
 
-<style is:inline>
-  :is([data-paper=old],[data-paper=mix]){--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px;--sheet-y:0px}
-  :is([data-paper=old],[data-paper=mix]) .dark{background:#111 url(/design/dark.jpg) 0 0/910px;background-blend-mode:normal}
-  #compare{max-width:min(560px,calc(100vw - var(--rail) - 24px));letter-spacing:0;font-family:system-ui,sans-serif}
-  #compare p{flex-wrap:wrap}#compare b{min-width:58px}#compare button{letter-spacing:0;font-family:inherit;white-space:nowrap;flex:none}
-  @media(max-width:760px){#compare p{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#compare b{position:sticky;left:0;background:var(--ink)}}
-</style>
-
 <script>
   const root = document.documentElement;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#compare button')];
