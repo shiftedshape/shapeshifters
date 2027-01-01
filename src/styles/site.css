@@ -262,6 +262,8 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .team h3+p{margin-top:10px;max-width:44ch}
 .team .price{font:500 clamp(44px,4.6vw,72px)/.85 var(--display);letter-spacing:-.025em}
 .team .price small{font:700 14px var(--mono);letter-spacing:0;display:block;margin-top:12px}
+:is(.plans,.team) .price span{font-size:.5em}
+:is(.plans,.team) .price small b{display:block;margin:8px 0;font:700 20px/1.2 var(--body,inherit)}
 .team .btn+p{margin-top:16px;font-size:16px}
 @media(max-width:900px){.team{grid-template-columns:1fr}}
 

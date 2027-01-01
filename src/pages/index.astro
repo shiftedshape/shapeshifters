@@ -20,6 +20,8 @@ const rows = [
   { name: 'Freebies', text: 'One script and eight textures.', href: '#join' },
 ];
 const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 8);
+// €6.58: the cents smaller, so the price fits its column
+const cents = (price: string) => price.replace(/\.\d+$/, '<span>$&</span>');
 ---
 
 <Base>
@@ -88,7 +90,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
         site.plans.map((p) => (
           <div class={p.style === 'paper' ? '' : p.style}>
             <h3>{p.name}</h3>
-            <div class="price">{p.price}{p.per && <small set:html={p.per} />}</div>
+            <div class="price"><Fragment set:html={cents(p.price)} />{p.per && <small set:html={p.per} />}</div>
             {p.deal && <p class="deal" set:html={p.deal} />}
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
             <a class:list={['btn', p.style === 'paper' && 'line', p.style === 'purple' && 'lime']} href={p.link} data-join={p.link === '#join' && p.price !== '€0' ? 'waitlist' : undefined} data-pack={p.name}>{p.cta}</a>
@@ -98,7 +100,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     </div>
     <div class="team dark">
       <div><h3>{site.team.name}</h3><p>{site.team.text}</p></div>
-      <div class="price">{site.team.price}<small>{site.team.per}</small></div>
+      <div class="price"><Fragment set:html={cents(site.team.price)} /><small set:html={site.team.per} /></div>
       <div><a class="btn lime" href="#join" data-join="waitlist" data-pack={site.team.name}>{site.team.cta}</a><p set:html={site.team.more} /></div>
     </div>
   </section>

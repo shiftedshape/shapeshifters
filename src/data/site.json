@@ -54,8 +54,8 @@
     },
     {
       "name": "All-access",
-      "price": "€79",
-      "per": "a year for one person<br>Coming soon",
+      "price": "€6.58",
+      "per": "a month for one person <b>€79 billed once a year</b> Coming soon",
       "style": "purple",
       "deal": "<b>Launch price</b> Keep it for as long as you stay. <small>First 100 members. €129 a year after that.</small>",
       "cta": "Join the waitlist",
@@ -70,9 +70,9 @@
   ],
   "team": {
     "name": "All-access for teams",
-    "price": "€249",
-    "per": "a year, coming soon",
-    "text": "The same library and the same licence, for up to 5 people in one business. That’s less than €50 a person.",
+    "price": "€20.75",
+    "per": "a month for up to 5 people <b>€249 billed once a year</b> Coming soon",
+    "text": "The same library and the same licence, for up to 5 people in one business. That’s less than €5 a person each month.",
     "cta": "Join the team waitlist",
     "more": "Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>"
   },
