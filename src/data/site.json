@@ -9,6 +9,10 @@
   "forms": {
     "kitFormId": "10252980"
   },
+  "starterPack": {
+    "url": "https://github.com/shiftedshape/shapeshifters/releases/download/starter-pack/shapeshifters-free-starter-pack.zip",
+    "size": "62 MB"
+  },
   "plans": [
     {
       "name": "All-access",

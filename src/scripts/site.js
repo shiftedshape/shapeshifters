@@ -53,10 +53,31 @@ const joinTexts={
   soon:n=>['You’ll hear it <em>first.</em>',`We’ll email you when ${n||'the next packs'} ${n?'drops':'drop'}. You also get the free Starter Pack, and news about other new drops.`,'Keep me posted'],
   open:n=>['You’ll hear it <em>first.</em>',`We’ll email you when the shop opens and you can get ${n}. You also get the free Starter Pack, and news about new drops.`,'Tell me when it opens'],
 };
+const joinFor=a=>{
+  const kind=a.dataset.join,pack=a.dataset.pack,pay=a.closest('.plans')?`, ${document.querySelector('[name=pay]:checked').value}`:'';
+  if(!joinTexts[kind])return{text:joinStart,interest:joinStart[3]};
+  return{text:joinTexts[kind](pack),interest:{waitlist:`Waitlist: ${pack||'All-access'}${pay}`,soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]};
+};
 const joinParts=[$('jointitle'),$('jointext'),$('joinbtn')],joinStart=[joinParts[0].innerHTML,joinParts[1].textContent,joinParts[2].textContent,$('interest').value];
+// A button opens the form on the spot, in its own place. Text links (menu, footer) go to the form at the bottom, and so does everything without JavaScript.
+let quick;
+const closeQuick=back=>{if(!quick)return;const{box,a}=quick;quick=null;box.remove();a.hidden=false;if(back)a.focus()};
+const openQuick=a=>{
+  closeQuick();
+  const box=document.createElement('div'),f=$('joinform').cloneNode(true),t=joinFor(a).text,p=document.createElement('p');
+  for(const e of [f,...f.querySelectorAll('[id]')])e.removeAttribute('id');
+  box.className='quick';p.textContent=t[1];f.querySelector('button').textContent=t[2];f.setAttribute('aria-label',a.textContent);
+  f.addEventListener('submit',()=>{f.elements['fields[interest]'].value=joinFor(a).interest});
+  f.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuick(true)});
+  box.append(f,p);a.after(box);a.hidden=true;quick={box,a};
+  const i=f.elements.email_address;i.value='';i.focus({preventScroll:true});
+  const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#join"]');if(!a)return;
-  const kind=a.dataset.join,pack=a.dataset.pack,pay=a.closest('.plans')?`, ${document.querySelector('[name=pay]:checked').value}`:'',t=joinTexts[kind]?joinTexts[kind](pack):joinStart;
-  joinParts[0].innerHTML=t[0];joinParts[1].textContent=t[1];joinParts[2].textContent=t[2];
-  $('interest').value=joinTexts[kind]?{waitlist:`Waitlist: ${pack||'All-access'}${pay}`,soon:`Upcoming: ${pack||'all packs'}`,open:`Shop opening: ${pack}`}[kind]:joinStart[3];
+  if(a.matches('.btn')){e.preventDefault();e.stopPropagation();openQuick(a.closest('.buybar')?document.querySelector('[data-main]'):a);return}
+  const{text:t,interest}=joinFor(a);
+  joinParts[0].innerHTML=t[0];joinParts[1].textContent=t[1];joinParts[2].textContent=t[2];$('interest').value=interest;
 });
+// another option can have a checkout of its own, so its button comes back
+for(const r of document.querySelectorAll('input[name=option]'))r.addEventListener('change',()=>closeQuick());

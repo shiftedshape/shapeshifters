@@ -417,6 +417,17 @@ content:
             label: Web3Forms access key (tool suggestions)
             type: string
             description: Free key from web3forms.com, sent to the email address that should receive suggestions.
+      - name: starterPack
+        label: Free Starter Pack download
+        type: object
+        description: The zip on the page people see after confirming their email (/welcome/).
+        fields:
+          - name: url
+            label: Link to the zip
+            type: string
+          - name: size
+            label: Size, e.g. 62 MB
+            type: string
       - name: plans
         label: Pricing plans
         type: object
