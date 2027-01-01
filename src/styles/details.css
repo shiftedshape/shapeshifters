@@ -1,72 +1,27 @@
-/* Designer details: three directions and a mix, switched with data-details on <html>. See src/components/Details.astro. */
-.dt{display:none;pointer-events:none}
-.band>.dt,.info>div>.dt,.photo>.dt,.join>.dt,footer>.dt{position:absolute}
+/* Print sheet details, see src/components/Details.astro */
+.press,.strip{pointer-events:none}
 .photo,.info>div{position:relative}
-
-/* a. print sheet */
-[data-details=a] :is(.press,.strip),[data-details=d] :is(.press,.strip){display:block}
-.press{--gap:12px;--len:24px;--ink-line:1.25px;inset:0;color:var(--ink)}
-.press i{position:absolute;width:calc(var(--len) + var(--gap));height:calc(var(--len) + var(--gap));background:linear-gradient(currentColor 0 0) 100% 0/var(--ink-line) var(--len) no-repeat,linear-gradient(currentColor 0 0) 0 100%/var(--len) var(--ink-line) no-repeat;left:calc((var(--len) + var(--gap))*-1);top:calc((var(--len) + var(--gap))*-1)}
-.press i:nth-child(2){left:100%;transform:scaleX(-1)}
-.press i:nth-child(3){top:100%;transform:scaleY(-1)}
-.press i:nth-child(4){left:100%;top:100%;transform:scale(-1)}
-.reg{position:absolute;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;left:calc(50% - 13px);bottom:calc(100% + 9px)}
-.reg+.reg{bottom:auto;top:calc(100% + 9px)}
+.band>.press,.photo>.press,.info>div>.press{position:absolute;inset:0}
+.press{--crop:48px;color:var(--ink)}
 .press[data-at=photo]{color:var(--paper)}
+.press svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.5}
+.crop{width:var(--crop);left:calc(var(--crop)*-.875);top:calc(var(--crop)*-.875)}
+.crop:nth-child(even){left:auto;right:calc(var(--crop)*-.875);transform:scaleX(-1)}
+.crop:nth-child(n+3){top:auto;bottom:calc(var(--crop)*-.875);transform:scaleY(-1)}
+.crop:nth-child(4){transform:scale(-1)}
+.reg{width:30px;left:calc(50% - 15px);bottom:calc(100% + 6px)}
+.reg+.reg{bottom:auto;top:calc(100% + 6px);transform:rotate(90deg)}
+.photo+.more{margin-top:58px} /* keeps the button clear of the marks */
 /* a full-width section is printed past the trim, so its marks sit on the colour itself */
 .band>.press{inset:46px 46px 46px calc(var(--rail) + 46px)}
-.strip{height:20px}
-.why>.strip{right:calc(var(--pad) + 30px);bottom:36px}
-footer>.strip{right:var(--pad);bottom:26px}
-
-/* b. vector */
-[data-details=b] :is(.pen,.corners),[data-details=d] :is(.why>.pen,.corners){display:block}
-[data-details=b] :is(.why .stamp,.seal),[data-details=d] .why .stamp{display:none}
-.pen{overflow:visible;color:var(--ink)}
-.why>.pen{right:var(--pad);top:clamp(30px,5vw,76px);width:clamp(200px,25vw,430px)}
-.join>.pen{position:relative;justify-self:center;width:min(100%,clamp(220px,27vw,430px));color:var(--lime);--h:var(--lilac)}
-.pen .body{fill:currentColor}
-.pen .arm{stroke:var(--h,var(--purple));stroke-width:3.5}
-.pen :is(.node,.grip){pointer-events:all;cursor:grab;touch-action:none}
-.pen .node{fill:#fff;stroke:var(--h,var(--purple));stroke-width:5}
-.pen .grip{fill:var(--h,var(--purple));stroke:#0000;stroke-width:26}
-.pen :is(.node,.grip):hover{fill:var(--lime)}.join .pen :is(.node,.grip):hover{fill:var(--paper)}
-.pen :is(.node,.grip):active{cursor:grabbing}
-.corners{inset:0}
-.corners u{position:absolute;width:16px;height:16px;margin:-8px;border:2px solid var(--purple);border-radius:50%;background:#fff;pointer-events:auto;cursor:grab;touch-action:none}
-.corners u::after{content:"";position:absolute;inset:-12px}
-.corners u:hover{background:var(--purple)}
-.corners u{--o:calc(var(--r,30px)*.5 + 7px)}
-.corners u:nth-child(odd){left:var(--o)}.corners u:nth-child(even){right:var(--o)}
-.corners u:nth-child(-n+2){top:var(--o)}.corners u:nth-child(n+3){bottom:var(--o)}
-[data-details=b] .info>div,[data-details=d] .info>div{border-radius:var(--r,clamp(22px,2.4vw,36px))}
-
-/* c. overprint */
-[data-details=c] .plates{display:block}
-[data-details=c] :is(.why .stamp,.seal){display:none}
-[data-details=c] .why{overflow:hidden}
-.plates{fill:var(--lime);mix-blend-mode:multiply}
-.plates use{transition:transform .25s ease-out}
-.plates .second{transform:translate(calc(var(--mx,1)*var(--off,20px)),calc(var(--my,.6)*var(--off,20px)))}
-.why>.plates{right:-9vw;top:-4vw;width:54vw}
-[data-details=c] .info>div{overflow:hidden}
-.info>div>.plates{right:-3vw;top:-5vw;width:34vw}
-.info>div>:not(.dt){position:relative}
-.why>:not(.dt){z-index:1}
-.join>.plates{position:relative;justify-self:center;width:min(100%,clamp(220px,27vw,430px));overflow:visible;mix-blend-mode:normal;isolation:isolate;--off:46px}
-.join>.plates .second{fill:var(--violet);mix-blend-mode:screen}
-
-@media(max-width:1000px){
-  .press{--gap:8px;--len:16px}
-  .why>.pen{width:20vw}
-  .why>.plates{width:90vw;top:-6vw}
-}
+.band>.strip,footer>.strip{position:absolute;height:28px}
+.why>.strip{right:calc(var(--pad) + 26px);bottom:34px}
+footer>.strip{right:calc(var(--pad) - 4px);bottom:22px}
+@media(max-width:1000px){.press{--crop:32px}.crop{stroke-width:3.4}}
 @media(max-width:600px){
-  .press{--gap:7px;--len:9px}.reg{width:16px;height:16px;left:calc(50% - 8px);bottom:calc(100% + 4px)}.reg+.reg{top:calc(100% + 4px)}
+  .press{--crop:18px}.press .crop{stroke-width:4.2}
+  .reg{width:20px;left:calc(50% - 10px);bottom:calc(100% + 1px)}.reg+.reg{top:calc(100% + 1px)}
   .band>.press{inset:26px 18px 26px calc(var(--rail) + 18px)}
-  .strip{height:14px}.why>.strip{right:30px;bottom:30px}
-  footer>.strip{position:static;margin-top:18px}
-  .why>.pen{position:relative;right:auto;bottom:auto;width:200px;margin:36px 0 0}
-  .join>:is(.pen,.plates){justify-self:start;width:210px}
-  .info>div>.plates{width:80vw}
+  .band>.strip,footer>.strip{height:20px}.why>.strip{right:28px;bottom:28px}
+  footer>.strip{position:static;margin:18px 0 0 -3px}
 }
