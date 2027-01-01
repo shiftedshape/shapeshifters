@@ -1,0 +1,73 @@
+---
+/** The full menu that slides out of the green rail: names, with their packs folding out in place. */
+import Search from './Search.astro';
+import { getCollection } from 'astro:content';
+import { getProducts, sectionOf, learn, lessonKinds, type LessonKind, type Product } from '../lib/catalog';
+
+type Icon = 'bag' | 'brush' | 'book';
+interface Item { label: string; href: string; soon?: boolean }
+interface Group { label: string; img?: string; icon?: Icon; href: string; all?: string; soon?: boolean; items: Item[] }
+
+const packs = await getProducts((p) => !p.data.comingSoon && !p.data.free);
+const list = (has: (p: Product) => boolean): Item[] =>
+  packs.filter(has).map((p) => ({ label: p.data.title, href: `/products/${p.id}/` }));
+const lessons = await getCollection('tutorials', (l) => !l.data.draft);
+const kinds = Object.keys(lessonKinds) as LessonKind[];
+
+const group = (label: string, href: string, has: (p: Product) => boolean, look: Pick<Group, 'img' | 'icon'>): Group => {
+  const items = list(has);
+  return { ...look, label, href, all: `All ${label.toLowerCase()}`, soon: !items.length, items };
+};
+const groups: Group[] = [
+  group('Mockups', '/mockups/', (p) => sectionOf(p) === 'mockups', { img: 'mockups' }),
+  group('Effects', '/graphics/effects/', (p) => p.data.category === 'effects', { img: 'effects' }),
+  group('Textures', '/graphics/textures/', (p) => p.data.category === 'textures', { img: 'textures' }),
+  group('Brushes', '/graphics/brushes/', (p) => p.data.category === 'brushes', { icon: 'brush' }),
+  {
+    icon: 'book',
+    label: learn.nav,
+    href: learn.href,
+    items: [
+      ...kinds.map((k) => ({ label: lessonKinds[k].nav, href: lessonKinds[k].href, soon: !lessons.some((l) => l.data.kind === k) })),
+      { label: 'Tools we use', href: '/learn/tools/' },
+    ],
+  },
+];
+const shop = { label: 'Shop', href: '/shop/', icon: 'bag' as Icon };
+// categories without a photo of their own get a colour tile with an icon
+const icons: Record<Icon, string> = {
+  bag: 'M4 8h16l1.5 13h-19zM8 11V7a4 4 0 0 1 8 0v4',
+  brush: 'M20.5 3.5l-9 9M13.5 14.5l-4-4c-4 0-4.500 3-4.500 5 0 2-1 3.500-2 4.500 5 1 10.500-.5 10.500-5.500z',
+  book: 'M12 6c-2.500-2-6-2-9-1.500v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500v-14c-3-.5-6.500-.5-9 1.500zM12 6v14',
+};
+const more: Item[] = [
+  { label: 'Pricing', href: '/#plans' },
+  { label: 'About', href: '/about/' },
+  { label: 'Free starter pack', href: '#join' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === path ? 'page' : undefined);
+const inside = (g: Group) => path.startsWith(g.href) || g.items.some((i) => i.href === path);
+const subs = (g: Group): Item[] => [...(g.all ? [{ label: g.all, href: g.href }] : []), ...g.items];
+const rows: Group[] = [{ ...shop, items: [] }, ...groups];
+---
+
+<nav id="drawer" class="dark" aria-label="Full menu">
+  {rows.map((g) => {
+    const name = (
+      <Fragment>
+        {g.img ? <img src={`/menu/${g.img}.webp`} alt="" width="60" height="45" /> : <i class={g.icon}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[g.icon!]}/></svg></i>}
+        {g.label}
+      </Fragment>
+    );
+    return g.items.length ? (
+      <details name="menu" open={inside(g)}>
+        <summary class="top">{name}<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+        <div>{subs(g).map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}{i.soon && <small>Soon</small>}</a>)}</div>
+      </details>
+    ) : <a class="top" href={g.href} aria-current={current(g.href)}>{name}{g.soon && <small>Soon</small>}</a>;
+  })}
+  <Search />
+  <div class="more">{more.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}</a>)}</div>
+</nav>

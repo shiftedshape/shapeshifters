@@ -1,25 +1,7 @@
 ---
-import { categories, getProducts, sectionOf, typesIn } from '../lib/catalog';
-const live = await getProducts((p) => !p.data.comingSoon);
-const packs = (n: number) => (n ? `${n} ${n === 1 ? 'pack' : 'packs'}` : 'Soon');
-// the free pack and the bundle repeat what is in other packs, so they don't count here
-const single = live.filter((p) => !p.data.free && p.id !== 'texture-bundle');
-const count = (c: string) => packs(single.filter((p) => p.data.category === c).length);
-const inSection = (s: string) => packs(single.filter((p) => sectionOf(p) === s).length);
+import Menu from './Menu.astro';
 const path = Astro.url.pathname;
 const here = (h: string) => h.length > 1 && !h.includes('#') && path.startsWith(h);
-// label, link, note, and whether it sits one level down
-const menu: [string, string, string?, boolean?][] = [
-  ['Home', '/'],
-  ['Shop', '/shop/', packs(live.length)],
-  ['Graphics', '/graphics/', inSection('graphics')],
-  ...typesIn('graphics').map((k) => [categories[k].nav, `/graphics/${k}/`, count(k), true] as [string, string, string, boolean]),
-  ['Templates', '/templates/', inSection('templates')],
-  ['Mockups', '/mockups/', inSection('mockups')],
-  ['Pricing', '/#plans'],
-  ['About', '/about/'],
-  ['Free starter pack', '#join'],
-];
 ---
 
 <aside id="rail" class="lime" aria-label="Sidebar">
@@ -34,14 +16,7 @@ const menu: [string, string, string?, boolean?][] = [
     <a href="/#plans" aria-label="Pricing" class:list={[{ on: here("/#plans") }]}><svg viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.500"/></svg></a>
     <a href="/about/" aria-label="About" class:list={[{ on: here("/about/") }]}><svg viewBox="0 0 24 24"><path d="M12 2.500v19M2.500 12h19M5.300 5.300l13.400 13.400M18.700 5.300L5.300 18.700"/></svg></a>
   </nav>
-  <button id="seek" aria-label="Search" aria-expanded="false" aria-controls="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.200 15.200l6.300 6.300"/></svg></button>
 </aside>
-<div id="find" class="purple">
-  <form id="search" role="search" action="/shop/"><input id="q" name="q" type="search" placeholder="Search the supply" aria-label="Search the supply"><button aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
-  <p>Try <button type="button">grain</button><button type="button">glass</button><button type="button">halftone</button></p>
-</div>
 <div id="peek" aria-hidden="true"><img alt="" /></div>
 <div id="tip" aria-hidden="true"></div>
-<nav id="drawer" class="purple" aria-label="Full menu">
-  {menu.map(([label, href, note, sub]) => <a href={href} class:list={[{ sub }]}><b>{label}</b>{note && <small>{note}</small>}</a>)}
-</nav>
+<Menu />

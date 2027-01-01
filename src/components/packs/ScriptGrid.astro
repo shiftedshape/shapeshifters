@@ -1,0 +1,44 @@
+---
+/** On every script page: what you can adjust in one column, with the real settings windows beside it. */
+import sharp from 'sharp';
+import path from 'node:path';
+import type { Product } from '../../lib/catalog';
+
+interface Props { product: Product }
+const d = Astro.props.product.data;
+
+const windows = await Promise.all(
+  d.settings.map(async (t) => {
+    const { width = 3, height = 2 } = await sharp(path.join(process.cwd(), 'public', decodeURI(t.image))).metadata();
+    return { ...t, width, height };
+  }),
+);
+// The shortest window goes first, with the brand tile above it, so the tops and bottoms step up and down
+const short = windows.reduce((a, b) => (b.height < a.height ? b : a), windows[0]);
+const order = [short, ...windows.filter((w) => w !== short)].filter(Boolean);
+---
+
+<section class="band" id="adjust">
+  <div class="head">
+    <h2>Make it <em>yours.</em></h2>
+    <p>Every effect opens its own settings window. Change a setting, watch your photo change with it, then press OK.</p>
+  </div>
+  <div class="panels">
+    {d.controls.length > 0 && (
+      <div class="knobs">
+        <h3>What you can adjust</h3>
+        <ul>{d.controls.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    )}
+    <div class:list={['windows', { four: order.length > 2 }]}>
+      {order.map((t, i) => (
+        <div>
+          {i === 0 && <svg class="tileicon" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#bdf94f" /><svg x="24" y="24" width="72" height="72" viewBox="0 0 730 730" fill="#17182b"><use href="#s" /></svg></svg>}
+          <button type="button" class="tile" data-n aria-label={`Enlarge ${t.alt}`}>
+            <img src={t.image} alt={t.alt} width={t.width} height={t.height} loading="lazy" />
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

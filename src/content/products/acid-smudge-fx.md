@@ -16,18 +16,35 @@ gallery:
     alt: "Acid Smudge FX: all 7 effects, each on a different photo"
   - image: /images/products/acid-smudge-fx/02.webp
     alt: "Acid Map on a cove with turquoise water"
+    name: "Acid Map"
   - image: /images/products/acid-smudge-fx/03.webp
     alt: "Acid Smudge on a kayaker on a mountain lake"
+    name: "Acid Smudge"
   - image: /images/products/acid-smudge-fx/04.webp
-    alt: "Echo Ghost on a orange bicycle by a shop window"
+    alt: "Echo Ghost on an orange bicycle by a shop window"
+    name: "Echo Ghost"
   - image: /images/products/acid-smudge-fx/05.webp
     alt: "Gloom on a carousel horse in a misty field"
+    name: "Gloom"
   - image: /images/products/acid-smudge-fx/06.webp
     alt: "Neon Sun on a neon street at night"
+    name: "Neon Sun"
   - image: /images/products/acid-smudge-fx/07.webp
-    alt: "Noise Smudge on a old Venetian facades"
+    alt: "Noise Smudge on old Venetian facades"
+    name: "Noise Smudge"
   - image: /images/products/acid-smudge-fx/08.webp
-    alt: "Pixel Stretch on a apartment block with blue windows"
+    alt: "Pixel Stretch on an apartment block with blue windows"
+    name: "Pixel Stretch"
+settings:
+  - image: /images/script-settings/acid-smudge-fx--acid-smudge.png
+    alt: The settings window of Acid Smudge in Affinity
+  - image: /images/script-settings/acid-smudge-fx--neon-sun.png
+    alt: The settings window of Neon Sun in Affinity
+  - image: /images/script-settings/acid-smudge-fx--echo-ghost.png
+    alt: The settings window of Echo Ghost in Affinity
+  - image: /images/script-settings/acid-smudge-fx--pixel-stretch.png
+    alt: The settings window of Pixel Stretch in Affinity
+controls: [Colours, Contrast, Smear, Direction, Banding, Grain, Scan lines, Poster steps, Vignette, Glitch bars, Strength, Blend mode]
 licenses:
   - name: Scripts
     description: All 7 Acid Smudge FX scripts, personal and commercial use

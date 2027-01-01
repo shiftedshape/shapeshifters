@@ -1,0 +1,28 @@
+---
+/**
+ * Previews only: small buttons to compare design options. Each group sets data-<key> on <html>, and the CSS does the rest.
+ * The choice stays while you browse, and works in a link too: ?cards=b
+ * The live site has no panel: set data-<key> on <html> in src/layouts/Base.astro to what it should use.
+ */
+interface Props { groups: { key: string; label: string; options: [string, string][] }[] }
+const { groups } = Astro.props;
+---
+
+<div id="compare" role="group" aria-label="Compare design options">
+  {groups.map((g) => (
+    <p><b>{g.label}</b>{g.options.map(([v, name]) => <button type="button" data-key={g.key} data-value={v}>{name}</button>)}</p>
+  ))}
+</div>
+
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#compare button')];
+  const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset[b.dataset.key!] === b.dataset.value)));
+  const set = (key: string, value: string) => { root.dataset[key] = value; sessionStorage.setItem(`try-${key}`, value); };
+  for (const key of new Set(buttons.map((b) => b.dataset.key!))) {
+    const wanted = new URLSearchParams(location.search).get(key) ?? sessionStorage.getItem(`try-${key}`);
+    if (wanted && buttons.some((b) => b.dataset.key === key && b.dataset.value === wanted)) set(key, wanted);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => { set(b.dataset.key!, b.dataset.value!); mark(); }));
+  mark();
+</script>

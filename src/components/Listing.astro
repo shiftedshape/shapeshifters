@@ -83,7 +83,7 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
   });
   if (term || scripts) show();
   if (term) {
-    (document.getElementById('q') as HTMLInputElement).value = term;
+    document.querySelector<HTMLInputElement>('.find input')!.value = term;
     document.getElementById('list')!.scrollIntoView();
   }
 </script>

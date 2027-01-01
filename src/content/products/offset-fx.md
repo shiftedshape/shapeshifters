@@ -14,20 +14,39 @@ cover: /images/products/offset-fx/01.webp
 gallery:
   - image: /images/products/offset-fx/01.webp
     alt: "A kitten photo run through six Offset FX effects: riso, glitch, photocopy, halftone, RGB split and texture overlay"
-  - image: /images/products/offset-fx/02.webp
-    alt: "Before and after: kitten photo turned into a blue and pink riso duotone"
-  - image: /images/products/offset-fx/03.webp
-    alt: "Before and after: kitten photo turned into a black and white photocopy"
-  - image: /images/products/offset-fx/04.webp
-    alt: "Before and after: kitten photo with glitch slices and colour split"
-  - image: /images/products/offset-fx/05.webp
-    alt: "Halftone dots and RGB split on the kitten photo"
-  - image: /images/products/offset-fx/06.webp
-    alt: "Film grain with vignette, and a halftone spray texture overlay on the kitten photo"
+  - image: /design/fx/o-riso-duotone.jpg
+    alt: "Riso Duotone on a kitten photo"
+    name: "Riso Duotone"
+  - image: /design/fx/o-halftone.jpg
+    alt: "Halftone on a kitten photo"
+    name: "Halftone"
   - image: /images/products/offset-fx/07.webp
     alt: "90s Print on a kayaker on a mountain lake"
+    name: "90s Print"
+  - image: /design/fx/o-photocopy.jpg
+    alt: "Photocopy on a kitten photo"
+    name: "Photocopy"
+  - image: /design/fx/o-glitch-slices.jpg
+    alt: "Glitch Slices on a kitten photo"
+    name: "Glitch Slices"
   - image: /images/products/offset-fx/08.webp
     alt: "Broken Copier on an apartment block with blue windows"
+    name: "Broken Copier"
+  - image: /design/fx/o-rgb-split.jpg
+    alt: "RGB Split on a kitten photo"
+    name: "RGB Split"
+  - image: /design/fx/o-texture-overlay.jpg
+    alt: "Texture Overlay on a kitten photo"
+    name: "Texture Overlay"
+  - image: /design/fx/o-film-grain.jpg
+    alt: "Film Grain on a kitten photo"
+    name: "Film Grain"
+settings:
+  - image: /images/script-settings/offset-fx--riso-duotone.png
+    alt: The settings window of Riso Duotone in Affinity
+  - image: /images/script-settings/offset-fx--halftone.png
+    alt: The settings window of Halftone in Affinity
+controls: [Preset, Shadows ink, Midtones ink, Misregistration, Ink grain, Contrast, Dot, Dot size, Angle, Strength]
 licenses:
   - name: Scripts only
     description: All 10 Offset FX scripts, personal and commercial use

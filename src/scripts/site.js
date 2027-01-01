@@ -9,19 +9,22 @@ for(const e of [$('menu'),$('drawer')]){
   e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse')menu(true)});
   e.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!pinned)timer=setTimeout(()=>menu(false),260)});
 }
-// search opens from the bottom of the rail
-const find=o=>{$('find').classList.toggle('open',o);$('seek').setAttribute('aria-expanded',o);if(o){menu(false);$('tip').classList.remove('show');$('q').focus({preventScroll:true})}};
-$('seek').onclick=()=>find(!$('find').classList.contains('open'));
-$('find').onclick=e=>{if(e.target.matches('p button')){$('q').value=e.target.textContent;$('search').requestSubmit()}};
+// search: an empty field gets the cursor instead of an empty search, so a tap on the icon opens it. Escape clears and closes it.
+for(const f of document.querySelectorAll('form.find')){
+  const q=f.elements.q;
+  f.addEventListener('submit',e=>{if(!q.value.trim()){e.preventDefault();q.focus({preventScroll:true})}});
+  f.addEventListener('keydown',e=>{if(e.key==='Escape'&&f.matches('.fold')){q.value='';document.activeElement.blur()}});
+  if(f.closest('#drawer'))q.addEventListener('focus',()=>{pinned=true}); // the menu stays open while you type
+}
 // tooltips next to the icons
-const tip=a=>{if(isOpen()&&pinned||$('find').classList.contains('open'))return;const r=a.getBoundingClientRect();$('tip').textContent=a.getAttribute('aria-label');$('tip').style.top=r.top+r.height/2+'px';$('tip').classList.add('show')};
-for(const a of document.querySelectorAll('#rail nav a,#seek')){
+const tip=a=>{if(isOpen()&&pinned)return;const r=a.getBoundingClientRect();$('tip').textContent=a.getAttribute('aria-label');$('tip').style.top=r.top+r.height/2+'px';$('tip').classList.add('show')};
+for(const a of document.querySelectorAll('#rail nav a')){
   a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(!pinned)menu(false);tip(a)}});
   a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))tip(a)});
   for(const t of ['pointerleave','blur','click'])a.addEventListener(t,()=>$('tip').classList.remove('show'));
 }
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('find').classList.contains('open')){find(false);$('seek').focus()}else if(e.key==='Escape'&&isOpen()){menu(false);$('menu').focus()}});
-$('page').addEventListener('click',()=>{menu(false);find(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){menu(false);$('menu').focus()}});
+$('page').addEventListener('click',()=>menu(false));
 
 
 for(const a of document.querySelectorAll('#drawer a'))a.addEventListener('click',()=>menu(false));
@@ -39,5 +42,5 @@ for(const b of document.querySelectorAll('.ba')){const i=b.querySelector('input'
 
 // enlarge: any button with data-zoom inside
 const zoom=$('zoom');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!b.closest('.sheet,.wall'))return;const g=b.querySelector('img'),z=zoom.firstElementChild;z.src=g.src;z.alt=g.alt||b.getAttribute('aria-label').replace('Enlarge ','');zoom.showModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||!b.closest('.sheet,.wall,.windows'))return;const g=b.querySelector('img'),z=zoom.firstElementChild;z.src=g.src;z.alt=g.alt||b.getAttribute('aria-label').replace('Enlarge ','');zoom.showModal()});
 zoom.onclick=()=>zoom.close();
