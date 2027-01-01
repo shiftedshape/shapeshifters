@@ -39,7 +39,7 @@ inside:
       with live preview.
   - count: "8"
     label: Hi-res textures
-    text: Two from each of the four texture packs, up to 4500 px wide.
+    text: Gradients, grain, halftone and glitch, up to 4500 px wide.
   - count: "1"
     label: Quick start
     text: "A one-page PDF: install the script, run it, use the textures."
@@ -59,7 +59,7 @@ cardImage: /images/cards/free-starter-pack.jpg
 Everything you need to see what Shapeshifters does, free.
 
 - **Halation** (from Light Leak FX): double-click to install, pick a photo, and a red-orange film glow bleeds around the highlights. Choose Classic red, Warm orange, Pink glow or White bloom, then set spread and strength with a live preview. It lands as its own Screen layer, so your photo stays untouched.
-- **8 textures** at full resolution: two each from Glitch & Halftone, Halftone & Spray, Noise & Grain and Noise Gradients.
+- **8 textures** at full resolution: grainy gradients, halftone and glitch.
 - **Quick Start.pdf**: how to install the script and which blend modes to try with the textures.
 
 Enter your email and the download link arrives right away.
