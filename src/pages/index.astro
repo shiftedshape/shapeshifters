@@ -1,4 +1,5 @@
 ---
+import Details from '../components/Details.astro';
 import '@fontsource/pixelify-sans/700.css';
 import '@fontsource/unifrakturcook/700.css';
 import '@fontsource/monoton/400.css';
@@ -60,12 +61,12 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
 
   <section class="band dark" id="scripts">
     <div class="head"><h2>One click.<br><em>New shape.</em></h2><p>Acid Map from Acid Smudge FX. One script, run inside Affinity. Drag to compare.</p></div>
-    <div class="ba" id="ba">
+    <div class="photo"><Details at="photo" /><div class="ba" id="ba">
       <img src="/design/before.jpg" alt="Original photo of a white cliff above a blue bay">
       <img class="a" src="/design/after.jpg" alt="The same photo after the script, in acid purple and yellow">
       <i></i><span>Before</span><span>After</span>
       <input type="range" min="0" max="100" value="46" aria-label="Compare before and after">
-    </div>
+    </div></div>
     <a class="btn lime more" href="/products/acid-smudge-fx/">See all seven effects</a>
   </section>
 
@@ -85,6 +86,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       <div><h3>Show the trick</h3><p>Every pack comes with a short how-to, so you learn how it works.</p></div>
     </div>
     <a class="btn" href="/about/">Read our story</a>
+    <Details at="why" />
   </section>
 
   <section class="band" id="plans">

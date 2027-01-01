@@ -1,4 +1,5 @@
 ---
+import Details from '../Details.astro';
 /** Extra parts on a mockup set's page: every scene (click to enlarge), four close-ups and how it works. */
 interface Props { id: string }
 const { id } = Astro.props;
@@ -66,7 +67,7 @@ const src = (n: number | string) => `/images/products/${id}/${n}.jpg`;
 </section>
 
 <section class="band info">
-  <div class="how"><h2>Open. Drop. <em>Done.</em></h2><ol>
+  <div class="how"><Details at="info" /><h2>Open. Drop. <em>Done.</em></h2><ol>
     <li><h3>Open</h3><p>Open a mockup in Affinity and go to the artboard that says “edit here”.</p></li>
     <li><h3>Drop</h3><p>Put your artwork inside the named layer. {s.drop}</p></li>
     <li><h3>Done</h3><p>The scene is already up to date. Export the mockup artboard.</p></li>

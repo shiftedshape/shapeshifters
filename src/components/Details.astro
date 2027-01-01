@@ -1,0 +1,41 @@
+---
+/**
+ * Designer details, directions to compare on previews (data-details on <html>, see src/styles/details.css):
+ * a = print sheet (crop marks, registration marks, colour bar), b = vector (nodes, curve handles, live corners),
+ * c = overprint (a brand mark running off the edge, two inks that slide into register), d = a with the vector mark and live corners of b.
+ * All decoration: hidden from screen readers. Nothing is added on the live site until a direction is chosen.
+ */
+import '../styles/details.css';
+import { isPreview } from '../lib/preview';
+interface Props { at: 'photo' | 'why' | 'info' | 'join' | 'foot' }
+const { at } = Astro.props;
+// control strip: [fill, kind]. Brand inks, their overprint, black in steps, then a dot, a line and a star target
+const inks = ['#bdf94f', '#7a50f4', '#5b2eff', '#ece3d4', '#0c0c0d', '#55544f', '#8f8d85', '#c9c6bd'];
+const P = 20;
+---
+
+{isPreview && <>
+  {(at === 'photo' || at === 'why' || at === 'info') && <div class="dt press" aria-hidden="true" data-at={at}>
+    <i></i><i></i><i></i><i></i>
+    <svg class="reg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.500"/><path d="M16 0v32M0 16h32"/></svg>
+    <svg class="reg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.500"/><path d="M16 0v32M0 16h32"/></svg>
+  </div>}
+  {(at === 'why' || at === 'foot') && <svg class="dt strip" aria-hidden="true" viewBox={`0 0 ${P * 11} ${P}`}>
+    <rect width={P * 11} height={P} fill="#f6f4ee" />
+    {inks.map((c, i) => <rect x={i * P} width={P} height={P} fill={c} />)}
+    <rect x={P * 8} width={P} height={P} fill="url(#pdot)" />
+    <rect x={P * 9} width={P} height={P} fill="url(#pline)" />
+    <g transform={`translate(${P * 10.5} ${P / 2})`} fill="#0c0c0d">{Array.from({ length: 12 }, (_, i) => <path d="M0 0L-1.2 -8.500H1.2Z" transform={`rotate(${i * 30})`} />)}</g>
+    <defs>
+      <pattern id="pdot" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.350" fill="#0c0c0d" /></pattern>
+      <pattern id="pline" width="2.500" height="2.500" patternUnits="userSpaceOnUse"><path d="M0 0h1.250v2.500H0z" fill="#0c0c0d" /></pattern>
+    </defs>
+  </svg>}
+  {(at === 'why' || at === 'join') && <svg class="dt pen" aria-hidden="true" viewBox="-70 -70 870 870" data-at={at}></svg>}
+  {at === 'info' && <div class="dt corners" aria-hidden="true"><u></u><u></u><u></u><u></u></div>}
+  {(at === 'why' || at === 'info' || at === 'join') && <svg class="dt plates" aria-hidden="true" viewBox="-10 -10 750 750" data-at={at}><use href="#s" /><use class="second" href="#s" /></svg>}
+</>}
+
+<script>
+  import '../scripts/details.js';
+</script>

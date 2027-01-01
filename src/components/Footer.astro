@@ -1,4 +1,5 @@
 ---
+import Details from './Details.astro';
 import site from '../data/site.json';
 ---
 
@@ -11,6 +12,7 @@ import site from '../data/site.json';
       <p id="msg" role="status" class="mono">Unsubscribe whenever you like.</p>
     </div>
     <svg class="seal rough" viewBox="0 0 240 240" aria-hidden="true"><defs><path id="sealtxt" d="M120 120m-87 0a87 87 0 1 1 174 0a87 87 0 1 1-174 0"/></defs><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="74"/></g><text fill="currentColor" font-family="Vend Sans" font-weight="700" font-size="21"><textPath href="#sealtxt" textLength="538">SHAPESHIFTERS.SUPPLY ✱ SHAPESHIFTERS.SUPPLY ✱</textPath></text><svg x="75" y="75" width="90" height="90" viewBox="0 0 730 730" fill="currentColor"><use href="#s"/></svg></svg>
+    <Details at="join" />
   </div>
 </section>
 <footer class="dark">
@@ -21,4 +23,5 @@ import site from '../data/site.json';
     <div><a href="mailto:hello@shapeshifters.supply">hello@shapeshifters.supply</a></div>
   </div>
   <p class="mono">© {new Date().getFullYear()} Shapeshifters, a Shifted Shape project. Independent, and not affiliated with Affinity or Canva.</p>
+  <Details at="foot" />
 </footer>

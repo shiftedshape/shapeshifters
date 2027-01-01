@@ -24,11 +24,12 @@ const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
   { key: 'blocks', label: 'Home categories', options: [['a', 'Current'], ['b', 'Calmer']] },
+  { key: 'details', label: 'Designer details', options: [['off', 'None'], ['a', 'Print sheet'], ['b', 'Vector'], ['c', 'Overprint'], ['d', 'Print + vector']] },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-blocks="a">
+<html lang="en" data-blocks="a" data-details="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
