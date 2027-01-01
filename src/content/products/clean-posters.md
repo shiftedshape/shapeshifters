@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Mockups · 8 poster and frame mockups"
-excerpt: "Eight calm poster mockups for Affinity: framed, held up or on a quiet wall. Soft light, crisp edges and all eyes on your design."
+excerpt: "Let the client look at the design, not the wall. Eight quiet poster mockups for Affinity, with soft light from real photos."
 free: false
 color: lilac
 motif: shapes

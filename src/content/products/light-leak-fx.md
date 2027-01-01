@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Scripts · 4 one-click effects"
-excerpt: "Four Affinity scripts for analog light: film halation, lens flares, light leaks and rainbow prism leaks. Every leak is drawn fresh, so Shuffle never repeats."
+excerpt: "Give a digital photo the accidents of film. Four Affinity effects add halation, flares, leaks and prism light. Every leak is drawn fresh, so Shuffle never repeats."
 script: true
 free: false
 color: lime

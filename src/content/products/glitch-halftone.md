@@ -5,8 +5,7 @@ tools:
   - affinity
 collection: offset
 summary: Textures · 46 hi-res JPGs
-excerpt: Scan-line tears, pixel blocks and halftone screens in electric blues
-  and pinks. Backgrounds that already look printed, broken and loud.
+excerpt: "Start with a background that already looks printed, broken and loud. 46 textures with scan-line tears, pixel blocks and halftone in electric blues and pinks."
 free: false
 cover: /images/products/glitch-halftone/01.webp
 gallery:

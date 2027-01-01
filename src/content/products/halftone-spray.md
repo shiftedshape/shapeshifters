@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: offset
 summary: "Textures \u00b7 16 hi-res JPGs"
-excerpt: "Spray-paint strokes run through a halftone screen, plus soft riso-style colour fades. Street art meets print shop."
+excerpt: "Give a flat layout some street. 16 textures with spray-paint strokes through a halftone screen, plus soft riso-style fades."
 free: false
 color: lilac
 motif: dots

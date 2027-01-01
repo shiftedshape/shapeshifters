@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Backgrounds \u00b7 25 hi-res JPGs"
-excerpt: "25 dreamy blue-and-pink gradients with fine noise and the odd scan-line glitch. Extra large, for print and big screens."
+excerpt: "Set the mood before you place a single word. 25 dreamy blue-and-pink gradients with fine noise and the odd glitch, large enough for print."
 free: false
 color: lilac
 motif: dots

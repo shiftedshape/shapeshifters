@@ -5,7 +5,7 @@ tools:
   - affinity
 collection: none
 summary: "Mockups · 8 mockups from real streets"
-excerpt: "Eight sticker mockups for Affinity, made from photos of real stickers on real walls, posts and panels. Drop your design in. The street does the rest."
+excerpt: "See your sticker on the street before you print one. Drop in your design and it takes the real creases, curls and scratches. Eight mockups for Affinity."
 free: false
 color: lime
 motif: shapes
