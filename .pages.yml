@@ -449,6 +449,10 @@ content:
               - name: who
                 label: For whom
                 type: string
+              - name: checkoutUrl
+                label: Polar checkout link
+                type: string
+                description: Empty means the waitlist button. Fill it in and the buy button takes over.
               - name: deal
                 label: Lime box (optional)
                 type: text
@@ -465,11 +469,18 @@ content:
               - name: who
                 label: For whom
                 type: string
+              - name: checkoutUrl
+                label: Polar checkout link
+                type: string
+                description: Empty means the waitlist button. Fill it in and the buy button takes over.
               - name: deal
                 label: Lime box (optional)
                 type: text
           - name: cta
-            label: Button text
+            label: Waitlist button
+            type: string
+          - name: buy
+            label: Buy button
             type: string
           - name: note
             label: Line under the button

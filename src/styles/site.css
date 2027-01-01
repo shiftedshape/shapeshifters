@@ -322,7 +322,9 @@ footer a:hover{color:var(--lime)}
 .abouthead h1{max-width:9ch}
 .after p{max-width:46ch;margin:20px 0 0;font-size:20px}
 .after p.fine{max-width:64ch;font-size:16px}
-/* just signed up, so no second sign-up form on these two pages */
+.after h1{max-width:none;white-space:nowrap}
+.after h1 em{display:inline}
+/* they just signed up, so no second sign-up form on these pages */
 body:has(.after) :is(#join,a[href="#join"]){display:none}
 .after .state{font-size:clamp(24px,2.2vw,32px);line-height:1.2}
 .after .state b{font-weight:600}

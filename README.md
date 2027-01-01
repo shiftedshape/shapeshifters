@@ -37,7 +37,7 @@ npm run build    # outputs to dist/
 - `/collections/offset/`, `/collections/detach/`, `/collections/glass/` collections
 - `/products/<file-name>/` product pages
 - `/learn/` with `/learn/tutorials/`, `/learn/cheat-sheets/`, `/learn/tips/` and `/learn/tools/`; lessons at `/learn/<file-name>/`
-- `/license/`, `/thanks/` (after signing up), `/welcome/` (after confirming by email), `404`
+- `/license/`, `/thanks/` (after signing up), `/welcome/` (after confirming by email), `/start/` (after paying for All-access), `404`
 
 ### Structure
 
@@ -175,7 +175,7 @@ Until a link is filled in, the buy button reads "Checkout coming soon" and does 
 
 **Sandbox vs live.** Polar's sandbox and production are separate accounts. Test with sandbox links and Stripe's test card `4242 4242 4242 4242`; at launch, recreate the products in production and swap in the live links.
 
-For the all-access pass later: create a subscription product in Polar, paste its checkout link under Site settings → All-access, and switch **Live** on.
+**All-access.** Create four subscription products in Polar: yearly and monthly, for one person and for teams. Give each a checkout link with the success address `https://shapeshifters.supply/start/` and paste the links under Site settings → Pricing plans → Polar checkout link. Each button changes from the waitlist to the checkout as soon as its link is there, and "Coming soon" goes away. `/start/` is the "Let's create." page people see after paying; check that its text matches what Polar's email gives them.
 
 ## Forms
 
