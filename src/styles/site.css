@@ -52,7 +52,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .sand{background-color:var(--sand)}
 .dark{background:#111 url(/design/dark.jpg) 0 0/910px;color:var(--paper);--hair:rgba(255,255,255,.16)}
 
-/* left rail: fixed against the edge, full height. The full menu is the purple panel that slides out of it. */
+/* left rail: fixed against the edge, full height. The full menu slides out of it (Menu.astro). */
 #rail{position:fixed;z-index:21;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;border-right:var(--line)}
 #rail .s,#rail button{flex:none;display:grid;place-items:center;width:100%;height:var(--rail);padding:0;border:0;background:none;cursor:pointer}
 #rail .s,#menu{border-bottom:var(--line)}
@@ -72,12 +72,25 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #tip.show{opacity:1;transform:translate(0,-50%)}
 #drawer,#find{position:fixed;z-index:20;left:var(--rail);border-right:var(--line);visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1),visibility 0s .32s}
 #drawer.open,#find.open{visibility:visible;clip-path:inset(0);transition:clip-path .32s cubic-bezier(.3,.9,.3,1)}
-#drawer{top:0;bottom:0;width:min(350px,calc(100vw - var(--rail)));display:flex;flex-direction:column;overflow:hidden auto}
-#drawer a{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;min-height:var(--rail);padding:0 24px;border-bottom:var(--line);text-decoration:none}
-#drawer b{font:600 29px/1 var(--display);letter-spacing:.005em}
-#drawer small{font-size:15px}
-#drawer a:hover,#drawer a:focus-visible{background:var(--lime);color:var(--ink)}
-#drawer :focus-visible{outline-offset:-6px;outline-color:var(--ink)}
+#drawer{top:0;bottom:0;display:flex;flex-direction:column;width:min(390px,calc(100vw - var(--rail)));padding:calc(var(--rail)*1.5 - 31px) 32px 24px;overflow:hidden auto;scrollbar-width:none;background-position:calc(-1*var(--rail)) 0} /* the first name sits level with the menu button */
+/* the rail keeps only its vertical line while the menu is open */
+#rail .s,#rail button{transition:border-color .2s}
+body:has(#drawer.open) :is(#rail .s,#menu,#seek){border-color:transparent}
+#drawer>*{flex:none}
+#drawer :is(a,summary){display:flex;align-items:center;gap:10px;min-height:36px;padding:0;font:500 18px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:color .14s}
+#drawer .top{min-height:62px;gap:16px;font:400 32px/1 var(--heading);letter-spacing:-.015em}
+#drawer :is(a,summary):is(:hover,[aria-current]){color:var(--lime)}
+#drawer small{font:500 14px/1 var(--body);opacity:.7}
+#drawer .top small{margin:8px 0 0 -6px}
+#drawer details{border:0}#drawer summary::after{display:none}
+#drawer svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#drawer .plus{margin-left:auto;transition:transform .22s cubic-bezier(.3,.7,.4,1.6)}
+#drawer details[open] .plus{transform:rotate(45deg)}
+#drawer details>div{padding:2px 0 16px 76px} /* in line with the names */
+#drawer :is(img,i){flex:none;width:60px;height:45px;object-fit:cover;border-radius:8px}
+#drawer i{display:grid;place-items:center;color:var(--ink);background:var(--lime)}#drawer .brush{background:var(--sand)}#drawer .book{background:var(--violet);color:#fff}
+#drawer .more{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:auto;padding-top:20px}
+#drawer .more a{white-space:nowrap}
 #find{bottom:0;width:min(470px,calc(100vw - var(--rail)));border-top:var(--line);padding:22px}
 #search{display:flex;border:var(--line);border-radius:99px;overflow:hidden;background:#fff;color:var(--ink)}
 #search:focus-within{outline:3px solid var(--lime);outline-offset:2px}
@@ -453,7 +466,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:600px){
   :root{--rail:50px;--foot:60px;--top:10px}
   body{font-size:16px}
-  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer a{min-height:58px;padding:0 18px}#drawer b{font-size:25px}#find{padding:14px}
+  #rail nav a{height:50px}#rail nav svg,#seek svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail));padding-inline:22px}#drawer .top{font-size:29px}#drawer :is(a,summary){min-height:44px}#drawer .top{min-height:62px}body:has(#compare) #drawer{padding-bottom:110px}#find{padding:14px}
   #word{font-size:17px;max-width:9em}.pill{flex:none}
   .pill{min-height:46px;padding:0 16px 0 13px;font-size:15px}.pill .long{display:none}
   .stamp{display:none}.faq svg{width:130px;margin-top:18px}

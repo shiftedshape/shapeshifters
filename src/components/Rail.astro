@@ -1,21 +1,7 @@
 ---
-import { getProducts, sectionOf } from '../lib/catalog';
-const live = await getProducts((p) => !p.data.comingSoon);
-const packs = (n: number) => (n ? `${n} ${n === 1 ? 'pack' : 'packs'}` : 'Soon');
-const count = (c: string) => packs(live.filter((p) => p.data.category === c && !p.data.free && p.id !== 'texture-bundle').length);
+import Menu from './Menu.astro';
 const path = Astro.url.pathname;
 const here = (h: string) => h.length > 1 && !h.includes('#') && path.startsWith(h);
-const menu = [
-  ['Home', '/'],
-  ['Shop', '/shop/', packs(live.length)],
-  ['Mockups', '/mockups/', packs(live.filter((p) => sectionOf(p) === 'mockups').length)],
-  ['Scripts', '/graphics/effects/', count('effects')],
-  ['Textures', '/graphics/textures/', count('textures')],
-  ['Brushes', '/graphics/brushes/', count('brushes')],
-  ['Pricing', '/#plans'],
-  ['About', '/about/'],
-  ['Free starter pack', '#join'],
-];
 ---
 
 <aside id="rail" class="lime" aria-label="Sidebar">
@@ -38,6 +24,4 @@ const menu = [
 </div>
 <div id="peek" aria-hidden="true"><img alt="" /></div>
 <div id="tip" aria-hidden="true"></div>
-<nav id="drawer" class="purple" aria-label="Full menu">
-  {menu.map(([label, href, note]) => <a href={href}><b>{label}</b>{note && <small>{note}</small>}</a>)}
-</nav>
+<Menu />
