@@ -144,6 +144,8 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #hero{position:relative;overflow:hidden;--purple:var(--ink)}
 #strip{--start:var(--pad-px,49px);position:relative;margin-left:var(--rail);overflow:auto hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #strip::-webkit-scrollbar{display:none}
+/* the photos fade out softly at both sides */
+#strip{--fade:clamp(36px,11vw,220px);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) calc(var(--fade)*0.25),rgba(0,0,0,.5) calc(var(--fade)*0.5),rgba(0,0,0,.84) calc(var(--fade)*0.75),#000 var(--fade) calc(100% - var(--fade)),rgba(0,0,0,.84) calc(100% - var(--fade)*0.75),rgba(0,0,0,.5) calc(100% - var(--fade)*0.5),rgba(0,0,0,.16) calc(100% - var(--fade)*0.25),transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) calc(var(--fade)*0.25),rgba(0,0,0,.5) calc(var(--fade)*0.5),rgba(0,0,0,.84) calc(var(--fade)*0.75),#000 var(--fade) calc(100% - var(--fade)),rgba(0,0,0,.84) calc(100% - var(--fade)*0.75),rgba(0,0,0,.5) calc(100% - var(--fade)*0.5),rgba(0,0,0,.16) calc(100% - var(--fade)*0.25),transparent)}
 #strip.drag{cursor:grabbing}#strip.drag a{pointer-events:none}
 #strip>div{position:relative;display:flex;width:max-content;padding:clamp(76px,6.4vw,116px) 0 clamp(56px,5.6vw,104px)}
 #strip a{position:relative;flex:none;height:clamp(150px,13.2vw,300px);aspect-ratio:var(--r);margin-right:clamp(12px,1.4vw,24px);transition:transform .18s;cursor:inherit}
