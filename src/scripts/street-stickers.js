@@ -13,7 +13,7 @@ const art=h=>{ // the flat design, 1000 px wide
   if(own){const k=Math.max(1000/own.naturalWidth,h/own.naturalHeight),w=own.naturalWidth*k,v=own.naturalHeight*k;x.drawImage(own,(1000-w)/2,(h-v)/2,w,v);return c}
   const words=$('stwords').value.trim().toUpperCase().split(/\s+/).filter(Boolean),m=80,room=h-2*m;
   // short words share a line, so long sentences still fit
-  let lines=[],best=null;const font=s=>x.font=`700 ${s}px "Vend Sans",sans-serif`;x.letterSpacing='0px';
+  let lines=[],best=null;const font=s=>x.font=`700 ${s}px "Chakra Petch",sans-serif`;x.letterSpacing='0px';
   for(let n=1;n<=Math.min(5,words.length);n++){font(100);const long=Math.max(...words.map(w=>x.measureText(w).width));
     for(let max=long;max<=long*4;max*=1.15){const l=[];for(const w of words){const t=l.length?l[l.length-1]+' '+w:w;if(l.length&&x.measureText(t).width<=max)l[l.length-1]=t;else l.push(w)}
       const s=Math.min(100*(1000-2*m)/Math.max(...l.map(t=>x.measureText(t).width)),(room-(l.length<3?room*.36:room*.2))/l.length/.84);if(!best||s>best.s*1.02)best={s,l}}}
@@ -25,7 +25,7 @@ const art=h=>{ // the flat design, 1000 px wide
 const poly=(x,p)=>{x.beginPath();for(let i=0;i<p.length;i+=2)x[i?'lineTo':'moveTo'](p[i],p[i+1]);x.closePath()};
 const stick=async()=>{const p=place,s=STICKERS[p];let ph=photos[p];
   if(!ph){ph=new Image;ph.src=`/design/st/blank-${p}.jpg`;await ph.decode();photos[p]=ph}
-  await document.fonts.load('700 100px "Vend Sans"');if(p!==place)return;
+  await document.fonts.load('700 100px "Chakra Petch"');if(p!==place)return;
   const a=art(s.dh),l=document.createElement('canvas');l.width=1600;l.height=s.h;const x=l.getContext('2d');x.imageSmoothingQuality='high';
   poly(x,s.path);if(!own){x.strokeStyle=inks[ink][1];x.lineWidth=3;x.stroke()}x.clip();
   for(const [A,c] of [[s.back],...s.p]){x.save();if(c){poly(x,c);x.clip()}x.transform(...A);x.drawImage(a,0,0);x.restore()}

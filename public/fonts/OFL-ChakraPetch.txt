@@ -1,10 +1,8 @@
-Vend Sans Square is Vend Sans 1.611 with its square lowercase letters (ss02) set as standard.
-
-Copyright 2025 The Vend Sans Project Authors (https://github.com/ktkm/Vend-Sans)
+Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

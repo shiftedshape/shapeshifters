@@ -1,4 +1,8 @@
-@font-face{font-family:"Vend Sans";src:url(/fonts/VendSans-square.woff2) format("woff2");font-weight:300 700;font-display:swap}
+/* 99%: same line lengths as the font before it */
+@font-face{font-family:"Chakra Petch";src:url(/fonts/ChakraPetch-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:99%}
+@font-face{font-family:"Chakra Petch";src:url(/fonts/ChakraPetch-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:99%}
+@font-face{font-family:"Chakra Petch";src:url(/fonts/ChakraPetch-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:99%}
+@font-face{font-family:"Chakra Petch";src:url(/fonts/ChakraPetch-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:99%}
 /* wide letters, so drawn a little smaller to keep every line on its place */
 @font-face{font-family:"Special Gothic Expanded";src:url(/fonts/SpecialGothicExpandedOne.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:80%}
 /* Shapeshifters – design tokens. Change these first. */
@@ -21,11 +25,11 @@
   --line:var(--w) solid var(--ink);
   --dots:radial-gradient(circle,var(--dot,var(--ink)) 1.15px,transparent 1.55px) 0 0/4px 4px;
   --hair:rgba(12,12,13,.16);
-  /* Vend Sans everywhere, with its square n, u, m and r (ss02, built into the font file). Savate stays only in the big home page title. */
-  --display:"Vend Sans","Helvetica Neue",sans-serif;
-  --heading:"Special Gothic Expanded","Vend Sans",sans-serif; /* one weight: always font-weight 400 */
+  /* Chakra Petch for all small text (weights 400, 500, 600, 700). Savate stays only in the big home page title. */
+  --display:"Chakra Petch","Helvetica Neue",sans-serif;
+  --heading:"Special Gothic Expanded","Chakra Petch",sans-serif; /* one weight: always font-weight 400 */
   --serif:"Instrument Serif",Georgia,serif;
-  --body:"Vend Sans","Helvetica Neue",sans-serif;
+  --body:"Chakra Petch","Helvetica Neue",sans-serif;
   --mono:"Space Mono",ui-monospace,monospace;
   --pad:clamp(16px,3.4vw,56px);
   --left:calc(var(--rail) + var(--pad));
@@ -165,7 +169,7 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #top>*{pointer-events:auto}
 #word{margin:0;font:600 25px/1 var(--display);letter-spacing:0;text-decoration:none}
 .hero{--node:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2l20 14-9 2-5 9z' fill='%23fff' stroke='%230c0c0d' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;position:relative;z-index:1;padding:clamp(28px,3vw,56px) var(--pad) 0 var(--left);cursor:var(--node),auto}
-.hero h1{font-family:"Savate","Vend Sans",sans-serif;font-size:9.85vw;font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.hero h1{font-family:"Savate","Chakra Petch",sans-serif;font-size:9.85vw;font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
 .hero .wd{display:inline-block;white-space:nowrap}
 .hero h1 svg{display:inline-block;fill:currentColor;overflow:visible}
 .hero h1 i{font-style:normal;position:relative;display:inline-block;line-height:1;vertical-align:baseline}
@@ -360,7 +364,7 @@ footer a:hover{color:var(--lime)}
 .buy h1{font-size:clamp(46px,5.3vw,96px);text-wrap:balance}
 .buy .lead{font-size:clamp(17px,1.35vw,20px);margin:22px 0 26px;max-width:42ch}
 .cost{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-.cost strong{padding-right:.05em;font:700 clamp(58px,5.4vw,92px)/.85 var(--display);letter-spacing:-.025em}
+.cost strong{flex:none;padding-right:.05em;font:700 clamp(58px,5.4vw,92px)/.85 var(--display);letter-spacing:-.025em}
 .cost span{max-width:19ch;font-size:16px;line-height:1.35}
 .btn.wide{width:100%;min-height:66px;font-size:21px}
 .buymsg:not(:empty){margin-top:16px}
