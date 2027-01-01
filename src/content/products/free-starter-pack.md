@@ -8,6 +8,7 @@ summary: Free · 1 FX script + 8 textures
 excerpt: >-
   One full Affinity script from Light Leak FX, eight hi-res textures and a
   one-page quick start. Try the quality before you buy a set.
+script: true
 free: true
 cover: /images/products/free-starter-pack/01.webp
 demoEmbed: true

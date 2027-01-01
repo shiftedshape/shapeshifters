@@ -51,10 +51,10 @@ export const liveSections = (Object.keys(sections) as SectionKey[]).filter(isSec
 
 export const categories = {
   // Graphics
-  effects: { section: 'graphics', nav: 'Effects & scripts', label: 'Effects & scripts', title: 'One click, printed look' },
+  effects: { section: 'graphics', nav: 'Effects', label: 'Effects', title: 'One click, printed look' },
   textures: { section: 'graphics', nav: 'Textures & overlays', label: 'Textures & overlays', title: 'Grit, grain and ink' },
   brushes: { section: 'graphics', nav: 'Brushes', label: 'Brushes', title: 'Mark-making that feels real' },
-  icons: { section: 'graphics', nav: 'Icons & vectors', label: 'Icons & vectors', title: 'Shapes you can build with' },
+  assets: { section: 'graphics', nav: 'Assets & vectors', label: 'Assets & vectors', title: 'Shapes you can build with' },
   // Templates
   social: { section: 'templates', nav: 'Social media', label: 'Social media templates', title: 'Post-ready in minutes' },
   brand: { section: 'templates', nav: 'Brand kits', label: 'Brand kits', title: 'A system, not just a logo' },

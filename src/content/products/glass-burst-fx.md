@@ -6,6 +6,7 @@ tools:
 collection: glass
 summary: "Scripts · 7 one-click effects"
 excerpt: "Seven Affinity scripts that put your photo behind glass: dotted, tiled, wavy, fluted, refracted and liquid glass, plus a scratches layer. Cover the whole photo or one side with a clean glass edge."
+script: true
 free: false
 color: white
 motif: dots

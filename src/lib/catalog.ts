@@ -63,14 +63,14 @@ export async function sectionTabs(section: SectionKey) {
 export const shopTabs = [
   { key: 'all', label: 'Everything', href: '/shop/' },
   { key: 'mockups', label: 'Mockups', href: '/mockups/' },
-  { key: 'effects', label: 'Scripts', href: '/graphics/effects/' },
+  { key: 'effects', label: 'Effects', href: '/graphics/effects/' },
   { key: 'textures', label: 'Textures', href: '/graphics/textures/' },
   { key: 'templates', label: 'Templates', href: '/templates/' },
 ];
 
 /** What the search looks through. */
 export const searchText = (p: Product) =>
-  [p.data.title, p.data.tagline, p.data.summary, p.data.excerpt, categories[p.data.category].label, sections[sectionOf(p)].label, p.data.collection, p.data.free ? 'free' : '', p.id === 'texture-bundle' ? 'bundle' : '', p.data.comingSoon ? 'soon' : '']
+  [p.data.title, p.data.tagline, p.data.summary, p.data.excerpt, categories[p.data.category].label, sections[sectionOf(p)].label, p.data.collection, p.data.free ? 'free' : '', p.data.script ? 'script scripts' : '', p.id === 'texture-bundle' ? 'bundle' : '', p.data.comingSoon ? 'soon' : '']
     .join(' ')
     .toLowerCase();
 

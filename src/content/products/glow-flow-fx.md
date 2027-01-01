@@ -6,6 +6,7 @@ tools:
 collection: none
 summary: "Scripts · 6 one-click effects"
 excerpt: "Six Affinity scripts for glow: bloom, dreamy Y2K, faded light, melted glow, star sparkles and sun haze. Each lands as its own Screen layer, made from your photo’s own light."
+script: true
 free: false
 color: lime
 motif: dots

@@ -15,6 +15,8 @@ const products = defineCollection({
     collection: z.enum([...collectionKeys, 'none']).default('none'),
     summary: z.string(),
     excerpt: z.string(),
+    // Has an Affinity script inside: the "Scripts" filter in the shop
+    script: z.boolean().default(false),
     free: z.boolean().default(false),
     color: swatch,
     motif: motif,

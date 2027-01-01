@@ -6,6 +6,7 @@ tools:
 collection: offset
 summary: "Scripts · 10 one-click effects"
 excerpt: "Ten Affinity scripts that turn any photo into print: riso duotone, halftone, photocopy, broken copier, 90s print, overprint, glitch, RGB split, film grain and texture overlay. Live preview, your original stays untouched."
+script: true
 free: false
 color: lime
 motif: dots

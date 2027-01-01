@@ -6,6 +6,7 @@ tools:
 collection: none
 summary: "Scripts · 7 one-click effects"
 excerpt: "Seven Affinity scripts for the acid, smeared and moody looks: acid colour maps, motion smears, echo ghosts, gloom, neon light and slit-scan stretches. Live preview, your original stays untouched."
+script: true
 free: false
 color: lilac
 motif: shapes

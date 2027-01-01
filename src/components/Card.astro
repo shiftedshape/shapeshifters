@@ -7,7 +7,7 @@ const d = product.data;
 const image = (big && d.cardImageBig) || d.cardImage || d.cover;
 ---
 
-<a class:list={[{ big, soon: d.comingSoon }]} href={`/products/${product.id}/`} data-search={searchText(product)}>
+<a class:list={[{ big, soon: d.comingSoon }]} href={`/products/${product.id}/`} data-search={searchText(product)} data-script={d.script ? '' : undefined}>
   <span class="ph"><img src={image} alt="" loading="lazy" /><span class="btn">{d.comingSoon ? 'Have a look' : 'Check it out'}</span></span>
   <div><b>{d.title}</b><strong>{priceLabel(product)}</strong>{d.tagline && <i>{d.tagline}</i>}<small>{d.summary.replace(/^[^·]*· /, '').replace(/^./, (c) => c.toUpperCase())}</small></div>
 </a>

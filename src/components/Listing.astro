@@ -14,6 +14,8 @@ interface Props {
 const { title, intro, products, tabs = [], active, search, lead } = Astro.props;
 const hasPicture = (p: Product) => Boolean(p.data.cardImage || p.data.cover);
 const shown = products.filter((p) => !p.data.comingSoon || hasPicture(p)).sort((a, b) => Number(b.id === lead) - Number(a.id === lead));
+// the Scripts filter only helps when some packs have a script and others don't
+const mixed = shown.some((p) => p.data.script) && shown.some((p) => !p.data.script);
 const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
 ---
 
@@ -27,7 +29,8 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
       <nav class="filters tabs" aria-label="Kinds of packs">
         {tabs.map((t) => t.soon ? <span>{t.label} <small>Soon</small></span> : <a href={t.href} aria-current={t.key === active ? 'page' : undefined}>{t.label}</a>)}
       </nav>
-      {search && <p id="count" role="status"></p>}
+      {(search || mixed) && <p id="count" role="status"></p>}
+      {mixed && <button type="button" class="only" id="only" aria-pressed="false">Scripts</button>}
     </div>
   )}
   <div class="goods" id="goods" data-search={search ? '' : undefined}>
@@ -45,20 +48,42 @@ const soon = products.filter((p) => p.data.comingSoon && !hasPicture(p));
   </section>
 )}
 
-{search && (
-  <script>
-    // search from the menu lands here as /shop/?q=halftone
-    const term = (new URLSearchParams(location.search).get('q') ?? '').trim().toLowerCase();
-    if (term) {
-      const cards = [...document.querySelectorAll<HTMLElement>('#goods [data-search]')];
-      let n = 0;
-      for (const c of cards) { c.hidden = !c.dataset.search!.includes(term); if (!c.hidden) n++; c.classList.remove('big'); }
-      document.querySelector<HTMLElement>('#goods .ask')!.hidden = true;
-      document.getElementById('goods')!.hidden = !n;
-      document.getElementById('none')!.hidden = n > 0;
-      document.getElementById('count')!.textContent = `${n} ${n === 1 ? 'pack' : 'packs'} for “${term}”`;
-      (document.getElementById('q') as HTMLInputElement).value = term;
-      document.getElementById('list')!.scrollIntoView();
+<script>
+  // Two ways to narrow the list, and they work together: a search from the menu (/shop/?q=halftone)
+  // and the Scripts button (?scripts). Both live in the address, so a filtered list can be shared.
+  const goods = document.getElementById('goods')!;
+  const only = document.getElementById('only');
+  const count = document.getElementById('count');
+  const none = document.getElementById('none');
+  const ask = goods.querySelector<HTMLElement>('.ask')!;
+  const cards = [...goods.querySelectorAll<HTMLElement>('a[data-search]')];
+  const big = goods.querySelector<HTMLElement>('.big');
+  const url = new URL(location.href);
+  const term = goods.dataset.search === undefined ? '' : (url.searchParams.get('q') ?? '').trim().toLowerCase();
+  let scripts = Boolean(only) && url.searchParams.has('scripts');
+  const show = () => {
+    let n = 0;
+    for (const c of cards) {
+      c.hidden = !c.dataset.search!.includes(term) || (scripts && c.dataset.script === undefined);
+      if (!c.hidden) n++;
     }
-  </script>
-)}
+    const narrowed = Boolean(term) || scripts;
+    big?.classList.toggle('big', !narrowed);
+    ask.hidden = narrowed;
+    goods.hidden = narrowed && !n;
+    if (none) none.hidden = !narrowed || n > 0;
+    only?.setAttribute('aria-pressed', String(scripts));
+    if (count) count.textContent = narrowed ? `${n} ${n === 1 ? 'pack' : 'packs'}${scripts ? ' with scripts' : ''}${term ? ` for “${term}”` : ''}` : '';
+  };
+  only?.addEventListener('click', () => {
+    scripts = !scripts;
+    if (scripts) url.searchParams.set('scripts', ''); else url.searchParams.delete('scripts');
+    history.replaceState(null, '', url.href.replace(/scripts=(?=&|#|$)/, 'scripts'));
+    show();
+  });
+  if (term || scripts) show();
+  if (term) {
+    (document.getElementById('q') as HTMLInputElement).value = term;
+    document.getElementById('list')!.scrollIntoView();
+  }
+</script>

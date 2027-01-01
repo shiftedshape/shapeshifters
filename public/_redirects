@@ -45,3 +45,7 @@
 /learn/carousel-that-keeps-its-system/   /learn/   302
 /learn/first-week-in-affinity/           /learn/   302
 /learn/riso-print-any-photo/             /learn/   302
+
+# Icons & vectors became Assets & vectors (January 2027)
+/graphics/icons    /graphics/assets/   301
+/graphics/icons/   /graphics/assets/   301

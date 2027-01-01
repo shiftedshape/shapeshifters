@@ -69,7 +69,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 #drawer{top:0;bottom:0;width:min(350px,calc(100vw - var(--rail)));display:flex;flex-direction:column;overflow:hidden auto}
 #drawer a{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;min-height:var(--rail);padding:0 24px;border-bottom:var(--line);text-decoration:none}
 #drawer b{font:600 29px/1 var(--display);letter-spacing:.005em}
-#drawer small{font-size:15px}
+#drawer small{font-size:15px;white-space:nowrap}
+#drawer .sub{min-height:50px;padding-left:46px}#drawer .sub b{font-size:20px}#drawer a:has(+.sub),#drawer .sub:has(+.sub){border-bottom:0}
 #drawer a:hover,#drawer a:focus-visible{background:var(--lime);color:var(--ink)}
 #drawer :focus-visible{outline-offset:-6px;outline-color:var(--ink)}
 #find{bottom:0;width:min(470px,calc(100vw - var(--rail)));border-top:var(--line);padding:22px}
@@ -486,6 +487,12 @@ body{min-height:100vh}
 .filters a:hover{background:var(--sand)}
 .filters a[aria-current]{background:var(--ink);color:var(--lime)}
 .filters>span{color:#6d6a62}
+/* the Scripts filter: shows only packs with an Affinity script inside */
+.only{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:var(--line);border-radius:99px;background:transparent;color:inherit;font:600 17px var(--body);cursor:pointer}
+.only::before{content:"";width:16px;height:16px;border:var(--line);border-radius:4px}
+.only:hover{background:var(--sand)}
+.only[aria-pressed=true]{background:var(--ink);color:var(--lime)}.only[aria-pressed=true]::before{background:var(--lime);border-color:var(--lime)}
+.bar #count{margin:0 0 0 auto}
 .goods .soon strong{color:var(--purple)}
 .goods .none-yet{grid-column:1/-1;padding:28px}
 .names.soon a{color:inherit}.names.soon a:hover{color:var(--purple)}
@@ -519,3 +526,4 @@ body{min-height:100vh}
 .fine{margin-top:22px;font-size:15px}
 @media(max-width:1000px){.tools{grid-template-columns:1fr 1fr}.thumbs.many{grid-template-columns:repeat(4,1fr)}.filters.tabs{flex-wrap:wrap;gap:8px}.filters.tabs>*,.filters.tabs>:is(a,span):is(:first-child,:last-child){border-radius:99px;padding:0 18px;margin:0}}
 @media(max-width:600px){.tools{grid-template-columns:1fr}.filters.tabs{display:flex}.inside div+div{padding-left:0;border-left:0;border-top:var(--line);margin-top:22px}}
+@media(max-width:600px){.bar:has(.only){flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:14px}.bar:has(.only) .filters{flex:1 0 100%}.bar:has(.only) #count{order:1;margin:0}}
