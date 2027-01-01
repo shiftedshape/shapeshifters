@@ -232,7 +232,7 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .goods .go{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:11px;border-radius:99px;background:var(--ink);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.7);transition:transform .2s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
 .goods a:is(:hover,:focus-visible) .go{opacity:1;transform:none}
 .goods a:hover img{transform:scale(1.03)}
-/* the card itself: one pencil stroke whose ends stay apart. Five drawings take turns, so neighbours differ (tools/card-sketch.py draws them). */
+/* the card itself: a pencil line with a thin second line along it, both closed. Five drawings take turns, so neighbours differ (tools/card-sketch.py draws them). */
 .goods a:not(.ask)::before{content:"";position:absolute;z-index:-1;inset:-6px;background:url(/design/sketch/card-1.svg) 0 0/100% 100%;pointer-events:none}
 .goods a:nth-child(5n+2)::before{background-image:url(/design/sketch/card-2.svg)}
 .goods a:nth-child(5n+3)::before{background-image:url(/design/sketch/card-3.svg)}
