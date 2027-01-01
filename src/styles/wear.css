@@ -1,38 +1,19 @@
-/* Wear: many small, different pieces of ink, cracks and folds on top of the paper, and torn edges around the dark fields.
-   Every piece is a mask, so one file works in any colour. The layouts are made with a script so no two sections look the same; move a piece by changing its position. */
+/* Wear: the ink stains are printed in one large sheet that repeats together with the paper (two by five paper tiles), so the ink follows the paper grain.
+   Made with stain.py. Dark fields get the same stains, faint and in paper colour. Torn edges around the dark fields are below. */
 :root{
-  --u:max(1px,.065vw); /* size of all pieces: grows along on wide screens */
-  --wear:#1f3f74; /* colour of the ink marks */
-  --b1:url(/design/wear/b1.webp);--b2:url(/design/wear/b2.webp);--b3:url(/design/wear/b3.webp);--b4:url(/design/wear/b4.webp);--b5:url(/design/wear/b5.webp);--b6:url(/design/wear/b6.webp);--c1:url(/design/wear/c1.webp);--c2:url(/design/wear/c2.webp);--c3:url(/design/wear/c3.webp);--c4:url(/design/wear/c4.webp);--c5:url(/design/wear/c5.webp);--c6:url(/design/wear/c6.webp);--c7:url(/design/wear/c7.webp);--c8:url(/design/wear/c8.webp);--chip:url(/design/wear/chip.webp);--f1:url(/design/wear/f1.webp);--f2:url(/design/wear/f2.webp);--f3:url(/design/wear/f3.webp);--f4:url(/design/wear/f4.webp);--f5:url(/design/wear/f5.webp);--l1:url(/design/wear/l1.webp);--l2:url(/design/wear/l2.webp);--l3:url(/design/wear/l3.webp);--l4:url(/design/wear/l4.webp);--l5:url(/design/wear/l5.webp);--l6:url(/design/wear/l6.webp);--l7:url(/design/wear/l7.webp);--l8:url(/design/wear/l8.webp);--p1:url(/design/wear/p1.webp);--s1:url(/design/wear/s1.webp);
+  --ink-sheet:url(/design/ink-sheet.webp);--ink-w:max(1820px,100vw);
   /* the torn strips run over the full width; the heights keep their proportions */
   --tw:max(100vw,900px);--ha:calc(var(--tw)*0.0482);--hb:calc(var(--tw)*0.0496);--hc:calc(var(--tw)*0.0453);
 }
-:where(#hero,.band,footer){isolation:isolate}
-:where(#hero,.band,footer)::before{content:"";position:absolute;z-index:-1;inset:0 0 0 var(--rail);pointer-events:none;background:var(--wear);opacity:.5;mask:var(--bits);mask-repeat:no-repeat}
-
-/* light paper: blue ink */
-#hero{--bits:var(--b1) 75% calc(70px + 9.85vw)/calc(74*var(--u)),var(--l4) 8px 44%/calc(8*var(--u)),var(--c2) 95% calc(95px + 9.85vw)/calc(86*var(--u)),var(--c5) 57% calc(150px + 19vw)/calc(36*var(--u)),var(--l8) calc(100% - 12px) 57%/calc(9*var(--u)),var(--c7) 31% 24px/calc(43*var(--u)),var(--b4) -14px 97%/calc(43*var(--u)),var(--c8) 66% 99%/calc(88*var(--u))}
-.band{--bits:var(--l7) 17px 66.0%/calc(7*var(--u)),var(--l4) calc(100% - 19px) 91.4%/calc(7*var(--u)),var(--b5) 64.7% 79px/calc(61*var(--u)),var(--b1) calc(100% + 18px) 80.6%/calc(63*var(--u)),var(--c5) 24.8% 15.5%/calc(38*var(--u)),var(--c3) 52.0% 89.5%/calc(81*var(--u)),var(--c1) 60.8% 67.3%/calc(76*var(--u)),var(--c4) 90.9% 16.6%/calc(41*var(--u))}
-.band:nth-of-type(6n+1){--bits:var(--l8) 5px 28.7%/calc(11*var(--u)),var(--l6) calc(100% - 5px) 47.1%/calc(8*var(--u)),var(--b2) 63.8% 71px/calc(51*var(--u)),var(--b3) calc(100% + 18px) 91.6%/calc(51*var(--u)),var(--c6) 2.4% 17.1%/calc(17*var(--u)),var(--c8) 45.6% 86.4%/calc(68*var(--u)),var(--c2) 65.0% 22.0%/calc(82*var(--u)),var(--c7) 92.3% 34.1%/calc(47*var(--u))}
-.band:nth-of-type(6n+2){--bits:var(--l5) 16px 39.3%/calc(10*var(--u)),var(--l3) calc(100% - 13px) 75.3%/calc(13*var(--u)),var(--b4) 54.9% 76px/calc(45*var(--u)),var(--b6) -22px 79.6%/calc(54*var(--u)),var(--c5) 8.1% 76.2%/calc(32*var(--u)),var(--c3) 55.5% 67.8%/calc(55*var(--u)),var(--c1) 61.1% 78.5%/calc(84*var(--u)),var(--c4) 93.2% 11.3%/calc(41*var(--u))}
-.band:nth-of-type(6n+3){--bits:var(--l1) 17px 64.3%/calc(10*var(--u)),var(--l2) calc(100% - 10px) 83.4%/calc(13*var(--u)),var(--b5) 62.2% 42px/calc(60*var(--u)),var(--b1) -22px 96.6%/calc(77*var(--u)),var(--c6) 25.3% 81.3%/calc(15*var(--u)),var(--c8) 57.6% 6.1%/calc(68*var(--u)),var(--c2) 61.6% 24.3%/calc(90*var(--u)),var(--c7) 93.1% 47.8%/calc(37*var(--u))}
-.band:nth-of-type(6n+4){--bits:var(--l7) 15px 71.1%/calc(5*var(--u)),var(--l4) calc(100% - 20px) 23.2%/calc(9*var(--u)),var(--b2) 56.4% 73px/calc(67*var(--u)),var(--b3) -22px 76.4%/calc(57*var(--u)),var(--c5) 22.1% 33.9%/calc(32*var(--u)),var(--c3) 35.4% 23.8%/calc(70*var(--u)),var(--c1) 72.3% 69.1%/calc(82*var(--u)),var(--c4) 88.8% 6.2%/calc(33*var(--u))}
-.band:nth-of-type(6n+5){--bits:var(--l8) 6px 41.2%/calc(8*var(--u)),var(--l6) calc(100% - 22px) 70.4%/calc(11*var(--u)),var(--b4) 56.1% 74px/calc(52*var(--u)),var(--b6) calc(100% + 18px) 80.3%/calc(43*var(--u)),var(--c6) 28.0% 21.5%/calc(19*var(--u)),var(--c8) 47.1% 75.6%/calc(80*var(--u)),var(--c2) 72.7% 22.0%/calc(81*var(--u)),var(--c7) 86.4% 35.6%/calc(42*var(--u))}
-.band:nth-of-type(6n+6){--bits:var(--l5) 14px 74.3%/calc(14*var(--u)),var(--l3) calc(100% - 20px) 37.7%/calc(11*var(--u)),var(--b5) 54.8% 24px/calc(71*var(--u)),var(--b1) -22px 57.0%/calc(73*var(--u)),var(--c5) 15.7% 11.0%/calc(25*var(--u)),var(--c3) 52.0% 31.5%/calc(74*var(--u)),var(--c1) 69.7% 95.8%/calc(86*var(--u)),var(--c4) 91.9% 53.9%/calc(46*var(--u))}
-#plans{--bits:var(--s1) 64% 14px/calc(150*var(--u)),var(--p1) calc(100% - 4px) 38%/calc(38*var(--u)),var(--l2) 10px 66%/calc(12*var(--u)),var(--c4) 3% 97%/calc(57*var(--u)),var(--c7) 88% 99%/calc(51*var(--u)),var(--c1) 48% 98%/calc(96*var(--u)),var(--l5) calc(100% - 10px) 84%/calc(11*var(--u))}
-/* under a page header and on a product the content starts at once: marks only along the sides and in between */
-.shophead+.band{--bits:var(--l1) 19px 76.4%/calc(11*var(--u)),var(--l2) calc(100% - 11px) 60.4%/calc(13*var(--u)),var(--b2) -22px 64.4%/calc(58*var(--u)),var(--c6) 10.6% 30.3%/calc(16*var(--u)),var(--c8) 43.7% 27.6%/calc(76*var(--u)),var(--c2) 76.7% 12.5%/calc(73*var(--u)),var(--c7) 84.6% 7.4%/calc(48*var(--u))}
-.band.product{--bits:var(--l7) 12px 75.6%/calc(5*var(--u)),var(--l4) calc(100% - 12px) 34.4%/calc(9*var(--u)),var(--b3) calc(100% + 18px) 96.8%/calc(59*var(--u)),var(--c5) 9.7% 5.9%/calc(26*var(--u)),var(--c3) 35.3% 45.8%/calc(79*var(--u)),var(--c1) 61.7% 25.5%/calc(105*var(--u)),var(--c4) 97.4% 67.8%/calc(34*var(--u))}
-/* colour fields: the same kind of marks in black */
-.band:is(.lime,.sand,.purple)::before{background:var(--ink);opacity:.42}
-.band:is(.lime,.purple){--bits:var(--c2) 72% 26px/calc(96*var(--u)),var(--l6) calc(100% - 9px) 70%/calc(9*var(--u)),var(--b3) 62% 97%/calc(54*var(--u)),var(--c6) 97% 96%/calc(24*var(--u)),var(--c4) 40% 97%/calc(47*var(--u)),var(--l7) 9px 34%/calc(5*var(--u))}
-.band.sand{--bits:var(--b2) 15% 88%/calc(64*var(--u)),var(--p1) 3% 97%/calc(34*var(--u)),var(--l3) calc(100% - 9px) 16%/calc(11*var(--u)),var(--c3) 52% 99%/calc(74*var(--u)),var(--c5) 78% 3%/calc(36*var(--u)),var(--l1) 10px 52%/calc(8*var(--u)),var(--c8) 34% 2%/calc(88*var(--u))}
-/* dark fields: short folds and small chips, in paper colour */
-.dark::before{background:var(--paper);opacity:.45}
-.band.dark{--bits:var(--f2) 72% 22%/calc(23*var(--u)),var(--f4) calc(100% + 6px) 88%/calc(31*var(--u)),var(--f5) 34% 94%/calc(168*var(--u)),var(--c5) 58% 9%/calc(36*var(--u))}
-.band.dark.shophead{--bits:var(--f3) 100% 62%/calc(177*var(--u)),var(--f2) 70% 6%/calc(21*var(--u)),var(--chip) 84% -2px/calc(59*var(--u)),var(--c7) 56% 82%/calc(49*var(--u))}
-#join{--bits:var(--f1) calc(100% - 14px) 34%/calc(43*var(--u)),var(--f5) 42% 96%/calc(168*var(--u)),var(--c4) 52% 24%/calc(47*var(--u)),var(--l5) 12px 70%/calc(11*var(--u))}
-footer.dark{--bits:var(--f4) 97% 86%/calc(27*var(--u)),var(--c8) 30% 12%/calc(99*var(--u))}
+body{background:var(--ink-sheet) 0 0/var(--ink-w),var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+/* colour fields: the same print, each from another part of the sheet */
+:is(.lime,.purple,.sand):not(.btn,.buybar){background-image:var(--ink-sheet),url(/design/paper.jpg);background-size:var(--ink-w),910px;background-position:var(--ink-at,-420px -900px),0 0;background-blend-mode:multiply}
+.purple{--ink-at:-910px -1665px}.sand{--ink-at:-300px -2220px}
+/* dark fields: the stains as light wear */
+.band{isolation:isolate}
+.dark:is(.band,footer){isolation:isolate}
+.dark:is(.band,footer)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--paper);opacity:.3;mask:var(--ink-sheet) var(--ink-at,-640px -1110px)/var(--ink-w)}
+.dark.shophead{--ink-at:-200px -1900px}#join{--ink-at:-1000px -420px}footer.dark{--ink-at:-1000px -1100px}
 
 /* torn edges. The dark sheet itself is cut along a real tear, so the background you see next to it is the page itself. The white paper edge lies on top (::after). */
 .band.dark{z-index:1;--top:url(/design/wear/ta-mask.webp);--topl:url(/design/wear/ta-lip.webp);--ht:var(--ha);--hu:var(--hb);
@@ -51,7 +32,7 @@ footer.dark{--bits:var(--f4) 97% 86%/calc(27*var(--u)),var(--c8) 30% 12%/calc(99
 .band.dark.shophead{padding-bottom:calc(var(--hb) + 22px)}
 main>.band:last-child:not(.dark){padding-bottom:max(clamp(56px,8vw,120px),var(--hc) + 36px)}
 
+/* phones: a narrow sheet with smaller stains */
 @media(max-width:760px){
-  :root{--u:.75px}
-  #hero{--bits:var(--b1) calc(100% + 14px) 330px/calc(67*var(--u)),var(--l4) 4px 40%/calc(7*var(--u)),var(--c7) 96% 545px/calc(49*var(--u)),var(--c8) 20% 99%/calc(88*var(--u)),var(--l8) calc(100% - 5px) 22%/calc(8*var(--u))}
+  :root{--ink-sheet:url(/design/ink-sheet-m.webp);--ink-w:455px}
 }
