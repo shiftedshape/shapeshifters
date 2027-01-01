@@ -23,16 +23,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'cards', label: 'Cards', options: [['now', 'Now'], ['a', 'A'], ['b', 'B'], ['c', 'C'], ['d', 'D']] },
-  { key: 'hover', label: 'Card hover', options: [['none', 'None'], ['arrow', 'Arrow'], ['button', 'Button']] },
+  { key: 'blocks', label: 'Home categories', options: [['a', 'Current'], ['b', 'Calmer']] },
+  { key: 'cards', label: 'Product cards', options: [['beige', 'Beige'], ['sketch', 'Sketch'], ['line', 'Line']] },
 ];
-// Product cards: the live site has no attribute and keeps the current card until one is chosen.
-const cards = isPreview ? 'b' : undefined;
-const hover = isPreview ? 'none' : undefined;
 ---
 
 <!doctype html>
-<html lang="en" data-cards={cards} data-hover={hover}>
+<html lang="en" data-blocks="a" data-cards="beige">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
