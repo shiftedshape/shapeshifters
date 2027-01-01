@@ -15,7 +15,6 @@
     "@fontsource/monoton": "^6.0.0",
     "@fontsource/pixelify-sans": "^6.0.0",
     "@fontsource/savate": "^6.0.1",
-    "@fontsource/space-mono": "^6.0.1",
     "@fontsource/unifrakturcook": "^6.0.0",
     "@polar-sh/checkout": "^0.6.0",
     "astro": "^7.4.13"

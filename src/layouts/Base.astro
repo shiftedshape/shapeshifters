@@ -1,7 +1,6 @@
 ---
 import '@fontsource/savate/800.css';
 import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource/space-mono/700.css';
 import '../styles/site.css';
 import '../styles/wear.css';
 import Shapes from '../components/Shapes.astro';
@@ -23,11 +22,13 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
-const tryouts: { key: string; label: string; options: [string, string][] }[] = [];
+const tryouts: { key: string; label: string; options: [string, string][] }[] = [
+  { key: 'bar', label: 'Menu bar', options: [['green', 'A Green, moves along'], ['clear', 'B See-through']] },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bar="green">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -11,8 +11,17 @@ body{background:url(/design/ink-side.webp) 100% 0/182px repeat-y,var(--ink-sheet
 .band:is(.lime,.purple,.sand)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--ink-sheet) var(--ink-at,-700px -420px)/var(--ink-w);mix-blend-mode:multiply;opacity:.85}
 .band.sand::before{opacity:.5}
 .band.purple{--ink-at:-910px -1400px}.band.sand{--ink-at:-300px -600px}
-/* the menu bar has its own smudge */
-#rail{background-image:url(/design/ink-rail.webp),url(/design/paper.jpg);background-size:100px,910px;background-position:0 0,0 0;background-repeat:no-repeat,repeat;background-blend-mode:multiply}
+/* the menu bar: the icons stay in place, the background behind them belongs to the page and scrolls along. Stains run on from the paper into the bar. */
+body{position:relative}
+#rail{background:none}
+body::before{content:"";position:absolute;z-index:19;left:0;top:0;width:var(--rail);height:100%;pointer-events:none;background:var(--ink-sheet) 0 0/var(--ink-w),var(--lime) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
+/* B: no bar colour at all. The icons turn light on dark by themselves. */
+[data-bar=clear] body:not(:has(#drawer.open))::before{display:none}
+[data-bar=clear] body:not(:has(#drawer.open)) #rail{--line:var(--w) solid #fff;mix-blend-mode:difference}
+[data-bar=clear] body:not(:has(#drawer.open)) #rail .s svg{fill:#fff}
+[data-bar=clear] body:not(:has(#drawer.open)) #rail nav svg{stroke:#fff}
+[data-bar=clear] body:not(:has(#drawer.open)) #rail nav a.on::before{background:#fff}
+[data-bar=clear] body:not(:has(#drawer.open)) #menu svg{filter:invert(1)}
 
 /* torn edges. The dark sheet itself is cut along a real tear, so the background you see next to it is the page itself. The white paper edge lies on top (::after). */
 .band.dark{z-index:1;--top:url(/design/wear/ta-mask.webp);--topl:url(/design/wear/ta-lip.webp);--ht:var(--ha);--hu:var(--hb);
