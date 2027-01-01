@@ -15,13 +15,8 @@ const { groups } = Astro.props;
 </div>
 
 <style is:inline>
-  /* A is in site.css. B: the same sheet smaller. C: a layer of paper colour over A. */
-  [data-paper=small]{--sheet-w:1080px;--sheet-x:calc(73vw - var(--sheet-w)*.722);--sheet-y:-270px}
-  [data-paper=cream]{--veil:rgba(246,244,238,.5)}
-  [data-paper=first]{--sheet:url(/design/sheet.webp);--sheet-w:max(1750px,106vw);--sheet-x:calc(73vw - var(--sheet-w)*.664);--sheet-y:0px}
-  @media(max-width:760px){[data-paper=small]{--sheet-w:720px;--sheet-x:-150px}[data-paper=first]{--sheet:url(/design/sheet-m.webp);--sheet-w:1100px;--sheet-x:-262px}}
-  [data-paper=old]{--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px;--sheet-y:0px}
-  [data-paper=old] .dark{background:#111 url(/design/dark.jpg) 0 0/910px;background-blend-mode:normal}
+  :is([data-paper=old],[data-paper=mix]){--sheet:url(/design/paper.jpg);--sheet-w:910px;--sheet-x:0px;--sheet-y:0px}
+  :is([data-paper=old],[data-paper=mix]) .dark{background:#111 url(/design/dark.jpg) 0 0/910px;background-blend-mode:normal}
   #compare{max-width:min(560px,calc(100vw - var(--rail) - 24px));letter-spacing:0;font-family:system-ui,sans-serif}
   #compare p{flex-wrap:wrap}#compare b{min-width:58px}#compare button{letter-spacing:0;font-family:inherit;white-space:nowrap;flex:none}
   @media(max-width:760px){#compare p{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#compare b{position:sticky;left:0;background:var(--ink)}}
