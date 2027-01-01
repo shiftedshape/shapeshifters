@@ -37,7 +37,7 @@ npm run build    # outputs to dist/
 - `/collections/offset/`, `/collections/detach/`, `/collections/glass/` collections
 - `/products/<file-name>/` product pages
 - `/learn/` with `/learn/tutorials/`, `/learn/cheat-sheets/`, `/learn/tips/` and `/learn/tools/`; lessons at `/learn/<file-name>/`
-- `/license/`, `/thanks/`, `404`
+- `/license/`, `/thanks/` (after signing up), `/welcome/` (after confirming by email), `/start/` (after paying for All-access), `404`
 
 ### Structure
 
@@ -121,6 +121,19 @@ The form sends which button people used in the Kit custom field `interest`. Crea
 Kit, or the answer is not kept. For All-access it also says `yearly` or `monthly`, whichever the switch
 above the plans showed.
 
+A button (`.btn`) opens this same form on the spot, in its own place. Text links go to the form at the
+bottom of the page. What people see: sign up → `/thanks/` ("Almost in", check your email) → the button
+in Kit's email → `/welcome/`, which starts the download and says so.
+
+## Free Starter Pack (the zip)
+
+The zip is too big for the website itself (Cloudflare Pages allows 25 MB per file), so it is attached to
+the GitHub release **starter-pack** of this repository. To swap it: open the release, choose Edit, remove
+the old zip, add the new one under the same name (`shapeshifters-free-starter-pack.zip`) and save. The
+address stays the same. Did the size change? Update it in Site settings → Free Starter Pack download. Did
+the contents change? Also update the texts in `free-starter-pack.md`, `Footer.astro`, `welcome.astro` and
+the home page.
+
 ## Before/after sliders
 
 A gallery image can have a **Before image (optional)**: the same photo without the effect. The
@@ -162,13 +175,13 @@ Until a link is filled in, the buy button reads "Checkout coming soon" and does 
 
 **Sandbox vs live.** Polar's sandbox and production are separate accounts. Test with sandbox links and Stripe's test card `4242 4242 4242 4242`; at launch, recreate the products in production and swap in the live links.
 
-For the all-access pass later: create a subscription product in Polar, paste its checkout link under Site settings → All-access, and switch **Live** on.
+**All-access.** Create four subscription products in Polar: yearly and monthly, for one person and for teams. Give each a checkout link with the success address `https://shapeshifters.supply/start/` and paste the links under Site settings → Pricing plans → Polar checkout link. Each button changes from the waitlist to the checkout as soon as its link is there, and "Coming soon" goes away. `/start/` is the "Let's create." page people see after paying; check that its text matches what Polar's email gives them.
 
 ## Forms
 
 Both forms are connected in **Site settings → Forms**. While those fields are empty they fall back to Netlify Forms, which only works on Netlify.
 
-- **Newsletter → Kit.** In Kit, create a form (Grow → Landing pages & forms), open it, and copy the number from its embed code (`app.kit.com/forms/1234567/subscriptions` → `1234567`) into **Kit form ID**. In the form's settings, set *After subscribing* to redirect to `https://shapeshifters.supply/thanks/`, and use Kit's incentive email to send the Free Starter Pack.
+- **Newsletter → Kit.** In Kit, create a form (Grow → Landing pages & forms), open it, and copy the number from its embed code (`app.kit.com/forms/1234567/subscriptions` → `1234567`) into **Kit form ID**. In the form's settings, set *After subscribing* to redirect to `https://shapeshifters.supply/thanks/`, and set *After confirming redirect to* in the confirmation email to the URL `https://shapeshifters.supply/welcome/` (not to a file).
 - **Tool suggestions → Web3Forms.** Get a free access key at web3forms.com for the email address that should receive suggestions, and paste it into **Web3Forms access key**. Visitors land on `/thanks/` after sending.
 
 Response headers (caching, security) live in `public/_headers`, which Cloudflare Pages reads.

@@ -1,11 +1,13 @@
 ---
+// Right after signing up (Kit: After subscribing → redirect). People still have to confirm by email.
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Thanks" noindex>
-  <section class="band lime abouthead">
-    <h1>You’re <em>in.</em></h1>
-    <p class="fine">Check your inbox. Nothing there in a few minutes? Look in your spam folder.</p>
+<Base title="Check your email" noindex>
+  <section class="band lime abouthead after">
+    <h1>Almost <em>in.</em></h1>
+    <p>We’ve sent you an email. Click the button in it to confirm, and your free Starter Pack starts downloading.</p>
+    <p class="fine">Nothing there in a few minutes? Look in your spam folder, or <a href="mailto:hello@shapeshifters.supply?subject=No%20confirmation%20email">email us</a>.</p>
     <a class="btn more" href="/shop/">Browse the supply</a>
   </section>
 </Base>

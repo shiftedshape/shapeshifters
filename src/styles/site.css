@@ -251,6 +251,7 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .why p.big{font:500 clamp(30px,4.9vw,76px)/1.02 var(--display);letter-spacing:-.012em;max-width:19ch}
 .why em{font-size:1em}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,3vw,48px);margin-top:clamp(40px,6vw,88px)}
+.rules.three{grid-template-columns:repeat(3,1fr);margin:0}
 .rules h3{margin-bottom:10px}
 .why .btn{margin-top:40px}
 
@@ -297,11 +298,20 @@ summary::after{content:"+"}details[open] summary::after{content:"–"}
 details p{padding:0 0 24px;max-width:62ch}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .seal{justify-self:center;width:min(100%,clamp(220px,27vw,430px));color:var(--lime);transform:rotate(-11deg)}
-.join form{display:flex;border:var(--line);border-radius:99px;overflow:hidden;margin:28px 0 12px;background:#fff;color:var(--ink)}
-.join input{flex:1;border:0;background:none;padding:0 18px 0 28px;height:62px;font-size:17px}
-.join form .btn{border-radius:0;border-left:var(--line);min-height:62px;transform:none}
-.join form .btn::before{border:0}
-.join form .btn::after{display:none}
+.join form{margin:28px 0 12px}
+:is(.join,.quick) form{display:flex;border:var(--line);border-radius:99px;overflow:hidden;background:#fff;color:var(--ink)}
+:is(.join,.quick) input{flex:1;min-width:0;border:0;background:none;padding:0 18px 0 28px;height:62px;font-size:17px}
+:is(.join,.quick) form .btn{border-radius:0;border-left:var(--line);min-height:62px;transform:none}
+:is(.join,.quick) form .btn::before{border:0}
+:is(.join,.quick) form .btn::after{display:none}
+/* the same form, opened in the place of a button */
+.quick{container-type:inline-size;width:100%}
+.quick form:focus-within{outline:3px solid var(--purple);outline-offset:3px}
+.quick :is(input,.btn):focus-visible{outline:0}
+.quick input{height:56px;padding-left:24px}
+.quick form .btn{min-height:56px;padding-inline:22px;width:auto;font-size:17px}
+.quick p{margin:14px 0 0;max-width:52ch;font-size:16px}
+@container(max-width:430px){.quick form{flex-direction:column;border-radius:30px}.quick input{flex:none}.quick form .btn{border-left:0;border-top:var(--line)}}
 .join h2{margin-bottom:20px}
 .join p{max-width:44ch}
 
@@ -314,6 +324,16 @@ footer a:hover{color:var(--lime)}
 /* about */
 .abouthead{padding-top:clamp(40px,6vw,90px)}
 .abouthead h1{max-width:9ch}
+.after p{max-width:46ch;margin:20px 0 0;font-size:20px}
+.after p.fine{max-width:64ch;font-size:16px}
+.after h1{max-width:none;white-space:nowrap}
+.after h1 em{display:inline}
+/* they just signed up, so no second sign-up form on these pages */
+body:has(.after) :is(#join,a[href="#join"]){display:none}
+.after .state{font-size:clamp(24px,2.2vw,32px);line-height:1.2}
+.after .state b{font-weight:600}
+.after .state+p{margin-top:8px}
+.after .file{overflow-wrap:anywhere;font-weight:600}
 .abouthead h1 em{margin-left:0;color:inherit}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>div{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) var(--left);display:grid;gap:20px;align-content:center}
@@ -496,7 +516,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   .stamp{display:none}.faq svg{width:130px;margin-top:18px}
   .hero{padding-top:30px}.hero h1{font-size:14.7vw}.hero .wd{display:block}
   h1 em{margin-left:0}
-  .goods,.goods.three,.plans,.rules,.duo,footer .cols{grid-template-columns:1fr}
+  .goods,.goods.three,.plans,.rules,.rules.three,.duo,footer .cols{grid-template-columns:1fr}
   .goods .big{grid-column:auto;grid-row:auto}.goods .big .ph{min-height:62vw}.goods .ask{min-height:190px}
   .bar{flex-direction:column;align-items:stretch}.filters button,.filters button:is(:first-child,:last-child){padding:0 6px;font-size:16px;white-space:nowrap}
   .how ol{grid-template-columns:1fr}

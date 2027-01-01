@@ -9,6 +9,10 @@
   "forms": {
     "kitFormId": "10252980"
   },
+  "starterPack": {
+    "url": "https://github.com/shiftedshape/shapeshifters/releases/download/starter-pack/shapeshifters-free-starter-pack.zip",
+    "size": "62 MB"
+  },
   "plans": [
     {
       "name": "All-access",
@@ -16,16 +20,19 @@
         "price": "€7",
         "bill": "€84 billed once a year.",
         "who": "For one person.",
-        "deal": "<b>Launch price</b> The first 100 members keep it for as long as they stay. After that it’s €11 a month, €132 billed once a year."
+        "deal": "<b>Launch price</b> The first 100 members keep it for as long as they stay. After that it’s €11 a month, €132 billed once a year.",
+        "checkoutUrl": ""
       },
       "monthly": {
         "price": "€19",
         "bill": "Billed every month. Stop any month.",
         "who": "For one person.",
-        "deal": "<b>Yearly is €7 a month</b> That’s the launch price for the first 100 members, €84 billed once a year."
+        "deal": "<b>Yearly is €7 a month</b> That’s the launch price for the first 100 members, €84 billed once a year.",
+        "checkoutUrl": ""
       },
       "cta": "Join the waitlist",
-      "note": "Coming soon.",
+      "buy": "Subscribe",
+      "note": "",
       "features": [
         "The whole growing library",
         "New drops every month",
@@ -39,16 +46,19 @@
         "price": "€21",
         "bill": "€252 billed once a year.",
         "who": "For up to 5 people, less than €5 a person each month.",
-        "deal": ""
+        "deal": "",
+        "checkoutUrl": ""
       },
       "monthly": {
         "price": "€49",
         "bill": "Billed every month. Stop any month.",
         "who": "For up to 5 people, less than €10 a person each month.",
-        "deal": ""
+        "deal": "",
+        "checkoutUrl": ""
       },
       "cta": "Join the team waitlist",
-      "note": "Coming soon. Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>",
+      "buy": "Subscribe",
+      "note": "Bigger team? <a href=\"mailto:hello@shapeshifters.supply?subject=All-access%20for%20a%20bigger%20team\">Email us</a>",
       "features": [
         "Everything in All-access",
         "Up to 5 people in one business",

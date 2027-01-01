@@ -6,9 +6,11 @@ import '@fontsource/chango/400.css';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Search from '../components/Search.astro';
+import PolarEmbed from '../components/PolarEmbed.astro';
 import site from '../data/site.json';
 import { getProducts } from '../lib/catalog';
 
+const pays = ['yearly', 'monthly'] as const;
 const live = await getProducts((p) => !p.data.comingSoon);
 // The categories; a row without a picture shows small, two beside each other
 const rows = [
@@ -93,7 +95,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
           <div>
             <h3>{p.name}</h3>
             <div class="swap">
-              {(['yearly', 'monthly'] as const).map((k) => (
+              {pays.map((k) => (
                 <div class={k}>
                   <div class="price">{p[k].price}<span>a month</span></div>
                   <p class="bill"><b>{p[k].bill}</b><br />{p[k].who}</p>
@@ -102,8 +104,20 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
               ))}
             </div>
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-            <a class="btn" href="#join" data-join="waitlist" data-pack={p.name}>{p.cta}</a>
-            <p class="note" set:html={p.note} />
+            {/* No checkout links yet: one waitlist button. With a link, that way of paying gets its own buy button. */}
+            <div class="swap">
+              {(p.yearly.checkoutUrl || p.monthly.checkoutUrl ? pays : ([''] as const)).map((k) => {
+                const url = k && p[k].checkoutUrl;
+                return (
+                  <div class={k}>
+                    {url
+                      ? <a class="btn" href={url} aria-label={`${p.buy}: ${p.name}`} data-polar-checkout={site.checkoutOverlay ? '' : undefined}>{p.buy}</a>
+                      : <a class="btn" href="#join" data-join="waitlist" data-pack={p.name}>{p.cta}</a>}
+                    <p class="note">{!url ? 'Coming soon. ' : !p.note && 'Secure checkout with Polar.'}<Fragment set:html={p.note} /></p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ))
       }
@@ -117,6 +131,7 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
     </div></div>
   </section>
 
+  {site.plans.some((p) => p.yearly.checkoutUrl || p.monthly.checkoutUrl) && <PolarEmbed />}
 </Base>
 
 <script>

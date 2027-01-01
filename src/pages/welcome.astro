@@ -1,0 +1,42 @@
+---
+// After the button in the confirmation email (Kit: After confirming redirect to → this page).
+// The file itself: see "Free Starter Pack" in the README.
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const { url, size } = site.starterPack;
+const file = url.split('/').pop();
+---
+
+<Base title="Your Starter Pack" noindex>
+  <section class="band lime abouthead after" id="welcome">
+    <h1>You’re <em>in.</em></h1>
+    <p class="state"><b class="going" hidden>Your Starter Pack is downloading.</b><b class="ready">Your Starter Pack is ready.</b></p>
+    <p class="going" hidden>Look for <span class="file">{file}</span> in your Downloads folder. It’s {size}, so give it a moment.</p>
+    <p class="ready">It’s {size} and made for Affinity on your computer, so download it there.</p>
+    <a class="btn more" id="pack" href={url}><span class="going" hidden>Download it again</span><span class="ready">Download the pack</span></a>
+    <p class="fine">Signed up for a waitlist too? Your seat is saved. We’ll email you when it opens.</p>
+  </section>
+  <section class="band">
+    <div class="head"><h2>Open it. <em>Break it.</em></h2></div>
+    <div class="rules three">
+      <div><h3>Unzip it</h3><p>Double-click the zip. You get one effect script, eight textures and a one-page quick start.</p></div>
+      <div><h3>Add the script</h3><p>Double-click the script file and Affinity adds it to the Scripts panel.</p></div>
+      <div><h3>Drop in a texture</h3><p>Place one over your photo and try the Screen or Multiply blend mode.</p></div>
+    </div>
+    <a class="btn more" href="/shop/">See what else there is</a>
+  </section>
+</Base>
+
+<script>
+  // On a computer the download starts by itself, once per visit. On a phone it waits for the button.
+  const pack = document.getElementById('pack') as HTMLAnchorElement;
+  const going = () => {
+    document.querySelectorAll<HTMLElement>('#welcome .going').forEach((e) => (e.hidden = false));
+    document.querySelectorAll<HTMLElement>('#welcome .ready').forEach((e) => (e.hidden = true));
+  };
+  pack.addEventListener('click', going);
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !sessionStorage.getItem('pack')) {
+    sessionStorage.setItem('pack', '1');
+    setTimeout(() => pack.click(), 600);
+  }
+</script>
