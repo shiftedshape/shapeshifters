@@ -513,6 +513,7 @@ body{min-height:100vh}
 .goods .none-yet{grid-column:1/-1;padding:28px}
 .names.soon a{color:inherit}.names.soon a:hover{color:var(--purple)}
 .buybar .btn{flex:none}
+.deal small{display:block;margin-top:6px;font-size:14px}
 .buy .shut{font-size:16px;margin-top:16px}.buy .shut[hidden]{display:none}
 .opts{border:0;margin:0 0 20px;padding:0;display:grid}
 .opts legend{padding:0;margin-bottom:10px;font-weight:700}
