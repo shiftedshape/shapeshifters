@@ -216,21 +216,25 @@ h1 em{display:block;color:var(--purple);font-size:1.2em;line-height:.86;margin-l
 .filters button:first-child{border-radius:99px 0 0 99px;padding-left:26px}.filters button:last-child{border-radius:0 99px 99px 0;padding-right:26px}
 .filters button:hover{background:var(--sand)}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
-.goods{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--line);border-left:var(--line)}
-.goods a{border-right:var(--line);border-bottom:var(--line);text-decoration:none;display:flex;flex-direction:column;background:var(--paper) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply}
-.goods img{width:100%;aspect-ratio:1.18;object-fit:cover;border-bottom:var(--line)}
-.goods div{padding:16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;flex:1;align-content:start}
+.goods{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.3vw,20px)}
+.goods a{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:10px;border-radius:28px;text-decoration:none}
+.goods img{width:100%;aspect-ratio:1.18;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.goods div{padding:14px 8px 8px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;flex:1;align-content:start}
 .goods b{font:600 25px/1.1 var(--display);letter-spacing:.002em}
 .goods strong{font:700 16px/1.4 var(--mono)}
-.goods small{font-size:15px;grid-column:1/-1}
 .goods i{grid-column:1/-1;font:italic 400 23px/1.15 "Instrument Serif",serif;color:var(--purple)}.goods .big i{font-size:clamp(26px,2.4vw,36px)}
 .buy .tag{font:italic 400 clamp(26px,2.2vw,34px)/1.1 "Instrument Serif",serif;color:var(--purple);margin-top:22px}.buy .tag+.lead{margin-top:10px}
-.goods .ph{position:relative;overflow:hidden;border-bottom:var(--line);display:block;padding:0}
-.goods .ph img{border:0;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
-.goods .btn{position:absolute;left:50%;bottom:22px;margin-left:-82px;width:164px;min-height:50px;padding:8px 12px;--bg:var(--lime);color:var(--ink);opacity:0;transform:translateY(16px);transition:transform .22s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
-.goods a:is(:hover,:focus-visible) .btn{opacity:1;transform:none}
-.goods a:hover img{transform:scale(1.05)}
-.goods a:focus-visible{outline-offset:-3px}
+.goods .ph{position:relative;isolation:isolate;overflow:hidden;display:block;border-radius:20px}
+.goods .go{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:11px;border-radius:99px;background:var(--ink);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.7);transition:transform .2s cubic-bezier(.3,.7,.4,1.4),opacity .15s}
+.goods a:is(:hover,:focus-visible) .go{opacity:1;transform:none}
+.goods a:hover img{transform:scale(1.03)}
+/* the card itself: one pencil stroke whose ends stay apart. Five drawings take turns, so neighbours differ (tools/card-sketch.py draws them). */
+.goods a:not(.ask)::before{content:"";position:absolute;z-index:-1;inset:-6px;background:url(/design/sketch/card-1.svg) 0 0/100% 100%;pointer-events:none}
+.goods a:nth-child(5n+2)::before{background-image:url(/design/sketch/card-2.svg)}
+.goods a:nth-child(5n+3)::before{background-image:url(/design/sketch/card-3.svg)}
+.goods a:nth-child(5n+4)::before{background-image:url(/design/sketch/card-4.svg)}
+.goods a:nth-child(5n)::before{background-image:url(/design/sketch/card-5.svg)}
+.goods a.big::before{background-image:url(/design/sketch/card-big.svg)}
 #none{padding:28px;border:var(--line)}
 
 /* why */
@@ -306,7 +310,8 @@ footer a:hover{color:var(--lime)}
 .goods .big{grid-column:span 2;grid-row:span 2}
 .goods .big .ph{flex:1}.goods .big .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .goods .big div{flex:none}.goods .big b{font-size:clamp(30px,2.9vw,46px)}.goods .big strong{font-size:22px}
-.goods .ask{grid-column:1/-1;min-height:clamp(170px,15vw,240px);justify-content:flex-end;gap:8px;padding:18px;background-color:var(--violet);color:#fff}
+.goods .ask{grid-column:1/-1;min-height:clamp(170px,15vw,240px);justify-content:flex-end;gap:8px;padding:clamp(18px,2vw,30px);background:var(--violet) url(/design/paper.jpg) 0 0/910px;background-blend-mode:multiply;color:#fff}
+.goods .ask small{font-size:15px}
 .goods .ask b{font-size:clamp(28px,2.8vw,44px);line-height:1}
 .goods .ask:hover{background-color:var(--purple)}
 .goods.three{grid-template-columns:repeat(3,1fr)}
@@ -486,7 +491,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   .join input{flex:none}
 }
 /* no hover on touch screens, so show the colour and the button right away */
-@media(hover:none){.canhover{display:none}.cantap{display:inline}#supply img{filter:none}.goods .btn{display:none}}
+@media(hover:none){.canhover{display:none}.cantap{display:inline}#supply img{filter:none}.goods .go{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 
@@ -540,3 +545,6 @@ body{min-height:100vh}
 .fine{margin-top:22px;font-size:15px}
 @media(max-width:1000px){.tools{grid-template-columns:1fr 1fr}.thumbs.many{grid-template-columns:repeat(4,1fr)}.filters.tabs{flex-wrap:wrap;gap:8px}.filters.tabs>*,.filters.tabs>:is(a,span):is(:first-child,:last-child){border-radius:99px;padding:0 18px;margin:0}}
 @media(max-width:600px){.tools{grid-template-columns:1fr}.filters.tabs{display:flex}}
+
+@media(max-width:600px){.tools{grid-template-columns:1fr}.filters.tabs{display:flex}.inside div+div{padding-left:0;border-left:0;border-top:var(--line);margin-top:22px}}
+
