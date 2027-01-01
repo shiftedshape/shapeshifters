@@ -82,25 +82,23 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
   </section>
 
   <section class="band" id="plans">
-    <div class="head"><h2>Take one. <em>Or take it all.</em></h2><p><b>Use it for client work. Always included.</b> Prices include VAT where it applies.</p></div>
+    <div class="head"><h2>Take it all. <em>Solo or team.</em></h2><p><b>Use it for client work. Always included.</b> Prices include VAT where it applies.</p></div>
     <div class="plans">
       {
         site.plans.map((p) => (
-          <div class={p.style === 'paper' ? '' : p.style}>
+          <div>
             <h3>{p.name}</h3>
-            <div class="price">{p.price}{p.per && <small set:html={p.per} />}</div>
+            <div class="price">{p.price}<span>{p.per}</span></div>
+            <p class="bill"><b>{p.bill}</b><br />{p.monthly}</p>
             {p.deal && <p class="deal" set:html={p.deal} />}
             <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-            <a class:list={['btn', p.style === 'paper' && 'line', p.style === 'purple' && 'lime']} href={p.link} data-join={p.link === '#join' && p.price !== '€0' ? 'waitlist' : undefined} data-pack={p.name}>{p.cta}</a>
+            <a class="btn" href="#join" data-join="waitlist" data-pack={p.name}>{p.cta}</a>
+            <p class="note" set:html={p.note} />
           </div>
         ))
       }
     </div>
-    <div class="team dark">
-      <div><h3>{site.team.name}</h3><p>{site.team.text}</p></div>
-      <div class="price">{site.team.price}<small>{site.team.per}</small></div>
-      <div><a class="btn lime" href="#join" data-join="waitlist" data-pack={site.team.name}>{site.team.cta}</a><p set:html={site.team.more} /></div>
-    </div>
+    <p class="single">Only need one pack? <a href="/shop/">Find it in the shop</a> or <a href="#join">start with the free one</a>.</p>
   </section>
 
   <section class="band sand">

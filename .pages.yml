@@ -423,15 +423,20 @@ content:
         list: true
         fields:
           - name: name
+            label: Name
             type: string
           - name: price
+            label: Big price
             type: string
           - name: per
+            label: Beside the price
             type: string
-          - name: style
-            type: select
-            options:
-              values: [paper, sand, lime, purple]
+          - name: bill
+            label: Yearly total
+            type: string
+          - name: monthly
+            label: Month by month price
+            type: string
           - name: deal
             label: Offer box
             type: text
@@ -439,31 +444,13 @@ content:
           - name: cta
             label: Button text
             type: string
-          - name: link
-            label: Button link
-            type: string
-          - name: features
-            type: string
-            list: true
-      - name: team
-        label: Team plan
-        type: object
-        description: The dark block under the pricing plans.
-        fields:
-          - name: name
-            type: string
-          - name: price
-            type: string
-          - name: per
-            type: string
-          - name: text
-            type: text
-          - name: cta
-            label: Button text
-            type: string
-          - name: more
+          - name: note
             label: Line under the button
             type: text
+          - name: features
+            label: What you get
+            type: string
+            list: true
       - name: faq
         label: FAQ
         type: object
