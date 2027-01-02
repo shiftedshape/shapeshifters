@@ -24,15 +24,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
 const tryouts: { key: string; label: string; page: string; options: [string, string][] }[] = [
-  { key: 'hero', label: 'Hero', page: '/', options: [['a', 'A Floating'], ['b', 'B Wave'], ['c', 'C One photo'], ['d', 'D Full view']] },
-  { key: 'word', label: 'Affinity', page: '/', options: [['a', 'Selection'], ['b', 'Plain'], ['c', 'Water Brush']] },
-  { key: 'face', label: 'Portrait', page: '/about/', options: [['a', 'A Original'], ['b', 'B Film stripes'], ['c', 'C Light leak'], ['d', 'D Travel photos']] },
+  { key: 'face', label: 'Portrait', page: '/about/', options: [['a', 'A Portrait and handles'], ['b', 'B Grid']] },
 ];
 const here = tryouts.filter((t) => t.page === Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="en" data-hero="a" data-word="a" data-face="a">
+<html lang="en" data-face="a">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -19,22 +19,13 @@ const rows = [
   { name: 'All-access', text: 'Every pack, and new drops every month.', href: '#plans', peek: ['/images/cards/outdoor-ads.jpg', '/design/gg/14.jpg', '/images/cards/acid-smudge-fx.jpg', '/images/cards/raw-posters.jpg'] },
   { name: 'Freebies', text: 'One script and eight textures.', href: '#join', peek: ['/images/cards/free-starter-pack.jpg', '/design/gg/10.jpg'] },
 ];
-// Photos in the hero. `loose`: lie around the torn edge (places in site.css, #float); depth = how far they move against the pointer, in px
+// Photos around the torn edge of the hero (places in site.css, #float). depth = how far they move against the pointer, in px; low = mostly on the black field
 const loose = [
-  { href: '/products/street-stickers/', img: '/design/st/3.jpg', alt: 'Lime sticker on a painted wall', kind: 'Mockups', depth: 26 },
-  { href: '/products/outdoor-ads/', img: '/design/hero.jpg', alt: 'Lit poster in a tram shelter on a rainy night', kind: 'Mockups', depth: 14 },
-  { href: '/products/acid-smudge-fx/', img: '/design/after.jpg', alt: 'White cliff and bay in acid purple and yellow', kind: 'Scripts', depth: 34 },
-  { href: '/products/raw-posters/', img: '/design/wall.jpg', alt: 'Three posters taped behind plastic film', kind: 'Mockups', depth: 20 },
-];
-const reel = [
-  loose[1],
-  { href: '/products/grain-gradients/', img: '/design/gg/14.jpg', alt: 'Pink glow on a dark violet grainy gradient', kind: 'Textures' },
-  loose[0],
-  loose[2],
-  loose[3],
-  { href: '/products/grain-gradients/', img: '/design/gg/10.jpg', alt: 'Violet waves with visible grain', kind: 'Textures' },
-  { href: '/products/street-stickers/', img: '/design/st/4.jpg', alt: 'Sticker on a rough lime and red wall', kind: 'Mockups' },
-  { href: '/products/acid-smudge-fx/', img: '/design/fx/g-neon-sun.jpg', alt: 'Neon market at night with the Neon Sun effect', kind: 'Scripts' },
+  { href: '/products/street-stickers/', img: '/design/st/3.jpg', alt: 'Lime sticker on a painted wall', kind: 'Mockups', depth: 24 },
+  { href: '/products/outdoor-ads/', img: '/design/hero.jpg', alt: 'Lit poster in a tram shelter on a rainy night', kind: 'Mockups', depth: 12 },
+  { href: '/products/acid-smudge-fx/', img: '/design/after.jpg', alt: 'White cliff and bay in acid purple and yellow', kind: 'Scripts', depth: 36 },
+  { href: '/products/raw-posters/', img: '/design/wall.jpg', alt: 'Three posters taped behind plastic film', kind: 'Mockups', depth: 18, low: true },
+  { href: '/products/grain-gradients/', img: '/design/gg/14.jpg', alt: 'Pink glow on a dark violet grainy gradient', kind: 'Textures', depth: 32, low: true },
 ];
 const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 6);
 ---
@@ -48,18 +39,15 @@ const top = [...live].sort((a, b) => Number(b.data.featured) - Number(a.data.fea
       <h1 id="shift" aria-label="Shapeshifters">Shapeshifters</h1>
       <div class="under">
         <div>
-          <p class="say">Creative resources for designers in <span class="word-a pick">Affinity<Frame /></span><span class="word-b">Affinity</span><em class="word-c">Affinity</em></p>
+          <p class="say">Creative resources for designers in Affinity</p>
           <p>Mockups from real photos, textures with grit and one-click effects.</p>
         </div>
         <a class="btn line" href="/shop/">Browse the supply</a>
       </div>
     </div>
     <div id="float">
-      {loose.map((p) => <a href={p.href} style={`--d:${p.depth}`}><span class="pic"><img src={p.img} alt={p.alt} draggable="false" /></span><Frame label={p.kind} /></a>)}
+      {loose.map((p) => <a href={p.href} class:list={{ low: p.low }} style={`--d:${p.depth}`}><span class="pic"><img src={p.img} alt={p.alt} draggable="false" /></span><Frame label={p.kind} /></a>)}
     </div>
-    <div id="strip" role="group" aria-label="From the supply"><div>
-      {reel.map((p) => <a href={p.href}><span class="pic"><img src={p.img} alt={p.alt} draggable="false" /></span><Frame label={p.kind} /></a>)}
-    </div></div>
   </section>
 
   <section class="band dark" id="supply">

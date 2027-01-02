@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
 import { getProducts, categories } from '../lib/catalog';
 const products = (await getProducts()).filter((p) => p.data.cardImage);
 const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : categories[p.data.category].section === 'mockups' ? 'mockups' : p.data.category === 'effects' ? 'scripts' : p.data.category);
@@ -14,12 +15,21 @@ const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : catego
     <img src="/design/wall.jpg" alt="Three posters taped behind plastic film">
   </section>
   <section class="band dark duo" id="maker">
-    <div><h2>Hi, I’m <em>Jarrick.</em></h2><p>I started out on an iMac G3 with QuarkXPress. After my Bachelor of Art &amp; Technology at Saxion, I worked as a brand designer for agencies, in-house teams and my own clients. From prepress and huge wall prints to logos and digital design.</p><p>All those years of ink, paper and pixels now go into Shapeshifters. I make the resources I’d want to use myself, and share them with you.</p></div>
-    <figure>
-      <img class="face-a" src="/design/about/jarrick.webp" alt="Jarrick in profile, with red and blue colour shifts" />
-      <img class="face-b" src="/design/about/jarrick-film.webp" alt="Jarrick in profile, filled with blue film stripes" />
-      <img class="face-c" src="/design/about/jarrick-leak.webp" alt="Jarrick in profile, filled with a rainbow light leak" />
-      <img class="face-d" src="/design/about/travel.webp" alt="Jarrick with a backpack, looking out over the sea from a mountain" />
+    <div>
+      <h2>Hi, I’m <em>Jarrick.</em></h2>
+      <p>It started with drawing in primary school. Then an iMac G3 came along, and my design path began. Over the past 18 years I’ve worked across branding, print and digital design, for brand studios, digital agencies and my own clients. From wall art and out-of-home ads to complete brands.</p>
+      <h3>Design is visual <em>storytelling.</em></h3>
+      <p>A clear story, told with intent, will be remembered. That’s how design can make a positive impact, and it’s why I made Shapeshifters: to help you tell yours.</p>
+      <p>Away from the screen I play my vintage Ibanez from the ’70s, collect cassette tapes and support FC Twente.</p>
+    </div>
+    <figure class="face-a collage">
+      <div><img src="/design/about/jarrick.webp" alt="Jarrick in profile, with red and blue colour shifts" /><img class="in" src="/design/about/jarrick-film.webp" alt="" /><Frame /></div>
+      <span style="left:0;top:16%">Drawing</span><span style="left:0;bottom:22%">Print</span><span style="right:0;top:40%">Type</span><span style="right:0;bottom:8%">Pixels</span>
+    </figure>
+    <figure class="face-b tiles">
+      <div class="me"><img src="/design/about/jarrick.webp" alt="Jarrick in profile, with red and blue colour shifts" /><Frame /></div>
+      <div class="mac"><svg viewBox="0 0 200 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M44 12h112c12 0 19 7 21 19l10 92c2 17-7 27-22 30-40 7-90 7-130 0-15-3-24-13-22-30l10-92c2-12 9-19 21-19Z"/><rect x="42" y="27" width="116" height="87" rx="9"/><path d="M50 134c33 5 67 5 100 0"/><circle cx="30" cy="133" r="6"/><circle cx="170" cy="133" r="6"/><path d="M58 157l-9 17c33 7 69 7 102 0l-9-17"/><path d="M64 94C78 44 122 96 136 46"/><path d="M64 94l8-42M136 46l-8 42" stroke-width="2"/><g fill="currentColor" stroke="none"><path d="M59 89h10v10H59zM131 41h10v10h-10z"/><circle cx="72" cy="52" r="4"/><circle cx="128" cy="88" r="4"/></g></svg></div>
+      <img src="/design/about/view.webp" alt="Jarrick with a backpack, looking out over the sea" />
     </figure>
   </section>
   <section class="duo">

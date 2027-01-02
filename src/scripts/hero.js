@@ -1,6 +1,6 @@
-// Hero: a heading whose letters shift shape, a photo strip that moves in a wave, and loose photos that float.
+// Hero: a heading whose letters shift shape, and loose photos that float.
 {
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,strip=document.getElementById('strip');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 
 // 1. the heading: a few letters start in another shape, and each letter shifts when the pointer passes. Sizes are matched per letter.
@@ -37,34 +37,7 @@ all.forEach((L,n)=>{if(L.o)return;let next=n%shapes.length;L.e.addEventListener(
 h1.addEventListener('pointerleave',()=>{for(const L of all)if(L.o)continue;else if(L.first===undefined&&L.k>=0)setTimeout(()=>set(L,-1),200+Math.random()*900);else if(L.first!==undefined)set(L,L.first)});
 }
 
-// 2. the photo strip: drifts slowly, can be dragged or swiped, the photo under the pointer tilts (its frame is CSS)
-{
-const row=strip.firstElementChild,own=[...row.children];
-for(const a of own){const c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');row.append(c)}
-const cards=[...row.children];let pos=0,per=0,over=false,drag=null,moved=0,wait=0,seen=true,raf=0,last=0;
-const size=()=>{const old=per;per=cards[own.length].offsetLeft-cards[0].offsetLeft;if(!old)pos=per-parseFloat(getComputedStyle(strip).getPropertyValue('--start')||0);else pos=pos/old*per;strip.scrollLeft=pos;wave()};
-// every photo rides the same wave; its place on the screen decides how high it is and how it leans
-const wave=()=>{const w=strip.clientWidth,amp=Math.min(84,w*.042),len=Math.max(620,w*.62);if(!w)return;for(const a of cards){const x=a.offsetLeft+a.offsetWidth/2-strip.scrollLeft;if(x<-300||x>w+300)continue;const q=x/len*Math.PI*2;a.style.translate=`0 ${(Math.sin(q)*amp).toFixed(1)}px`;a.style.rotate=`${(Math.cos(q)*5).toFixed(2)}deg`}};
-const wrap=()=>{if(!per)return;if(pos>=per*1.0){pos-=per}else if(pos<1){pos+=per-1}};
-const move=t=>{const d=Math.min(50,t-last);last=t;if(!over&&!drag&&t>wait&&!document.hidden){pos+=d*.03;wrap();strip.scrollLeft=pos}raf=seen&&!calm?requestAnimationFrame(move):0};
-strip.addEventListener('scroll',()=>{wave();if(Math.abs(strip.scrollLeft-pos)>2){pos=strip.scrollLeft;wait=performance.now()+1800;if(pos>=per+2||pos<1){wrap();strip.scrollLeft=pos}}},{passive:true});
-strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
-strip.addEventListener('pointerleave',()=>{over=false});
-strip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){drag={x:e.clientX,p:pos};moved=0}});
-addEventListener('pointermove',e=>{if(!drag)return;moved=Math.max(moved,Math.abs(e.clientX-drag.x));if(moved<5)return;strip.classList.add('drag');pos=drag.p-(e.clientX-drag.x);if(pos<1){pos+=per;drag.p+=per}else if(pos>=per){pos-=per;drag.p-=per}strip.scrollLeft=pos});
-addEventListener('pointerup',()=>{drag=null;strip.classList.remove('drag')});
-strip.addEventListener('click',e=>{if(moved>=5){e.preventDefault();e.stopPropagation();moved=0}},true);
-strip.addEventListener('dragstart',e=>e.preventDefault());
-for(const a of cards){
-  if(calm)continue;
-  a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||moved>=5&&drag)return;const x=clamp((e.clientX-strip.getBoundingClientRect().x+strip.scrollLeft-a.offsetLeft)/a.offsetWidth*2-1,-1),y=clamp((e.clientY-strip.getBoundingClientRect().y-a.offsetTop)/a.offsetHeight*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.03)`});
-  a.addEventListener('pointerleave',()=>{a.style.transform=''});
-}
-new ResizeObserver(size).observe(row);size();
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf&&!calm){last=performance.now();raf=requestAnimationFrame(move)}}).observe(strip);
-}
-
-// 3. the loose photos float: they move against the pointer, each at its own depth, and the one you point at tilts
+// 2. the loose photos float: they move against the pointer, each at its own depth, and the one you point at tilts
 const float=document.getElementById('float');
 if(!calm){
   let tx=0,ty=0,x=0,y=0,raf=0;
