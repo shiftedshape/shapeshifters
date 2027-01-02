@@ -146,32 +146,34 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 .dark .btn.lime{--line:var(--w) solid var(--lime)}
 
 /* hero: one-line heading, a large sentence in one colour, a moving strip of photos. The only colour is lime. */
-#hero{position:relative;overflow:hidden}
-#strip{--start:var(--pad-px,49px);position:relative;margin-left:var(--rail);overflow:auto hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+/* the first view: all light, the torn edge of the black field just shows at the bottom of the window. Photos may hang over the edge. */
+#hero{--u:min(1vw,1.72svh);position:relative;overflow-x:clip;display:flex;flex-direction:column;min-height:clamp(540px,100svh - var(--ha)*1.15,1180px)}
+#hero .hero{flex:1;display:flex;flex-direction:column}
+#hero .under{margin-block:auto}
+#strip{--start:var(--pad-px,49px);position:absolute;z-index:2;left:var(--rail);right:0;top:calc(100% - 5.2vw);overflow:auto hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #strip::-webkit-scrollbar{display:none}
 /* the photos fade out softly at both sides */
 #strip{--fade:clamp(36px,11vw,220px);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) calc(var(--fade)*0.25),rgba(0,0,0,.5) calc(var(--fade)*0.5),rgba(0,0,0,.84) calc(var(--fade)*0.75),#000 var(--fade) calc(100% - var(--fade)),rgba(0,0,0,.84) calc(100% - var(--fade)*0.75),rgba(0,0,0,.5) calc(100% - var(--fade)*0.5),rgba(0,0,0,.16) calc(100% - var(--fade)*0.25),transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.16) calc(var(--fade)*0.25),rgba(0,0,0,.5) calc(var(--fade)*0.5),rgba(0,0,0,.84) calc(var(--fade)*0.75),#000 var(--fade) calc(100% - var(--fade)),rgba(0,0,0,.84) calc(100% - var(--fade)*0.75),rgba(0,0,0,.5) calc(100% - var(--fade)*0.5),rgba(0,0,0,.16) calc(100% - var(--fade)*0.25),transparent)}
 #strip.drag{cursor:grabbing}#strip.drag a{pointer-events:none}
-#strip>div{position:relative;display:flex;width:max-content;padding:clamp(76px,6.4vw,116px) 0 clamp(56px,5.6vw,104px)}
-#strip a{position:relative;flex:none;height:clamp(150px,13.2vw,300px);aspect-ratio:var(--r);margin-right:clamp(12px,1.4vw,24px);transition:transform .18s;cursor:inherit}
+#strip>div{position:relative;display:flex;width:max-content;padding:clamp(70px,6.6vw,130px) 0 clamp(50px,5vw,96px)}
+#strip a{position:relative;flex:none;height:clamp(150px,13.2vw,300px);aspect-ratio:1.5;margin-right:clamp(12px,1.4vw,24px);transition:transform .18s;cursor:inherit}
 #strip .pic{position:absolute;inset:0;border-radius:var(--round);overflow:hidden}
 #strip img{width:100%;height:100%;object-fit:cover}
 #strip a:is(:hover,:focus-visible){z-index:2}
 #strip .frame{inset:0;opacity:0;transition:opacity .15s}
 @media(hover:hover){#strip a:hover .frame{opacity:1}}#strip a:focus-visible .frame{opacity:1} /* handles and name only on the photo you point at */
-:is(#strip,#prints) .frame u{width:13px;height:13px;margin:-7.5px}
-:is(#strip,#prints) .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 var(--t1)/1 var(--body);padding:6px 10px 7px;border-radius:6px}
+:is(#strip,#float) .frame u{width:13px;height:13px;margin:-7.5px}
+:is(#strip,#float) .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 var(--t1)/1 var(--body);padding:6px 10px 7px;border-radius:6px}
 /* loose prints: five photos that lie across the torn edge. Straight and in front when you point at one. */
-#prints{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;margin:clamp(40px,5vw,96px) 0 calc(clamp(90px,10vw,230px)*-1) var(--rail);padding-inline:clamp(8px,1.6vw,32px)}
-#prints a{position:relative;flex:0 1 auto;width:calc(var(--s)*1%);aspect-ratio:var(--r);margin-inline:1%;translate:0 calc(var(--y)*1vw);rotate:calc(var(--t)*1deg);transition:rotate .3s cubic-bezier(.3,.7,.4,1.4),transform .18s}
-#prints a:is(:hover,:focus-visible){z-index:3;rotate:0deg}
-#prints .pic{position:absolute;inset:0;border-radius:var(--round);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-#prints img{width:100%;height:100%;object-fit:cover}
-#prints .frame{inset:0;opacity:0;transition:opacity .15s}
-#prints a:is(:hover,:focus-visible) .frame{opacity:1}
-#top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:var(--top) var(--pad) 0 var(--left);pointer-events:none}
+/* loose photos: --x and --y are the place (y from the torn edge down), --s the width, --t the lean */
+#float a{position:absolute;z-index:2;left:var(--x);top:calc(100% + var(--y));width:var(--s);aspect-ratio:1.38;translate:calc(var(--mx,0)*var(--d)*1px) calc(var(--my,0)*var(--d)*1px);rotate:var(--t);transition:rotate .3s cubic-bezier(.3,.7,.4,1.4),transform .18s}
+#float a:is(:hover,:focus-visible){z-index:3;rotate:0deg}
+#float .pic{position:absolute;inset:0;border-radius:var(--round);overflow:hidden}
+#float img{width:100%;height:100%;object-fit:cover}
+#float .frame{inset:0;opacity:0;transition:opacity .15s}
+#float a:is(:hover,:focus-visible) .frame{opacity:1}
+#top{position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:var(--top) var(--pad) 0 var(--left);pointer-events:none}
 #top>*{pointer-events:auto}
-#word{margin:0;font:600 25px/1 var(--display);letter-spacing:0;text-decoration:none}
 .hero{--node:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2l20 14-9 2-5 9z' fill='%23fff' stroke='%230c0c0d' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;position:relative;z-index:1;padding:clamp(28px,3vw,56px) var(--pad) 0 var(--left);cursor:var(--node),auto}
 .hero h1{font-family:"Savate","Chakra Petch",sans-serif;font-size:9.85vw;font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
 .hero .wd{display:inline-block;white-space:nowrap}
@@ -184,6 +186,8 @@ h1{font-size:clamp(50px,7.7vw,150px);line-height:.94;letter-spacing:-.018em}
 /* the sentence, with one brush word, and one small line that says what we make */
 .say{max-width:15em;font:500 clamp(32px,4.3vw,84px)/1.22 var(--display);letter-spacing:-.015em;text-wrap:balance}
 .say em{font-size:1.32em;line-height:.7;white-space:nowrap;padding-inline:.03em .12em}
+.say .pick{position:relative;display:inline-block;white-space:nowrap;margin-inline:.22em .16em}
+.say .frame{inset:-.02em -.14em -.06em}
 .under p+p{max-width:36ch;margin-top:clamp(16px,1.5vw,28px)}
 .frame{position:absolute;inset:.06em -.16em .02em;border:2.5px solid var(--ink);pointer-events:none}
 .frame u{position:absolute;width:11px;height:11px;margin:-6.5px;background:#fff;border:2.5px solid var(--ink)}
@@ -500,7 +504,6 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:1000px){
   :root{--rail:62px;--top:14px}
   #menu svg{width:29px}
-  #hero{min-height:0}
   h1{font-size:clamp(50px,11.5vw,120px)}
   .hero{margin:0;padding-top:clamp(28px,5vw,48px)}.hero h1{font-size:9.25vw}.say{font-size:clamp(32px,6.4vw,62px)}.under{display:block}.under .btn{margin:36px 0 0}
   .goods,.rules,.sheet{grid-template-columns:1fr 1fr}.goods .big .ph{min-height:46vw}
@@ -512,8 +515,8 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
 @media(max-width:600px){
   :root{--rail:50px;--foot:60px;--top:10px}
   #rail nav a{height:50px}#rail nav svg{width:22px;height:22px}#menu svg{width:26px}#drawer{width:calc(100vw - var(--rail));padding-inline:22px}#drawer .top{font-size:29px}#drawer :is(a,summary){min-height:44px}#drawer .top{min-height:62px}body:has(#compare) #drawer{padding-bottom:110px}
-  #word{font-size:17px;max-width:9em}.find{--h:46px}
-  #prints{flex-wrap:nowrap;margin-bottom:-22vw}#prints a{flex-shrink:0;width:calc(var(--s)*2%);margin-inline:-2.5%}#prints a:is(:nth-child(1),:nth-child(5)){display:none}.stamp{display:none}.works{margin-inline:-6px;padding:28px 18px}.pay label{min-width:0;padding-inline:14px;gap:8px}.pay small{padding-inline:10px}.faq svg{width:130px;margin-top:16px}
+  .find{--h:46px}
+  .stamp{display:none}.works{margin-inline:-6px;padding:28px 18px}.pay label{min-width:0;padding-inline:14px;gap:8px}.pay small{padding-inline:10px}.faq svg{width:130px;margin-top:16px}
   .hero{padding-top:32px}.hero h1{font-size:14.7vw}.hero .wd{display:block}
   .goods,.goods.three,.plans,.rules,.duo,footer .cols{grid-template-columns:1fr}
   .goods .big{grid-column:auto;grid-row:auto}.goods .big .ph{min-height:62vw}.goods .ask{min-height:190px}
@@ -601,3 +604,15 @@ body{min-height:100vh}
 @media(max-width:600px){.bar:has(.only){flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:14px}.bar:has(.only) .filters{flex:1 0 100%}.bar:has(.only) #count{order:1;margin:0}}
 /* filter options: one outline around all of them, no lines in between */
 @media(min-width:1001px){.filters.tabs{border:var(--line);border-radius:99px}.filters.tabs>*,.filters.tabs>:is(a,span):is(:first-child,:last-child){border:0;border-radius:99px;margin:0;padding:0 22px}}
+
+/* about: the maker */
+#maker{padding-inline:0}
+#maker>div{padding-block:0}
+#maker figure{margin:0;display:grid;place-items:center;padding:0 var(--pad) 0 var(--left)}
+#maker figure img{width:min(100%,clamp(220px,24vw,420px))}
+#maker figure .face-d{width:min(100%,clamp(280px,34vw,600px))}
+@media(max-width:600px){
+  .say .frame{border-width:2px}.say .frame u{width:9px;height:9px;margin:-5.5px;border-width:2px}
+  :root :is(h1:not(.hero h1),h2):has(em){line-height:1.12} /* the brush word gets its own line here */
+  #maker figure{padding-top:32px}
+}

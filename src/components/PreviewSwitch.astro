@@ -18,9 +18,7 @@ const { groups } = Astro.props;
   const root = document.documentElement;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#compare button')];
   const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset[b.dataset.key!] === b.dataset.value)));
-  const dark = () => document.querySelectorAll<HTMLElement>('[data-dark]').forEach((e) => e.classList.toggle('dark', e.dataset.dark!.split(' ').includes(root.dataset.top!)));
-  const set = (key: string, value: string) => { root.dataset[key] = value; sessionStorage.setItem(`try-${key}`, value); dark(); };
-  // data-dark="b c" on a field: black for those hero options
+  const set = (key: string, value: string) => { root.dataset[key] = value; sessionStorage.setItem(`try-${key}`, value); };
 
   for (const key of new Set(buttons.map((b) => b.dataset.key!))) {
     const wanted = new URLSearchParams(location.search).get(key) ?? sessionStorage.getItem(`try-${key}`);

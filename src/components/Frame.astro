@@ -1,0 +1,8 @@
+---
+/** Selection frame with eight handles and an optional name label, like a selected layer in Affinity. */
+interface Props { label?: string }
+const { label } = Astro.props;
+const at = [[0, 0], [50, 0], [100, 0], [100, 50], [100, 100], [50, 100], [0, 100], [0, 50]];
+---
+
+<span class="frame" aria-hidden="true">{label && <b>{label}</b>}{at.map(([x, y]) => <u style={`left:${x}%;top:${y}%`}></u>)}</span>

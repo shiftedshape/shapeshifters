@@ -1,4 +1,4 @@
-// Hero: a heading whose letters shift shape, a photo strip and loose prints.
+// Hero: a heading whose letters shift shape, a photo strip that moves in a wave, and loose photos that float.
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,strip=document.getElementById('strip');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -42,10 +42,12 @@ h1.addEventListener('pointerleave',()=>{for(const L of all)if(L.o)continue;else 
 const row=strip.firstElementChild,own=[...row.children];
 for(const a of own){const c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');row.append(c)}
 const cards=[...row.children];let pos=0,per=0,over=false,drag=null,moved=0,wait=0,seen=true,raf=0,last=0;
-const size=()=>{const old=per;per=cards[own.length].offsetLeft-cards[0].offsetLeft;if(!old)pos=per-parseFloat(getComputedStyle(strip).getPropertyValue('--start')||0);else pos=pos/old*per;strip.scrollLeft=pos};
+const size=()=>{const old=per;per=cards[own.length].offsetLeft-cards[0].offsetLeft;if(!old)pos=per-parseFloat(getComputedStyle(strip).getPropertyValue('--start')||0);else pos=pos/old*per;strip.scrollLeft=pos;wave()};
+// every photo rides the same wave; its place on the screen decides how high it is and how it leans
+const wave=()=>{const w=strip.clientWidth,amp=Math.min(84,w*.042),len=Math.max(620,w*.62);if(!w)return;for(const a of cards){const x=a.offsetLeft+a.offsetWidth/2-strip.scrollLeft;if(x<-300||x>w+300)continue;const q=x/len*Math.PI*2;a.style.translate=`0 ${(Math.sin(q)*amp).toFixed(1)}px`;a.style.rotate=`${(Math.cos(q)*5).toFixed(2)}deg`}};
 const wrap=()=>{if(!per)return;if(pos>=per*1.0){pos-=per}else if(pos<1){pos+=per-1}};
 const move=t=>{const d=Math.min(50,t-last);last=t;if(!over&&!drag&&t>wait&&!document.hidden){pos+=d*.03;wrap();strip.scrollLeft=pos}raf=seen&&!calm?requestAnimationFrame(move):0};
-strip.addEventListener('scroll',()=>{if(Math.abs(strip.scrollLeft-pos)>2){pos=strip.scrollLeft;wait=performance.now()+1800;if(pos>=per+2||pos<1){wrap();strip.scrollLeft=pos}}},{passive:true});
+strip.addEventListener('scroll',()=>{wave();if(Math.abs(strip.scrollLeft-pos)>2){pos=strip.scrollLeft;wait=performance.now()+1800;if(pos>=per+2||pos<1){wrap();strip.scrollLeft=pos}}},{passive:true});
 strip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
 strip.addEventListener('pointerleave',()=>{over=false});
 strip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){drag={x:e.clientX,p:pos};moved=0}});
@@ -62,9 +64,15 @@ new ResizeObserver(size).observe(row);size();
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf&&!calm){last=performance.now();raf=requestAnimationFrame(move)}}).observe(strip);
 }
 
-// 3. the loose prints tilt towards the pointer like the photos in the strip
-if(!calm)for(const a of document.querySelectorAll('#prints a')){
-  a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=a.getBoundingClientRect(),x=clamp((e.clientX-b.x)/b.width*2-1,-1),y=clamp((e.clientY-b.y)/b.height*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.05)`});
-  a.addEventListener('pointerleave',()=>{a.style.transform=''});
+// 3. the loose photos float: they move against the pointer, each at its own depth, and the one you point at tilts
+const float=document.getElementById('float');
+if(!calm){
+  let tx=0,ty=0,x=0,y=0,raf=0;
+  const step=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;float.style.setProperty('--mx',x.toFixed(4));float.style.setProperty('--my',y.toFixed(4));raf=Math.abs(tx-x)+Math.abs(ty-y)>.001?requestAnimationFrame(step):0};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight*1.4)return;tx=-(e.clientX/innerWidth*2-1);ty=-(e.clientY/innerHeight*2-1);raf||=requestAnimationFrame(step)},{passive:true});
+  for(const a of float.children){
+    a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=a.getBoundingClientRect(),x=clamp((e.clientX-b.x)/b.width*2-1,-1),y=clamp((e.clientY-b.y)/b.height*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.04)`});
+    a.addEventListener('pointerleave',()=>{a.style.transform=''});
+  }
 }
 }

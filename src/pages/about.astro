@@ -9,11 +9,20 @@ const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : catego
 <section class="band lime abouthead">
     <h1>We don’t <em>blend in.</em></h1>
   </section>
-  <section class="duo dark">
+  <section class="duo">
     <div><h2>We give <em>a shift.</em></h2><p>Working in Affinity, we kept missing something: a place of its own. Somewhere to find good resources, explore new looks and feel part of something. Most of what we found was made for other software first.</p><p>So we started Shapeshifters. Not another endless marketplace, but a small collection, picked with care and made for Affinity only. Raw, real and full of character, so you can make work you’re proud to put out there.</p></div>
     <img src="/design/wall.jpg" alt="Three posters taped behind plastic film">
   </section>
-  <section class="duo flip">
+  <section class="band dark duo" id="maker">
+    <div><h2>Hi, I’m <em>Jarrick.</em></h2><p>I started out on an iMac G3 with QuarkXPress. After my Bachelor of Art &amp; Technology at Saxion, I worked as a brand designer for agencies, in-house teams and my own clients. From prepress and huge wall prints to logos and digital design.</p><p>All those years of ink, paper and pixels now go into Shapeshifters. I make the resources I’d want to use myself, and share them with you.</p></div>
+    <figure>
+      <img class="face-a" src="/design/about/jarrick.webp" alt="Jarrick in profile, with red and blue colour shifts" />
+      <img class="face-b" src="/design/about/jarrick-film.webp" alt="Jarrick in profile, filled with blue film stripes" />
+      <img class="face-c" src="/design/about/jarrick-leak.webp" alt="Jarrick in profile, filled with a rainbow light leak" />
+      <img class="face-d" src="/design/about/travel.webp" alt="Jarrick with a backpack, looking out over the sea from a mountain" />
+    </figure>
+  </section>
+  <section class="duo">
     <div><h2>Real places. <em>Real wear.</em></h2><p>Our mockups start with a photograph of a real place. We keep the light, scratches, glue and wrinkles, then build the layers so your design sits inside the scene.</p><p>Our textures and scripts come from the same love of print, grit and happy accidents.</p></div>
     <img src="/design/sticker4.jpg" alt="Sticker on a cracked, spray-painted panel">
   </section>
@@ -22,7 +31,7 @@ const kind = (p: (typeof products)[number]) => (p.data.free ? 'freebie' : catego
     <p class="names">{products.map((p, i) => <>{i > 0 && ' / '}<a href={`/products/${p.id}/`} data-img={p.data.cardImage}>{p.data.title} : {kind(p)}</a></>)}</p>
   </section>
   <section class="band lime why">
-    <p class="big">The first glance decides whether your work is remembered. <em>Make it count.</em></p>
+    <p class="big">Born from a passion for artful design <em>with intent.</em></p>
     <div class="rules">
       <div><h3>What we make</h3><p>Mockups, textures and effect scripts, all native to Affinity.</p></div>
       <div><h3>Who it’s for</h3><p>Designers in Affinity, from first poster to full brand identity.</p></div>

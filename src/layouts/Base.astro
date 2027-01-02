@@ -23,15 +23,16 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Design options to compare on previews: { key, label, options: [[value, name], …] }. Empty = no panel.
-const tryouts: { key: string; label: string; options: [string, string][] }[] = [
-  { key: 'top', label: 'Hero', options: [['a', 'A Light'], ['b', 'B Carousel on black'], ['c', 'C Loose prints'], ['d', 'D One supply on black']] },
-  { key: 'intro', label: 'Intro', options: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']] },
-  { key: 'big', label: 'Green line', options: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] },
+const tryouts: { key: string; label: string; page: string; options: [string, string][] }[] = [
+  { key: 'hero', label: 'Hero', page: '/', options: [['a', 'A Floating'], ['b', 'B Wave'], ['c', 'C One photo'], ['d', 'D Full view']] },
+  { key: 'word', label: 'Affinity', page: '/', options: [['a', 'Selection'], ['b', 'Plain'], ['c', 'Water Brush']] },
+  { key: 'face', label: 'Portrait', page: '/about/', options: [['a', 'A Original'], ['b', 'B Film stripes'], ['c', 'C Light leak'], ['d', 'D Travel photos']] },
 ];
+const here = tryouts.filter((t) => t.page === Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="en" data-top="c" data-intro="1" data-big="1">
+<html lang="en" data-hero="a" data-word="a" data-face="a">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,7 +61,7 @@ const tryouts: { key: string; label: string; options: [string, string][] }[] = [
       <slot />
     </main>
     <Footer />
-    {isPreview && tryouts.length > 0 && Astro.url.pathname === '/' && <PreviewSwitch groups={tryouts} />}
+    {isPreview && here.length > 0 && <PreviewSwitch groups={here} />}
     <dialog id="zoom" aria-label="Enlarged image"><img alt="" /><button type="button" class="btn lime" autofocus>Close</button></dialog>
     <script>
       import '../scripts/site.js';
