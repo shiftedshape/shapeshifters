@@ -158,20 +158,20 @@ body:has(#drawer.open) :is(#rail .s,#menu){border-color:transparent}
 #float .frame b{position:absolute;left:-2.5px;bottom:calc(100% + 10px);background:var(--ink);color:#fff;font:600 var(--t1)/1 var(--body);padding:6px 10px 7px;border-radius:6px}
 /* loose prints: five photos that lie across the torn edge. Straight and in front when you point at one. */
 /* loose photos: --x and --y are the place (y from the torn edge down), --s the width, --t the lean */
-#float a{position:absolute;z-index:2;left:var(--x);top:calc(100% + var(--y));width:var(--s);aspect-ratio:1.38;translate:calc(var(--mx,0)*var(--d)*1px) calc(var(--my,0)*var(--d)*1px);rotate:var(--t);transition:rotate .3s cubic-bezier(.3,.7,.4,1.4),transform .18s}
+#float a{position:absolute;z-index:2;left:var(--x);top:calc(100% + var(--y));width:var(--s);aspect-ratio:1.38;rotate:var(--t);transition:transform .18s;will-change:translate,rotate}
 #float a:is(:hover,:focus-visible){z-index:3;rotate:0deg}
 #float .pic{position:absolute;inset:0;border-radius:var(--round);overflow:hidden}
 #float img{width:100%;height:100%;object-fit:cover}
 #float .frame{inset:0;opacity:0;transition:opacity .15s}
 #float a:is(:hover,:focus-visible) .frame{opacity:1}
-#float a:nth-child(1){--x:54.5%;--y:calc(var(--u)*-28);--s:calc(var(--u)*16.5);--t:-7deg}
-#float a:nth-child(2){--x:71.5%;--y:calc(var(--u)*-23.5);--s:calc(var(--u)*24.5);--t:4deg}
-#float a:nth-child(3){--x:57.5%;--y:calc(var(--u)*-10.5);--s:calc(var(--u)*12);--t:6deg}
-#float a:nth-child(4){--x:28%;--y:calc(var(--u)*-3.4);--s:calc(var(--u)*21);--t:-4deg}
-#float a:nth-child(5){--x:78%;--y:calc(var(--u)*3.6);--s:calc(var(--u)*13);--t:-6deg}
+#float a:nth-child(1){--x:57%;--y:calc(var(--u)*-28);--s:calc(var(--u)*17);--t:-7deg}
+#float a:nth-child(2){--x:78.5%;--y:calc(var(--u)*-25.5);--s:calc(var(--u)*15.5);--t:5deg;aspect-ratio:.78}#float a:nth-child(2) img{object-position:57% 50%}
+#float a:nth-child(3){--x:59%;--y:calc(var(--u)*-6.5);--s:calc(var(--u)*17);--t:4deg}
+#float a:nth-child(4){--x:19%;--y:calc(var(--u)*6);--s:calc(var(--u)*22);--t:-4deg}
+#float a:nth-child(5){--x:84%;--y:calc(var(--u)*6.5);--s:calc(var(--u)*11);--t:-7deg}
 /* on black the selection frame is lime */
-.low .frame,.low .frame u{border-color:var(--lime)}.low .frame u{background:#111}#float .low .frame b{background:var(--lime);color:var(--ink)}
-#hero+#supply{padding-top:calc(var(--u)*13 + var(--gap))!important}
+.low .frame,.low .frame u{border-color:var(--lime)}#float .low .frame b{background:var(--lime);color:var(--ink)}
+#hero+#supply{padding-top:calc(var(--u)*22 + var(--gap)*.85)!important}
 #top{position:relative;z-index:2;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:var(--top) var(--pad) 0 var(--left);pointer-events:none}
 #top>*{pointer-events:auto}
 .hero{--node:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2l20 14-9 2-5 9z' fill='%23fff' stroke='%230c0c0d' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;position:relative;z-index:1;padding:clamp(28px,3vw,56px) var(--pad) 0 var(--left);cursor:var(--node),auto}
@@ -185,7 +185,6 @@ h1{font-size:clamp(50px,7.7vw,150px);line-height:.94;letter-spacing:-.018em}
 :is(h1,h2) em{white-space:nowrap}
 /* the sentence, with one brush word, and one small line that says what we make */
 .say{max-width:15em;font:500 clamp(32px,4.3vw,84px)/1.22 var(--display);letter-spacing:-.015em;text-wrap:balance}
-.say em{font-size:1.32em;line-height:.7;white-space:nowrap;padding-inline:.03em .12em}
 .under p+p{max-width:36ch;margin-top:clamp(16px,1.5vw,28px)}
 .frame{position:absolute;inset:.06em -.16em .02em;border:2.5px solid var(--ink);pointer-events:none}
 .frame u{position:absolute;width:11px;height:11px;margin:-6.5px;background:#fff;border:2.5px solid var(--ink)}
@@ -343,11 +342,13 @@ footer a:hover{color:var(--lime)}
 .abouthead{padding-top:clamp(40px,6vw,90px)}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>div{padding:clamp(44px,7vw,130px) var(--pad) clamp(44px,7vw,130px) var(--left);display:grid;gap:20px;align-content:center}
-.duo>img{--in:clamp(16px,2vw,32px);--l:var(--in);--r:var(--pad);width:calc(100% - var(--l) - var(--r));height:calc(100% - 2*var(--in));margin:var(--in) var(--r) var(--in) var(--l);min-height:380px;object-fit:cover;border-radius:var(--round)}
-.duo.flip>img{order:-1;--l:var(--left);--r:var(--in)}
+/* a photo beside text: never as high as the section, always with air around it */
+.duo:has(>img){align-items:center;padding-block:calc(var(--gap)*.8)}.duo:has(>img)>div{padding-block:0}
+.duo>img{--l:clamp(16px,2vw,32px);--r:clamp(24px,7vw,130px);width:calc(100% - var(--l) - var(--r));margin:0 var(--r) 0 var(--l);aspect-ratio:1.25;object-fit:cover;border-radius:var(--round)}
+.duo.flip>img{order:-1;--l:var(--left);--r:clamp(16px,2vw,32px)}
 .duo.flip>div{padding-left:var(--pad)}
 .duo h2{font-size:clamp(36px,4.4vw,68px)}
-.duo p{max-width:52ch}
+.duo p{max-width:48ch;font-size:clamp(19px,1.6vw,28px);line-height:1.5}
 
 /* shop page */
 .more{margin-top:40px}
@@ -530,7 +531,7 @@ mark{background:var(--lime);color:inherit;padding:2px 7px}
   .wall>div{flex-direction:column}.wall button{flex:none;width:100%;aspect-ratio:max(var(--r),1)}
   .duo>div,.duo.flip>div{padding-left:var(--left)}
   .yesno>div+div{padding-left:var(--left)}
-  .duo>img,.duo.flip>img{order:0;min-height:260px;height:auto;--l:var(--left);--r:var(--pad)}
+  .duo>img,.duo.flip>img{order:0;margin-top:36px;--l:var(--left);--r:var(--pad)}
   .join form{flex-direction:column;border-radius:31px}.join form .btn{border-left:0;border-top:var(--line)}
   .join input{flex:none}
 }
@@ -606,9 +607,9 @@ body{min-height:100vh}
 /* about: the maker */
 #maker{padding-inline:0}
 #maker>div{padding-block:0}
-#maker h3{font-size:clamp(25px,2.9vw,50px);line-height:1.12;margin-top:.7em}:root #maker h3 em{font-size:1.35em;color:var(--lime);white-space:nowrap}
+#maker h3{font-size:clamp(25px,2.9vw,50px);line-height:1.12;margin-top:.7em}
 #maker figure{margin:0;align-self:center;justify-self:center}
-#maker .frame,#maker .frame u{border-color:var(--lime)}#maker .frame u{background:#111}
+#maker .frame,#maker .frame u{border-color:var(--lime)}
 .collage{position:relative;width:clamp(270px,31vw,540px)}
 .collage>div{position:relative;width:52%;margin:auto}
 .collage img{display:block;width:100%}
@@ -626,11 +627,11 @@ body{min-height:100vh}
   :root{--u:1vw}
   #hero .under{margin-bottom:52vw}#hero .under .btn{margin-top:28px}
   #float a:nth-child(1){--x:17%;--y:-44vw;--s:33vw}
-  #float a:nth-child(2){--x:48%;--y:-36vw;--s:45vw}
-  #float a:nth-child(3){--x:25%;--y:-13vw;--s:24vw}
-  #float a:nth-child(4){--x:57%;--y:1vw;--s:38vw}
+  #float a:nth-child(2){--x:60%;--y:-46vw;--s:32vw}
+  #float a:nth-child(3){--x:22%;--y:-10vw;--s:36vw}
+  #float a:nth-child(4){--x:48%;--y:20vw;--s:44vw}
   #float a:nth-child(5){display:none}
-  #hero+#supply{padding-top:calc(30vw + var(--gap)*.6)!important}
+  #hero+#supply{padding-top:calc(56vw + var(--gap)*.6)!important}
 }
 @media(max-width:600px){
   :root :is(h1:not(.hero h1),h2):has(em){line-height:1.12} /* the brush word gets its own line here */

@@ -1,3 +1,5 @@
 /* PREVIEW ONLY: shows the option chosen in the panel. After the choice: keep the winner in the page and remove this file. */
 [data-face=a] .face-b,[data-face=b] .face-a{display:none!important}
 @media(min-width:1001px){#compare{inset:12px auto auto 50%!important;translate:-50% 0}}
+/* round selection points, like in Affinity itself */
+[data-handles=b] .frame u{border-radius:50%}

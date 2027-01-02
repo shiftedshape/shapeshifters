@@ -37,15 +37,34 @@ all.forEach((L,n)=>{if(L.o)return;let next=n%shapes.length;L.e.addEventListener(
 h1.addEventListener('pointerleave',()=>{for(const L of all)if(L.o)continue;else if(L.first===undefined&&L.k>=0)setTimeout(()=>set(L,-1),200+Math.random()*900);else if(L.first!==undefined)set(L,L.first)});
 }
 
-// 2. the loose photos float: they move against the pointer, each at its own depth, and the one you point at tilts
+// 2. the loose photos float: each drifts slowly along its own path, moves against the pointer at its own depth, and straightens and tilts when you point at it
 const float=document.getElementById('float');
 if(!calm){
-  let tx=0,ty=0,x=0,y=0,raf=0;
-  const step=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;float.style.setProperty('--mx',x.toFixed(4));float.style.setProperty('--my',y.toFixed(4));raf=Math.abs(tx-x)+Math.abs(ty-y)>.001?requestAnimationFrame(step):0};
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||scrollY>innerHeight*1.4)return;tx=-(e.clientX/innerWidth*2-1);ty=-(e.clientY/innerHeight*2-1);raf||=requestAnimationFrame(step)},{passive:true});
-  for(const a of float.children){
+  const TAU=Math.PI*2;
+  const cards=[...float.children].map(a=>{
+    const cs=getComputedStyle(a),r=()=>Math.random()*TAU;
+    return{a,d:parseFloat(cs.getPropertyValue('--d')),t:parseFloat(cs.getPropertyValue('--t')),w:[.32,.21,.27,.17,.23].map(v=>v*(.8+Math.random()*.4)),p:[r(),r(),r(),r(),r()],x:0,y:0,r:null,over:false};
+  });
+  let px=0,py=0,seen=false,raf=0,last=0;
+  const step=now=>{
+    const k=1-Math.pow(.0016,Math.min(.05,(now-last)/1000)),s=now/1000;last=now; // same speed on 60 and 120 Hz screens
+    for(const c of cards){
+      const[w1,w2,w3,w4,w5]=c.w,[p1,p2,p3,p4,p5]=c.p;
+      const gx=px*c.d+Math.sin(s*w1*1.6+p1)*9+Math.sin(s*w2*2.6+p2)*6,gy=py*c.d+Math.sin(s*w3*1.7+p3)*11+Math.sin(s*w4*2.9+p4)*6;
+      if(c.r===null){c.x=gx;c.y=gy;c.r=c.t}
+      if(!c.over){c.x+=(gx-c.x)*k*.55;c.y+=(gy-c.y)*k*.55} // it holds still under the pointer
+      c.r+=((c.over?0:c.t+Math.sin(s*w5*2+p5)*2)-c.r)*k;
+      c.a.style.translate=`${c.x.toFixed(2)}px ${c.y.toFixed(2)}px`;c.a.style.rotate=`${c.r.toFixed(3)}deg`;
+    }
+    raf=seen?requestAnimationFrame(step):0;
+  };
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=-(e.clientX/innerWidth*2-1);py=-(e.clientY/innerHeight*2-1)},{passive:true});
+  for(const c of cards){
+    const a=c.a,on=()=>{c.over=true},off=()=>{c.over=false;a.style.transform=''};
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});a.addEventListener('pointerleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
     a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=a.getBoundingClientRect(),x=clamp((e.clientX-b.x)/b.width*2-1,-1),y=clamp((e.clientY-b.y)/b.height*2-1,-1);a.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) scale(1.04)`});
-    a.addEventListener('pointerleave',()=>{a.style.transform=''});
   }
+  const io=new IntersectionObserver(()=>{seen=cards.some(c=>{const b=c.a.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight});if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(step)}});
+  for(const c of cards)io.observe(c.a);
 }
 }
