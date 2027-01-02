@@ -637,3 +637,8 @@ body{min-height:100vh}
   :root :is(h1:not(.hero h1),h2):has(em){line-height:1.12} /* the brush word gets its own line here */
   #maker figure{margin:40px 0 0 var(--rail)}
 }
+/* pictures in Learn articles run wider than the text */
+.lesson .prose{max-width:none}.lesson .prose>:not(figure){max-width:66ch}
+.lesson .prose figure{margin:28px 0 0;max-width:1100px}.lesson .prose figure img{display:block;width:100%;height:auto;border-radius:var(--round)}
+.lesson .prose figure+*{margin-top:28px}
+.lesson .prose ol{counter-reset:n}.lesson .prose ol>li{counter-increment:n;position:relative;padding-left:32px}.lesson .prose ol>li::before{content:counter(n);position:absolute;left:0;font-weight:600}
